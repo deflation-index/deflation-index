@@ -194,7 +194,8 @@ function buildSectorsIndex() {
   };
   const cards = DI.sectors.map(s => `    <li><a href="/sectors/${s.id}.html">
       <div class="name">${esc(s.name)}</div>
-      <div class="drop">${s.drop}% since ${s.dataStart || 1990}</div>
+      <div class="drop">${String(s.drop).replace('-', '−')}%</div>
+      <div class="since">since ${s.dataStart || 1990}</div>
       <div class="meta">${esc(s.metric)} · ${(s.weight * 100).toFixed(1)}% of the index</div>
     </a></li>`).join('\n');
   const body = `  <article>
