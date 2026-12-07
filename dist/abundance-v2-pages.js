@@ -10,6 +10,14 @@ const DatelineP = window.AbundanceV2Dateline;
 const HEROES_P = window.AbundanceV2Heroes;
 const fmtP = (v, plus = true) => window.DI.formatPercent(v, plus);
 const compactP = n => window.DI.formatCompact(n);
+const fmtBuyP = n => {
+  const a = Math.abs(n);
+  if (a > 0 && a < 0.01) {
+    const dp = Math.min(10, Math.ceil(-Math.log10(a)) + 2);
+    return (n < 0 ? '\u2212' : '') + a.toFixed(dp).replace(/0+$/, '');
+  }
+  return compactP(n);
+};
 function SectorPageV2({
   id,
   T,
@@ -801,10 +809,10 @@ function ExploreV2({
   }, s.name)))), React.createElement("div", {
     style: {
       display: 'grid',
-      gridTemplateColumns: '1fr auto 1fr',
-      gap: '1.5rem',
+      gridTemplateColumns: sector.id === 'computing' || isMobileE ? '1fr 1fr' : '1fr auto 1fr',
+      gap: isMobileE ? '1rem' : '1.5rem',
       alignItems: 'center',
-      padding: '2rem 1rem',
+      padding: isMobileE ? '1.5rem .75rem' : '2rem 1rem',
       background: T.bgAlt,
       borderRadius: 14
     }
@@ -819,26 +827,26 @@ function ExploreV2({
       fontFamily: T.font,
       fontSize: 'clamp(1.8rem,4vw,2.6rem)',
       fontWeight: 500,
-      color: T.inkSoft
+      color: T.inkSoft,
+      whiteSpace: 'nowrap'
     }
-  }, compactP(buyA)), React.createElement("div", {
+  }, fmtBuyP(buyA)), React.createElement("div", {
     style: {
       fontFamily: T.mono,
       fontSize: '.78rem',
       color: T.inkMute,
       marginTop: '.3rem'
     }
-  }, unit)), sector.id === 'computing' ? React.createElement("div", {
-    style: {
-      fontFamily: T.sans,
-      fontSize: '.95rem',
-      color: T.inkSoft,
+  }, unit)), sector.id !== 'computing' && React.createElement("div", {
+    style: isMobileE ? {
+      gridColumn: '1 / -1',
+      order: 1,
+      fontSize: '1.4rem',
+      color: T.accent,
       textAlign: 'center',
-      maxWidth: '18ch',
-      lineHeight: 1.35
-    }
-  }, "about 530,000\xD7 on one chain-linked measure (range 310,000\u20131.4 million; see Known limits)") : React.createElement("div", {
-    style: {
+      borderTop: `1px solid ${T.line}`,
+      paddingTop: '.7rem'
+    } : {
       fontSize: '2rem',
       color: T.accent
     }
@@ -856,16 +864,29 @@ function ExploreV2({
       fontFamily: T.font,
       fontSize: 'clamp(1.8rem,4vw,2.6rem)',
       fontWeight: 600,
-      color: T.accent2
+      color: T.accent2,
+      whiteSpace: 'nowrap'
     }
-  }, compactP(buyB)), React.createElement("div", {
+  }, fmtBuyP(buyB)), React.createElement("div", {
     style: {
       fontFamily: T.mono,
       fontSize: '.78rem',
       color: T.inkMute,
       marginTop: '.3rem'
     }
-  }, unit)))))));
+  }, unit)), sector.id === 'computing' && React.createElement("div", {
+    style: {
+      gridColumn: '1 / -1',
+      fontFamily: T.sans,
+      fontSize: '.9rem',
+      color: T.inkSoft,
+      textAlign: 'center',
+      lineHeight: 1.45,
+      borderTop: `1px solid ${T.line}`,
+      paddingTop: '.9rem',
+      marginTop: '.2rem'
+    }
+  }, "about 530,000\xD7 on one chain-linked measure (range 310,000\u20131.4 million; see Known limits)"))))));
 }
 function MethodV2({
   T

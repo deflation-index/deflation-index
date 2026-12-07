@@ -107,8 +107,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline:3px solid
 .hero .eyebrow { color:#A7AAB2; }
 .hero h1 { font-size:clamp(2.5rem, 7.4vw, 5.6rem); line-height:.98; letter-spacing:-.035em; font-weight:700; margin:0 0 1.2rem; max-width:13ch; }
 .hero h1 .t { color:#45D69A; } .hero h1 .p { color:#FF7A45; }
-.hero .lede { font-size:clamp(1.08rem, 2.2vw, 1.35rem); color:#D5D3CD; max-width:none; margin:0 0 1.5rem; }
-.big2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:640px; margin:0 0 .9rem; }
+.hero .lede { font-size:clamp(1.08rem, 2.2vw, 1.35rem); color:#D5D3CD; max-width:40em; margin:0 0 2rem; text-wrap:balance; }
+.big2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:640px; margin:0 0 1.6rem; }
 .big2 .n { font-size:clamp(2.4rem, 7vw, 4rem); font-weight:700; letter-spacing:-.03em; line-height:1; }
 .big2 .l { font-size:.92rem; color:#A7AAB2; margin-top:.35rem; }
 .hero .chart { margin-top:.5rem; }
@@ -170,6 +170,7 @@ main h1 { font-size:clamp(2.1rem, 5.4vw, 3.4rem); line-height:1.02; letter-spaci
 main h2 { font-size:1.55rem; letter-spacing:-.02em; font-weight:700; margin:2.6rem 0 .7rem; line-height:1.15; }
 .dek { color:var(--muted); font-size:1.15rem; max-width:56ch; margin:0 0 2rem; }
 .di-prose { font-size:1.02rem; line-height:1.7; color:#2B2E33; }
+.di-prose > p, .di-prose > ul, .di-prose > ol, .di-prose > details { max-width:40em; }
 .di-prose p { margin:0 0 1.05rem; }
 .di-prose h2 { color:var(--ink); }
 .di-prose ul, .di-prose ol { padding-left:1.3rem; }

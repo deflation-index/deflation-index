@@ -7,6 +7,8 @@ const HEROES_P = window.AbundanceV2Heroes;
 
 const fmtP = (v, plus=true) => window.DI.formatPercent(v, plus);
 const compactP = (n) => window.DI.formatCompact(n);
+// Small quantities (< 0.01) in plain decimal instead of 1.0e-4; same value, easier to read.
+const fmtBuyP = (n) => { const a = Math.abs(n); if (a > 0 && a < 0.01) { const dp = Math.min(10, Math.ceil(-Math.log10(a)) + 2); return (n < 0 ? '\u2212' : '') + a.toFixed(dp).replace(/0+$/, ''); } return compactP(n); };
 
 // =====================================================================
 // SECTOR PAGE — expanded narrative
@@ -299,24 +301,25 @@ function ExploreV2({ T }) {
               </div>
             </div>
 
-            <div style={{display:'grid', gridTemplateColumns:'1fr auto 1fr', gap:'1.5rem', alignItems:'center', padding:'2rem 1rem', background:T.bgAlt, borderRadius:14}}>
+            <div style={{display:'grid', gridTemplateColumns: (sector.id === 'computing' || isMobileE) ? '1fr 1fr' : '1fr auto 1fr', gap: isMobileE ? '1rem' : '1.5rem', alignItems:'center', padding: isMobileE ? '1.5rem .75rem' : '2rem 1rem', background:T.bgAlt, borderRadius:14}}>
               <div style={{textAlign:'center'}}>
                 <div style={lbl}>{yearA}</div>
-                <div style={{fontFamily:T.font, fontSize:'clamp(1.8rem,4vw,2.6rem)', fontWeight:500, color:T.inkSoft}}>{compactP(buyA)}</div>
+                <div style={{fontFamily:T.font, fontSize:'clamp(1.8rem,4vw,2.6rem)', fontWeight:500, color:T.inkSoft, whiteSpace:'nowrap'}}>{fmtBuyP(buyA)}</div>
                 <div style={{fontFamily:T.mono, fontSize:'.78rem', color:T.inkMute, marginTop:'.3rem'}}>{unit}</div>
               </div>
-              {sector.id === 'computing' ? (
-                <div style={{fontFamily:T.sans, fontSize:'.95rem', color:T.inkSoft, textAlign:'center', maxWidth:'18ch', lineHeight:1.35}}>
-                  about 530,000× on one chain-linked measure (range 310,000–1.4 million; see Known limits)
-                </div>
-              ) : (
-                <div style={{fontSize:'2rem', color:T.accent}}>{'×'}{compactP(buyB/buyA)}</div>
+              {sector.id !== 'computing' && (
+                <div style={isMobileE ? {gridColumn:'1 / -1', order:1, fontSize:'1.4rem', color:T.accent, textAlign:'center', borderTop:`1px solid ${T.line}`, paddingTop:'.7rem'} : {fontSize:'2rem', color:T.accent}}>{'×'}{compactP(buyB/buyA)}</div>
               )}
               <div style={{textAlign:'center'}}>
                 <div style={{...lbl, color:T.accent2}}>{yearB}</div>
-                <div style={{fontFamily:T.font, fontSize:'clamp(1.8rem,4vw,2.6rem)', fontWeight:600, color:T.accent2}}>{compactP(buyB)}</div>
+                <div style={{fontFamily:T.font, fontSize:'clamp(1.8rem,4vw,2.6rem)', fontWeight:600, color:T.accent2, whiteSpace:'nowrap'}}>{fmtBuyP(buyB)}</div>
                 <div style={{fontFamily:T.mono, fontSize:'.78rem', color:T.inkMute, marginTop:'.3rem'}}>{unit}</div>
               </div>
+              {sector.id === 'computing' && (
+                <div style={{gridColumn:'1 / -1', fontFamily:T.sans, fontSize:'.9rem', color:T.inkSoft, textAlign:'center', lineHeight:1.45, borderTop:`1px solid ${T.line}`, paddingTop:'.9rem', marginTop:'.2rem'}}>
+                  about 530,000× on one chain-linked measure (range 310,000–1.4 million; see Known limits)
+                </div>
+              )}
             </div>
           </div>
         </RevealP>
