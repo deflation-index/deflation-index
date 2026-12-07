@@ -23,7 +23,7 @@ cannot keep seeing a previous release's numbers.
 ### Fixed - COPY
 - Computing narrative and home/share cards no longer say "nine-million-fold"
   or "the steepest in economic history"; they describe a decline of millions
-  of times, about 1.2 million on a strict like-for-like basis.
+  of hundreds of thousands to millions of times, depending on how it is measured.
 - Explore method copy, chart captions, `src/data.js` header, and
   `constants.json` no longer present v4.0 / v4.1.0 as the current version.
   The single current site version is **4.1.2**, from `site_version.json`.

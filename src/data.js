@@ -35,7 +35,7 @@ window.DI = (function(){
      raw1990:'~$963k/GFLOPS · $9,000/GB disk', raw2025:'$0.0123/GFLOPS · $0.010/GB disk',
      buysPer100: {then: '0.0001 GFLOPS', now: '8,130 GFLOPS (8.1 TFLOPS)'},
      tangible:{then:'A GFLOP of compute cost roughly a million dollars. A gigabyte of disk: $9,000.', now:'A penny buys the GFLOP; the gigabyte costs one cent.'},
-     narrative:'Moore\'s Law, then GPUs, then the AI accelerator boom — a decline of millions of times (about 1.2 million on a strict like-for-like basis; see Known limits). One honest wrinkle: memory and storage prices turned UP in late 2025 on AI datacenter demand.',
+     narrative:'Moore\'s Law, then GPUs, then the AI accelerator boom — a decline of hundreds of thousands to millions of times, depending on how it is measured (see Known limits). One honest wrinkle: memory and storage prices turned UP in late 2025 on AI datacenter demand.',
      sources:['Cost-of-computing record','Komorowski / Backblaze','McCallum']},
 
     {id:'communications', name:'Communications', icon:'wave', weight:0.2353, metric:'$/Mbps·mo transit',

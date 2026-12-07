@@ -373,7 +373,7 @@ function homeModel(DI, ai) {
   return {
     H, S, techCents, cpiDollars,
     cards: [
-      { id: 'computing', n: 'millions×', h: 'A dollar buys millions of times more computing than in 1990 (about 1.2 million on a strict like-for-like basis).',
+      { id: 'computing', n: '10⁵–10⁶×', h: 'A dollar buys hundreds of thousands to millions of times more computing than in 1990, depending on how it is measured.',
         src: 'Computing blend: $/GFLOPS, $/GB disk, $/GB RAM · cost-of-computing record, Backblaze, McCallum' },
       { id: 'communications', n: `${(Math.round(commX / 1000) * 1000).toLocaleString('en-US')}×`, h: `Wholesale internet bandwidth is ${Math.round(commX / 1000).toLocaleString('en-US')},000× cheaper than in 1998.`,
         src: 'Wholesale IP transit, $/Mbps per month · DrPeering (Norton), TeleGeography' },

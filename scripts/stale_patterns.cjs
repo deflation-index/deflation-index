@@ -24,4 +24,5 @@ module.exports = [
   { name: 'site release v4.1.0', re: /site release v4\.1\.0/ },
   { name: 'footer v4.1.0', re: /v4\.1\.0\s*·/ },
   { name: 'caption Deflation Index v4.0', re: /Deflation Index v4\.0(?!\.\d)/ },
+  { name: 'interim 1.2 million like-for-like', re: /1\.2 million/i },
 ];
