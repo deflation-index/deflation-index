@@ -76,6 +76,47 @@ check('sitemap has no stories', !read('sitemap.xml').includes('/stories'));
 check('old /data/api/ paths redirect to api_legacy_v3.0', /\/data\/api\/\*\s+\/data\/api_legacy_v3.0\/:splat\s+301/.test(read('_redirects')));
 
 
+
+// ---------- stale-figure sweep of everything the site serves ----------
+const stale = require('./stale_patterns.cjs');
+const versions = require('../site_version.json');
+const walk = (dir, acc = []) => {
+  for (const ent of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+    const rel = path.join(dir, ent.name);
+    if (ent.isDirectory()) walk(rel, acc);
+    else acc.push(rel);
+  }
+  return acc;
+};
+const served = [
+  'index.html', 'method.html', 'explore.html', '404.html', 'ai-price-of-capability.html',
+  'src/data.js', 'src/app.jsx', 'src/abundance-v2-pages.jsx', 'src/abundance-v2.jsx', 'src/DIChart.jsx',
+  ...['DIChart', 'abundance-v2', 'abundance-v2-pages', 'app'].map(f => `dist/${f}.js`),
+  ...walk('sectors').filter(f => f.endsWith('.html')),
+  ...walk('share/cards').filter(f => f.endsWith('.html')),
+  ...fs.existsSync(path.join(ROOT, 'b')) ? walk('b') : [],
+];
+for (const f of served) {
+  if (!exists(f)) { check(`stale sweep: ${f} exists`, false); continue; }
+  const text = read(f);
+  for (const { name, re } of stale) {
+    const m = text.match(re);
+    check(`${f}: no ${name}`, !m);
+    if (m) console.error('  HIT', f, name, '→', m[0]);
+  }
+}
+check('explore.html loads hashed /b/ assets', /src="\/b\/data\.[a-f0-9]{10}\.js"/.test(read('explore.html')) && /src="\/b\/app\.[a-f0-9]{10}\.js"/.test(read('explore.html')));
+check('explore.html does not load unhashed /src/data.js or /dist/*.js', !/src="(?:src\/data\.js|dist\/[^"]+)"/.test(read('explore.html')));
+check('site_version matches package.json and constants',
+  require('../package.json').version === versions.site &&
+  JSON.parse(read('data/constants.json')).version === versions.site);
+check('site_version is 4.1.2', versions.site === '4.1.2' && versions.series === '4.0.2');
+check('essay file is not in the tree', !exists('docs/about/WHY_TECHNOLOGY_MATTERS.md'));
+check('_headers: hashed /b/ is immutable', /\/b\/\*\s*\n\s*Cache-Control: public, max-age=31536000, immutable/.test(read('_headers')));
+check('_headers: /src and /dist must revalidate',
+  /\/src\/\*\s*\n\s*Cache-Control: public, max-age=0, must-revalidate/.test(read('_headers')) &&
+  /\/dist\/\*\s*\n\s*Cache-Control: public, max-age=0, must-revalidate/.test(read('_headers')));
+
 // ---------- interactive app ----------
 const dom = new JSDOM('<!doctype html><html><body><div id="app"></div></body></html>', {
   url: 'https://deflationindex.com/explore.html', runScripts: 'outside-only', pretendToBeVisual: true,

@@ -124,7 +124,7 @@ Real_Value[2024_dollars] = Nominal_Value[year] × (CPI[2024] / CPI[year])
 - Allows comparison to official inflation metrics
 - Data freely available from FRED (Federal Reserve Economic Data)
 
-**Source**: https://fred.stlouisfed.org/series/CPIAUCSL
+**Source**: BLS CPI-U annual averages, series CUUR0000SA0 (https://data.bls.gov/timeseries/CUUR0000SA0). Do not use FRED CPIAUCSL January values.
 
 **Validation**: Cross-check with PCE (Personal Consumption Expenditures) price index
 - If CPI and PCE diverge >1% for any year, investigate and document
@@ -304,7 +304,7 @@ Quality_Index[year] =
 ```
 
 **Example (EV Batteries)**:
-- 2010: $1,160/kWh, 100 Wh/kg, 500 cycles
+- 2010: $1,160/kWh in *real 2018 dollars* (about $1,007 in 2010 dollars); 100 Wh/kg, 500 cycles
 - 2024: $139/kWh, 300 Wh/kg, 3,000 cycles
 
 Quality improvements:
@@ -316,7 +316,7 @@ Quality_Index[2024] = (3.0 × 0.50) + (6.0 × 0.30) + (4.0 × 0.20) = 4.1
 
 Hedonic_Price[2024] = ($139 / 4.1) = $34/kWh equivalent
 
-**Hedonic deflation (2010-2024)**: $1,160 → $34 = 97.1% reduction
+**Hedonic deflation (2010-2024)**: historical note, not the published series. The published transportation series is nominal pack price, $1,007 (2010 dollars) → $108 (2025), or −89.3%.
 
 ### 5.4 Quality Dimension Weighting
 
@@ -462,7 +462,7 @@ Component_Weight =
 **Inflation Adjustment**:
 - [ ] All dollar values converted to 2024 constant dollars using CPI-U
 - [ ] Cross-check with PCE for validation
-- [ ] Document CPI source (FRED series CPIAUCSL)
+- [x] Document CPI source (BLS CUUR0000SA0 annual averages)
 - [ ] Verify adjustment calculations quarterly
 
 **Quality Metrics**:

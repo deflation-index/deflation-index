@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ORIGIN = 'https://deflationindex.com';
-const VERSION = '4.1.1';
+const { site: VERSION, series: SERIES_VERSION } = require('../site_version.json');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------------------------------------------------------------------------
@@ -391,7 +391,7 @@ function buildHome(ctx) {
   const M = homeModel(DI, ai);
   const H = M.H;
   const cpiPct = Math.round(H.cpi_2025_cumulative_pct);
-  const techPct = H.di_2025_cumulative_pct;            // e.g. -99.97
+  const techPct = H.di_2025_cumulative_pct;            // e.g. -99.96
   const cents = (Math.round(M.techCents * 1000) / 10).toFixed(1); // 3.5
   const techW = Math.max(0.6, M.techCents / M.cpiDollars * 100);
   const jsonld = {
@@ -423,7 +423,7 @@ function buildHome(ctx) {
       <div><div class="n" style="color:${C.dPrice}">+${cpiPct}%</div><div class="l">Consumer prices (CPI-U)</div></div>
     </div>
     ${pair(gapChart(DI, { size: 'wide' }), gapChart(DI, { size: 'narrow' }))}
-    <p class="src">1990 = 100. Deflation Index v4.0: computing, bandwidth, solar, batteries (weighted geometric mean). CPI-U: U.S. Bureau of Labor Statistics. <a href="/method.html">How it's built</a></p>
+    <p class="src">1990 = 100. Deflation Index v${VERSION}: computing, bandwidth, solar, batteries (weighted geometric mean). CPI-U: U.S. Bureau of Labor Statistics. <a href="/method.html">How it's built</a></p>
     <div class="share"><a href="/share/gap.png" download>Download this chart (PNG)</a><a href="#gap">Link to this chart</a></div>
   </div>
 </section>
@@ -439,7 +439,7 @@ function buildHome(ctx) {
         <div class="track"><div class="fill" style="width:${techW.toFixed(2)}%;background:var(--tech)"></div></div>
         <div class="note">Too small to see. That is the point.</div></div>
     </div>
-    <p class="src">2025 cost of what $100 bought in 1990, nominal dollars. Deflation Index v4.0 (${M.techCents.toFixed(3)} per 100); CPI-U annual average, BLS (${M.cpiDollars.toFixed(1)} per 100).</p>
+    <p class="src">2025 cost of what $100 bought in 1990, nominal dollars. Deflation Index v${VERSION} (${M.techCents.toFixed(3)} per 100); CPI-U annual average, BLS (${M.cpiDollars.toFixed(1)} per 100).</p>
   </div>
 </section>
 
@@ -524,7 +524,7 @@ function buildShareCards(ctx) {
   const cards = {
     gap: cardDoc({ eyebrow: 'The abundance gap · 1990–2025', num: `${String(H.di_2025_cumulative_pct).replace('-', '−')}%`, numColor: C.dTech,
       head: `Technology got cheaper. Prices rose ${Math.round(H.cpi_2025_cumulative_pct)}%.`, chart: gapChart(DI, { size: 'wide' }).replace(/Prices \+\d+%/, 'Prices').replace(/Tech −?[\d.]+%/, 'Tech'),
-      source: 'Deflation Index v4.0 · CPI-U, BLS · 1990 = 100' }),
+      source: `Deflation Index v${VERSION} · CPI-U, BLS · 1990 = 100` }),
     ai: cardDoc({ eyebrow: 'AI price of capability', num: '13× / yr', numColor: C.dTech, head: 'AI gets about 13× cheaper every year.',
       chart: aiChart(ai.records, { dark: true, size: 'wide' }), source: 'Epoch AI, “The plunging price of thought” (2026) · CC BY 4.0' }),
   };

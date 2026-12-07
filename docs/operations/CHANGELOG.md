@@ -5,6 +5,33 @@ All notable changes to the Deflation Index will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.2] - 2026-12-07 — cache-busting and copy consistency
+
+No change to the v4.0.2 composite series. This release makes sure a visitor
+cannot keep seeing a previous release's numbers.
+
+### Fixed - CACHING
+- `/src/data.js` and `/dist/*.js` were served with `max-age=14400,
+  stale-while-revalidate=86400`. After v4.1.1 merged, a cached copy of those
+  files kept the explore app on the old freeze banner and the pre-correction
+  CPI line. The explore app now loads content-hashed `/b/<name>.<hash>.js`
+  (immutable). HTML, JSON, and the unhashed fallback paths revalidate
+  (`max-age=0, must-revalidate`).
+- After deploy, purge the zone cache: Cloudflare dashboard → Caching →
+  Configuration → Purge Everything. See `docs/operations/CACHE.md`.
+
+### Fixed - COPY
+- Computing narrative and home/share cards no longer say "nine-million-fold"
+  or "the steepest in economic history"; they describe a decline of millions
+  of times, about 1.2 million on a strict like-for-like basis.
+- Explore method copy, chart captions, `src/data.js` header, and
+  `constants.json` no longer present v4.0 / v4.1.0 as the current version.
+  The single current site version is **4.1.2**, from `site_version.json`.
+- Docs that were still on −99.97 / +150% / +576% / $1,160 as current figures
+  were updated. The leftover essay `docs/about/WHY_TECHNOLOGY_MATTERS.md` is
+  removed from the tree (git history keeps it; the URL still redirects to
+  `/method`).
+
 ## [4.1.1] - 2026-12-07 — data corrections from a pre-launch audit
 
 A red-team audit re-derived every headline number from its primary source. Four data errors were

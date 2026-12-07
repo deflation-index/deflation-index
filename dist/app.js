@@ -249,7 +249,7 @@ function App() {
       color: 'rgba(255,255,255,0.5)',
       letterSpacing: '.06em'
     }
-  }, React.createElement("span", null, "v4.1.0 \xB7 DATA THROUGH 2025"), React.createElement("span", null, "updated dec 2026 \xB7 maintained independently"))), editMode && React.createElement("div", {
+  }, React.createElement("span", null, 'v' + (window.DI_SITE_VERSION || '4.1.2') + ' · Data through 2025'), React.createElement("span", null, "updated dec 2026 \xB7 maintained independently"))), editMode && React.createElement("div", {
     style: {
       position: 'fixed',
       bottom: 20,

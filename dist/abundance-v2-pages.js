@@ -941,7 +941,7 @@ where:
   Iᵢ(t) = sector index, 100 at its first measured year;
           held at 100 before measurement begins
 
-Sector weights (v4.0):          Series starts:
+Sector weights (composite series v4.0.2):          Series starts:
   Computing       0.2941          1990
   Communications  0.2353          1998
   Energy          0.2941          2010
@@ -962,7 +962,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       color: T.accent
     }
-  }, "the weighting doc"), ": removing the factor entirely leaves the composite at \u221299.98% (published: \u221299.97%).")), React.createElement(RevealP, null, React.createElement("h2", {
+  }, "the weighting doc"), ": removing the factor entirely leaves the composite at \u221299.974% (published: \u221299.96%).")), React.createElement(RevealP, null, React.createElement("h2", {
     style: sectionTitle
   }, "The line, and its reference"), React.createElement("p", {
     style: para
@@ -1004,9 +1004,9 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     }
   }, "not"), " part of the composite: the series is about three years long, and it prices a test score rather than a physical unit.")), React.createElement(RevealP, null, React.createElement("h2", {
     style: sectionTitle
-  }, "What v4.0 means"), React.createElement(DatelineP, {
+  }, "What the v4 series means"), React.createElement(DatelineP, {
     T: T,
-    parts: ['v4.0 index', '2025 measured', 'Ledger open']
+    parts: ['composite v4.0.2', 'site v' + (window.DI_SITE_VERSION || '4.1.2'), '2025 measured']
   }), React.createElement("p", {
     style: {
       ...para,

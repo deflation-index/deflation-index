@@ -1,5 +1,8 @@
-// Deflation Index data — index series v4.0 (generated from data/v4/draft_output.json); site release v4.1.0
-// Available on window.DI
+// Deflation Index data — composite series v4.0.2 (generated from data/v4/draft_output.json); site release v4.1.2
+// Available on window.DI. Versions also on window.DI_SITE_VERSION / window.DI_SERIES_VERSION.
+
+window.DI_SITE_VERSION = '4.1.2';
+window.DI_SERIES_VERSION = '4.0.2';
 
 window.DI = (function(){
   // 1990–2025 inclusive (36 years). v4.0.0: all four sectors

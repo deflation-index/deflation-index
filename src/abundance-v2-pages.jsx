@@ -357,7 +357,7 @@ where:
   Iᵢ(t) = sector index, 100 at its first measured year;
           held at 100 before measurement begins
 
-Sector weights (v4.0):          Series starts:
+Sector weights (composite series v4.0.2):          Series starts:
   Computing       0.2941          1990
   Communications  0.2353          1998
   Energy          0.2941          2010
@@ -368,7 +368,7 @@ it happens; an arithmetic mean is dominated by the
 slowest components. The arithmetic variant is published
 as a sensitivity in data/v4/draft_output.json.`}</pre>
           <p style={{...para, fontSize:'.92rem'}}>
-            The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting" target="_blank" rel="noopener" style={{color:T.accent}}>the weighting doc</a>: removing the factor entirely leaves the composite at −99.98% (published: −99.97%).
+            The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting" target="_blank" rel="noopener" style={{color:T.accent}}>the weighting doc</a>: removing the factor entirely leaves the composite at −99.974% (published: −99.96%).
           </p>
         </RevealP>
 
@@ -389,8 +389,8 @@ as a sensitivity in data/v4/draft_output.json.`}</pre>
         </RevealP>
 
         <RevealP>
-          <h2 style={sectionTitle}>What v4.0 means</h2>
-          <DatelineP T={T} parts={['v4.0 index', '2025 measured', 'Ledger open']}/>
+          <h2 style={sectionTitle}>What the v4 series means</h2>
+          <DatelineP T={T} parts={['composite v4.0.2', 'site v' + (window.DI_SITE_VERSION || '4.1.2'), '2025 measured']}/>
           <p style={{...para, marginTop:'1rem'}}>
             Every sector's 2025 point is now <strong style={{color:T.ink}}>measured</strong> — IRENA published solar in July 2026, BloombergNEF's battery survey and TeleGeography's transit pricing are in, and M2/CPI come directly from FRED/BLS. The verification ledger stays open by design: every anchor datapoint in <a href="https://github.com/deflation-index/deflation-index/tree/main/data/v4" target="_blank" rel="noopener" style={{color:T.accent}}>data/v4</a> carries a status — verified against a primary document, cross-checked against a cited secondary, or interpolated within documented bounds — and the release standard requires every row to cite a published source. The ledger stays open: anyone can promote or challenge a row from the public record, and the 2026 point is added when its source series publish.
           </p>

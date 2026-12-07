@@ -76,7 +76,7 @@ Version history, contribution, and release documentation.
 | DI Annual Rate | -20.4% | v4.0 geometric |
 | DI Cumulative | -99.96% | v4.0.2 geometric |
 | M2 Annual Rate | +5.66% | FRED M2SL |
-| M2 Cumulative | +576% | FRED M2SL |
+| M2 Cumulative | +580.8% | FRED M2SL annual averages |
 | DI-M2 Gap | 26.0pp | Calculated |
 
 **Single Source of Truth**: All statistics derive from `data/constants.json`

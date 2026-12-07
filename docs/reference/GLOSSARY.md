@@ -26,10 +26,10 @@ The mean annual growth rate over a specified time period longer than one year. U
 ### CPI (Consumer Price Index)
 The Bureau of Labor Statistics measure of average change in prices paid by urban consumers for a basket of goods and services. The Deflation Index uses CPI-U (all urban consumers).
 
-**Source**: FRED Series CPIAUCSL
+**Source**: BLS CPI-U, series CUUR0000SA0, annual averages (not the seasonally adjusted FRED CPIAUCSL series).
 
 ### Cumulative Deflation
-The total percentage decline in the Deflation Index from the 1990 baseline to the current year. Currently -99.97% (meaning technology made things about 99.97% cheaper), on the v4.0 geometric index (1990–2025).
+The total percentage decline in the Deflation Index from the 1990 baseline to the current year. Currently −99.96% (meaning technology made things about 99.96% cheaper), on the v4.0.2 geometric index (1990–2025).
 
 ---
 

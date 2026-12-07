@@ -1,4 +1,4 @@
-> **v4.1.1 (2026-12-07):** data corrections. The composite index in `data/master_index.json` is now the v4.0.2 series (CPI-U and M2 re-pulled as BLS/FRED annual averages; battery 2010/2015 converted to nominal dollars; see the changelog). Rows now also carry `cpi_index` and `cpi_yoy_change`. An AI price-of-capability companion series was added under `data/companion/` and is **not** part of the index. This page's code examples were corrected to match the v4 `master_index.json` shape (they previously used the retired v3 field names).
+> **v4.1.2 (2026-12-07):** data corrections. The composite index in `data/master_index.json` is now the v4.0.2 series (CPI-U and M2 re-pulled as BLS/FRED annual averages; battery 2010/2015 converted to nominal dollars; see the changelog). Rows now also carry `cpi_index` and `cpi_yoy_change`. An AI price-of-capability companion series was added under `data/companion/` and is **not** part of the index. This page's code examples were corrected to match the v4 `master_index.json` shape (they previously used the retired v3 field names).
 
 # Free JSON data files
 
@@ -21,7 +21,7 @@ Prefer the website URLs when you want `Content-Type: application/json` and `Acce
 | [`data/excel/`](../../data/excel/) | [e.g. master workbook](https://deflationindex.com/data/excel/master_deflation_index_v3.0.3.xlsx) | v3.0.3 workbooks with formulas exposed, kept for reference. |
 | [`data/api_legacy_v3.0/`](../../data/api_legacy_v3.0/) | [legacy master_index.json](https://deflationindex.com/data/api_legacy_v3.0/master_index.json) | Frozen v3.0 JSON, unchanged, for anyone who linked the old paths. Requests to `/data/api/*` redirect here. |
 
-The current *site* release is the `version` field at the top of `data/constants.json` (4.1.1). The composite index series is the `version` field of `data/master_index.json` (4.0.2). The changelog is [`docs/operations/CHANGELOG.md`](../operations/CHANGELOG.md).
+The current *site* release is the `version` field at the top of `data/constants.json` (4.1.2). The composite index series is the `version` field of `data/master_index.json` (4.0.2). The changelog is [`docs/operations/CHANGELOG.md`](../operations/CHANGELOG.md).
 
 ## Loading the data
 
