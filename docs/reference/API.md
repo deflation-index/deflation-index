@@ -35,7 +35,7 @@ master = json.loads(urllib.request.urlopen(f"{base}/master_index.json").read())
 const = json.loads(urllib.request.urlopen(f"{base}/constants.json").read())
 
 print(const["deflation_index"]["cumulative_deflation_percent"])  # -99.92
-print(master["data"][-1])  # 2025 row: {"year": 2025, "di_value": 0.0345, ...}
+print(master["data"][-1])  # 2025 row: {"year": 2025, "di_value": 0.0821, ...}
 ```
 
 ```javascript
