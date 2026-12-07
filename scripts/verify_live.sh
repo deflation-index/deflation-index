@@ -36,11 +36,12 @@ echo "-- cache headers (plain GET) --"
 for p in / /src/data.js /dist/app.js /data/constants.json /data/master_index.json /explore.html /explore /method.html; do
   header_check "$p"
 done
-hash_path="$(curl -sS -A "DeflationIndex-verify_live/1.0" --max-time 30 "$BASE/explore.html" | rg -o '/b/data\.[a-f0-9]+\.js' | head -1 || true)"
+# Follow redirects: Pages serves /explore.html as 308 → /explore.
+hash_path="$(curl -sSL -A "DeflationIndex-verify_live/1.0" --max-time 30 "$BASE/explore.html" | rg -o '/b/data\.[a-f0-9]+\.js' | head -1 || true)"
 if [ -n "$hash_path" ]; then
   header_check "$hash_path"
 else
-  echo "NOTE: explore.html does not reference /b/data.<hash>.js (old build, or fetch failed)"
+  echo "NOTE: /explore does not reference /b/data.<hash>.js (old build, or fetch failed)"
   fail=$((fail+1))
 fi
 echo
@@ -50,11 +51,11 @@ tmpdir="$(mktemp -d)"
 paths="/ /method.html /explore.html /explore /sectors/ /sectors/computing.html /sectors/communications.html /sectors/energy.html /sectors/transportation.html /ai-price-of-capability.html /src/data.js /dist/app.js /dist/abundance-v2-pages.js /data/constants.json"
 for p in $paths; do
   safe="$(echo "$p" | tr '/?' '__')"
-  curl -sS -A "DeflationIndex-verify_live/1.0" --max-time 30 -o "$tmpdir/$safe" "$BASE$p" || echo "FETCH_FAIL $p"
+  curl -sSL -A "DeflationIndex-verify_live/1.0" --max-time 30 -o "$tmpdir/$safe" "$BASE$p" || echo "FETCH_FAIL $p"
 done
 for src in $(rg -o '/b/[a-zA-Z0-9._-]+\.js' "$tmpdir/"*explore.html 2>/dev/null || true); do
   safe="$(echo "$src" | tr '/?' '__')"
-  curl -sS -A "DeflationIndex-verify_live/1.0" --max-time 30 -o "$tmpdir/$safe" "$BASE$src" || true
+  curl -sSL -A "DeflationIndex-verify_live/1.0" --max-time 30 -o "$tmpdir/$safe" "$BASE$src" || true
 done
 
 if node "$ROOT/scripts/grep_stale.cjs" "$tmpdir"; then
