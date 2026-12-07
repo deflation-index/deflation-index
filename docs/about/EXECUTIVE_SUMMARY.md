@@ -1,3 +1,5 @@
+> **Out of date (2026-12-07):** figures below predate the v4.0.2 data corrections. Current numbers: technology −99.96% (1990–2025), CPI-U +146%, battery packs −89.3% since 2010. See `data/constants.json` and `docs/operations/CHANGELOG.md`.
+
 > **Updated for v4.0.0 (2026-07-13).** Headline figures below use the audited v4 geometric index. Sector-level details predating v4 are superseded by [`data/v4/sources_manifest.md`](../../data/v4/sources_manifest.md).
 
 # Executive Summary: The Deflation Index

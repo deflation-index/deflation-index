@@ -30,11 +30,11 @@ EXPECTED_VALUES = {
     
     # M2 values (CORRECTED from FRED M2SL)
     'm2_base_year': 1990,
-    'm2_base_billions': 3276.8,  # Was implied ~$3.0T, actual $3.277T
+    'm2_base_billions': 3222.2,  # Audit 2026-12-07: FRED M2SL 1990 annual average
     'm2_2024_billions': 21300,
-    'm2_index_2024': 650.2,  # Was 715 or 820.8, actual 650.2
-    'm2_cumulative_expansion': 550.2,  # Was 615%, actual 550.2%
-    'm2_annual_rate': 5.66,  # Was 5.9%, actual 5.66%
+    'm2_index_2024': 655.11,  # Audit 2026-12-07: FRED M2SL annual averages, 1990=100
+    'm2_cumulative_expansion': 580.8,  # 1990-2025, FRED M2SL annual averages
+    'm2_annual_rate': 5.63,  # 1990-2025 CAGR
     'm2_multiplier': 6.5,  # Was 7.15x, actual 6.5x
     
     # CPI values (CORRECTED v3.1.3: prior 254.65 endpoint mixed a Dec-2024

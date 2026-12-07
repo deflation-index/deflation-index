@@ -19,3 +19,13 @@
 # Without this, Cloudflare Pages would serve the homepage HTML at these
 # paths with a 200, which looks like a working API and is not.
 /data/api/*                             /data/api_legacy_v3.0/:splat  301
+
+# Directory-style data URLs have no index file; send people to the file list
+# instead of the homepage (audit 2026-12-07).
+/data                                   /docs/reference/API.md   302
+/data/                                  /docs/reference/API.md   302
+/data/v4                                https://github.com/deflation-index/deflation-index/tree/main/data/v4  302
+/data/v4/                               https://github.com/deflation-index/deflation-index/tree/main/data/v4  302
+
+# Retired essay document (no essays on the site).
+/docs/about/WHY_TECHNOLOGY_MATTERS.md   /method                  301

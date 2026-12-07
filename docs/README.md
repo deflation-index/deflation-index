@@ -39,7 +39,6 @@ Overview and context documents.
 | Document | Description |
 |----------|-------------|
 | [EXECUTIVE_SUMMARY.md](about/EXECUTIVE_SUMMARY.md) | High-level overview and key findings |
-| [WHY_TECHNOLOGY_MATTERS.md](about/WHY_TECHNOLOGY_MATTERS.md) | Essay on technology as productivity driver |
 
 ### [operations/](operations/)
 Version history, contribution, and release documentation.
@@ -56,7 +55,7 @@ Version history, contribution, and release documentation.
 
 ### New to the Deflation Index?
 1. Start with [EXECUTIVE_SUMMARY.md](about/EXECUTIVE_SUMMARY.md)
-2. Read [WHY_TECHNOLOGY_MATTERS.md](about/WHY_TECHNOLOGY_MATTERS.md)
+2. Read the [method page](https://deflationindex.com/method.html)
 3. Dive into [MASTER_METHODOLOGY.md](methodology/MASTER_METHODOLOGY.md)
 
 ### Want to understand the data?
@@ -75,7 +74,7 @@ Version history, contribution, and release documentation.
 | Metric | Value | Source |
 |--------|-------|--------|
 | DI Annual Rate | -20.4% | v4.0 geometric |
-| DI Cumulative | -99.97% | v4.0 geometric |
+| DI Cumulative | -99.96% | v4.0.2 geometric |
 | M2 Annual Rate | +5.66% | FRED M2SL |
 | M2 Cumulative | +576% | FRED M2SL |
 | DI-M2 Gap | 26.0pp | Calculated |
@@ -95,7 +94,7 @@ The Deflation Index currently measures **four foundational technology sectors**,
 | Computing | 1990-2025 (36 years) | -99.99% |
 | Communications | 1998-2025 (since 1998) | -99.99% |
 | Energy | 2010-2025 (since 2010) | -84.1% |
-| Transportation | 2010-2025 (since 2010) | -90.7% |
+| Transportation | 2010-2025 (since 2010) | -89.3% |
 
 **Coverage:** These sectors represent approximately **40% of direct technological impact** on the US economy.
 
@@ -147,10 +146,10 @@ We provide two weighting methodologies to demonstrate robustness:
 
 | Aggregation | 2025 DI | Cumulative | Annual |
 |-------------|---------|------------|--------|
-| **Weighted geometric (Primary)** | 0.034 | -99.97% | -20.4% |
+| **Weighted geometric (Primary)** | 0.035 | -99.96% | -20.3% |
 | Weighted arithmetic (Sensitivity) | 6.31 | -93.7% | -7.6% |
 
-**Key Finding**: Both aggregation methods show deep technological deflation. The v4.0 primary (geometric) is -99.97% cumulative; a weighted-arithmetic sensitivity lands at -93.7%. The arithmetic variant is published in [`data/v4/draft_output.json`](../data/v4/draft_output.json); the retired v3 weighting comparison is preserved in [VARIANTS.md](methodology/VARIANTS.md).
+**Key Finding**: Both aggregation methods show deep technological deflation. The v4.0.2 primary (geometric) is -99.96% cumulative; a weighted-arithmetic sensitivity lands at -93.4%. The arithmetic variant is published in [`data/v4/draft_output.json`](../data/v4/draft_output.json); the retired v3 weighting comparison is preserved in [VARIANTS.md](methodology/VARIANTS.md).
 
 ---
 

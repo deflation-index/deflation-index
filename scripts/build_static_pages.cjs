@@ -241,11 +241,18 @@ ${weightRows}
       </tbody>
     </table>
     <div class="di-prose">
-      <p>The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting">the weighting doc</a>: removing the factor entirely leaves the composite at −99.98% (published: −99.97%).</p>
+      <p>The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting">the weighting doc</a>: removing the factor entirely leaves the composite at −99.974% (published: −99.965%). Averaging arithmetically instead of geometrically gives −93.4%; both are in the data.</p>
       <h2>The line, and its reference</h2>
-      <p>The index is drawn against <strong>CPI-U</strong> (BLS, CPIAUCSL), indexed to 1990 = 100, so a nominal-dollar series has its context. Through 2025: technology ${H.di_2025_cumulative_pct}%, CPI +${Math.round(H.cpi_2025_cumulative_pct)}%. <strong>M2</strong> (FRED, M2SL) is published in the data for anyone who wants the monetary comparison and kept out of the headline.</p>
+      <p>The index is drawn against <strong>CPI-U</strong> (BLS series CUUR0000SA0, annual averages), indexed to 1990 = 100, so a nominal-dollar series has its context. Through 2025: technology ${H.di_2025_cumulative_pct}%, CPI +${Math.round(H.cpi_2025_cumulative_pct)}%. <strong>M2</strong> (FRED, M2SL) is published in the data for anyone who wants the monetary comparison and kept out of the headline.</p>
       <h2>The v4.0 correction</h2>
       <p>In 2026 we audited our own index and found the headline was too small: arithmetic averaging muted the fastest series, some early anchors were back-extrapolations rather than measurements, and some labels didn't match their series. v4.0 rebuilt the index on three rules — every series is the single metric its label claims, every datapoint traces to a published source, every series starts when defensible measurement starts. The audit memo is in <a href="https://github.com/deflation-index/deflation-index/tree/main/docs/methodology">the repository</a>, next to the data it criticizes.</p>
+      <h2>Known limits</h2>
+      <ul>
+        <li><strong>Annual values are interpolated.</strong> Each series is measured at anchor years (6 to 13 per series) and log-linearly interpolated between them. The anchors and their sources are in <a href="https://github.com/deflation-index/deflation-index/tree/main/data/v4">data/v4</a>.</li>
+        <li><strong>Computing mixes bases.</strong> Processing cost uses the lowest published $/GFLOPS record of each period: supercomputer and cluster Linpack results before 2011, consumer GPU peak single-precision specs after. The 1990 anchor is interpolated between 1984 and 1997. Treat the computing multiple as an order of magnitude, not a precise figure.</li>
+        <li><strong>Bandwidth splices two sources.</strong> DrPeering's informal US survey (1998–2010) and TeleGeography's lowest 10 GigE price in the most competitive markets (2022–2025).</li>
+        <li><strong>Nominal dollars throughout.</strong> Where a source publishes real (inflation-adjusted) prices, as IRENA and BloombergNEF do, we convert to nominal with CPI-U annual averages. In real terms, IRENA reports solar −89% and BloombergNEF reports battery packs −93% since 2010.</li>
+      </ul>
       <h2>Beside the index: AI</h2>
       <p>The cost of reaching a fixed AI benchmark score is charted as a <a href="/ai-price-of-capability.html">companion series</a> from Epoch AI's open data (CC BY 4.0). It is <strong>not</strong> part of the composite: the series is about three years long, and it prices a test score rather than a physical unit of capability.</p>
       <h2>What it isn't</h2>
@@ -432,6 +439,19 @@ ${techRows}
   console.log('built ai-price-of-capability.html');
 }
 
+// 404 page: Cloudflare Pages serves /404.html with a 404 status for unknown
+// paths. Without it, every unknown URL returns the homepage with a 200.
+function build404() {
+  const body = `<article class="di-page">
+    <h1>Page not found</h1>
+    <p class="dek">There is nothing at this address. The charts are on the <a href="/">home page</a>; the data files are listed in the <a href="/docs/reference/API.md">file list</a>.</p>
+  </article>`;
+  fs.writeFileSync(path.join(ROOT, '404.html'),
+    shell({ title: 'Page not found — The Deflation Index', description: 'Page not found.', canonical: `${ORIGIN}/`, body, active: '' })
+      .replace('<meta name="robots" content="index,follow">', '').replace('<head>', '<head>\n<meta name="robots" content="noindex">'));
+  console.log('built 404.html');
+}
+
 // ---------------------------------------------------------------------------
 fs.mkdirSync(path.join(ROOT, 'sectors'), { recursive: true });
 const AI_CTX = { records: readCSV(`${AI_DIR}/ai_cost_records.csv`), traces: readCSV(`${AI_DIR}/ai_cost_traces.csv`) };
@@ -441,4 +461,5 @@ buildCompanionAI();
 DI.sectors.forEach(buildSector);
 buildSectorsIndex();
 buildMethod();
+build404();
 console.log('static pages done.');

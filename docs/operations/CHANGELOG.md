@@ -5,6 +5,37 @@ All notable changes to the Deflation Index will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.1] - 2026-12-07 — data corrections from a pre-launch audit
+
+A red-team audit re-derived every headline number from its primary source. Four data errors were
+found and corrected; the composite series is now **v4.0.2**. Full audit notes are kept outside the site.
+
+### Fixed - DATA
+- **CPI-U line.** The published CPI series matched no standard BLS construction (annual average,
+  December or January basis), with errors up to 12.5 index points (2013–2014) and a false flat spell
+  in 2003–2005. Replaced with BLS CPI-U, U.S. city average, not seasonally adjusted (CUUR0000SA0),
+  **annual averages**, 1990 = 100: 2025 = 246.32 (+146.3%), previously 250.10 (+150.1%).
+  Source: api.bls.gov, retrieved 2026-12-07 (1990 = 130.7, 2025 = 321.943).
+- **M2 line.** Replaced with FRED M2SL annual averages (1990 = 3,222.2 B; 2025 = 21,936.6 B; index 680.8,
+  previously 675.69; the old series was off by up to 34 points in 2020).
+- **Battery packs, 2010 and 2015.** The 2010 anchor ($1,160/kWh) is BloombergNEF's figure in *real 2018*
+  dollars, not 2010 dollars. Converted to nominal like every other series: 2010 = $1,007/kWh,
+  2015 = $352/kWh (BNEF real-2018 $373; replaces an unverified $384). Transportation is now −89.3%
+  since 2010 (was −90.7%). BNEF's own real-terms figure is −93%.
+- **Solar and memory conversions** from real to nominal dollars now use CPI-U annual averages
+  (previously January index values, and an unpublished CPI(2025) = 318.627). Solar stays −84.1%.
+- **Composite:** 2025 = 0.0353 (1990 = 100), −99.96% (previously 0.0345, −99.97%).
+  "$100 of 1990 technology now costs 3.5¢" (previously rounded to 3¢); "$246" (previously $250).
+
+### Fixed - SITE
+- Unknown URLs now return a real 404 page instead of the homepage with a 200.
+- `/data/` and `/data/v4/` redirect to the file list and the GitHub folder.
+- `constants.json`: the `cpi` object now holds 2025 values; the stale `supplemental_2025` block is marked superseded.
+- `master_index.json` gains `cpi_index` and `cpi_yoy_change`.
+- `explore.html` no longer loads Google Fonts.
+- Method page: new "Known limits" section (interpolation, mixed computing bases, bandwidth splice, real vs nominal).
+- The retired essay document `docs/about/WHY_TECHNOLOGY_MATTERS.md` redirects to the method page.
+
 ## [4.1.0] - 2026-12-06 — the record reopens
 
 The August 2026 freeze is lifted. The project is maintained independently, with no company behind it.

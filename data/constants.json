@@ -1,19 +1,19 @@
 {
-  "version": "4.1.0",
-  "last_updated": "2026-12-06",
+  "version": "4.1.1",
+  "last_updated": "2026-12-07",
   "description": "Single source of truth for Deflation Index statistics. v4.0.0 is the audited rebuild: every sector is a single sourced metric (computing = compute/storage/memory geometric blend since 1990; communications = wholesale IP transit since 1998; energy = IRENA utility PV LCOE since 2010; transportation = BNEF Li-ion pack since 2010), aggregated with weighted geometric means. Late-start sectors hold at 100 before their first datapoint. Anchor provenance and verification status: data/v4/*.csv; arithmetic sensitivity: data/v4/draft_output.json; audit: docs/methodology/AUDIT_2026-07_COMPUTING_SERIES.md. Ledger closed under the four verification standards (sources_manifest.md). v4.0.1: weighting-circularity disclosure and no-deflationary-force sensitivity published (data/v4/sensitivity_no_df.json). v4.1.0 (December 2026): index values unchanged and measured through 2025; the 2025-only freeze is lifted, and an AI price-of-capability companion series (Epoch AI, CC BY 4.0) is published separately in data/companion/ and is not part of the composite.",
   "sources": {
     "m2": {
       "name": "Federal Reserve FRED Series M2SL",
       "url": "https://fred.stlouisfed.org/series/M2SL",
-      "retrieved": "2026-04-20",
-      "notes": "Seasonally adjusted, monthly data. 2025 monthly series in supplemental_2025.m2.monthly_2025_billions."
+      "retrieved": "2026-12-07",
+      "notes": "FRED M2SL, annual averages of monthly seasonally adjusted data."
     },
     "cpi": {
-      "name": "Bureau of Labor Statistics CPI-U",
-      "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-      "retrieved": "2026-04-20",
-      "notes": "Oct 2025 interpolated per supplemental_2025.cpi.data_quality_note."
+      "name": "Bureau of Labor Statistics CPI-U, U.S. city average, all items, not seasonally adjusted (CUUR0000SA0), annual averages",
+      "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+      "retrieved": "2026-12-07",
+      "notes": "1990 = 130.7; 2025 = 321.943 (BLS annual average; October 2025 was not collected and BLS computed the 2025 average without it)."
     },
     "di": {
       "name": "Deflation Index v4 anchor ledger",
@@ -24,224 +24,272 @@
     "base_year": 1990,
     "base_value": 100.0,
     "end_year": 2025,
-    "end_value": 0.0345,
-    "cumulative_deflation_percent": -99.97,
-    "cagr_percent": -20.37,
-    "value_2024": 0.0364,
-    "cumulative_2024_percent": -99.964,
+    "end_value": 0.0353,
+    "cumulative_deflation_percent": -99.96,
+    "cagr_percent": -20.31,
+    "value_2024": 0.0375,
+    "cumulative_2024_percent": -99.963,
     "aggregation": "weighted geometric mean",
-    "description": "Technology cost index, 1990=100, v4 geometric"
+    "description": "Technology cost index, 1990=100, v4 geometric",
+    "series_version": "4.0.2"
   },
   "m2_money_supply": {
     "base_year": 1990,
-    "base_value_billions": 3276.8,
-    "end_year": 2024,
-    "end_value_billions": 21300,
+    "base_value_billions": 3222.2,
+    "end_year": 2025,
+    "end_value_billions": 21936.6,
     "index_base_year": 1990,
-    "index_2024": 650.2,
-    "cumulative_expansion_percent": 550.2,
-    "cagr_percent": 5.66,
-    "multiplier": 6.5,
-    "description": "M2 money stock index, 1990=100, from FRED M2SL",
+    "index_2024": 655.11,
+    "cumulative_expansion_percent": 580.8,
+    "cagr_percent": 5.63,
+    "multiplier": 6.81,
+    "description": "M2 money stock index, 1990=100, FRED M2SL annual averages",
     "annual_data": {
       "1990": {
-        "value_billions": 3276.8,
+        "value_billions": 3222.2,
         "index": 100.0,
         "yoy_percent": null
       },
       "1991": {
-        "value_billions": 3377.0,
-        "index": 103.06,
-        "yoy_percent": 3.06
+        "value_billions": 3342.1,
+        "index": 103.72,
+        "yoy_percent": 3.72
       },
       "1992": {
-        "value_billions": 3430.3,
-        "index": 104.68,
-        "yoy_percent": 1.58
+        "value_billions": 3404.6,
+        "index": 105.66,
+        "yoy_percent": 1.87
       },
       "1993": {
-        "value_billions": 3480.9,
-        "index": 106.23,
-        "yoy_percent": 1.48
+        "value_billions": 3439.8,
+        "index": 106.75,
+        "yoy_percent": 1.03
       },
       "1994": {
-        "value_billions": 3496.7,
-        "index": 106.71,
-        "yoy_percent": 0.45
+        "value_billions": 3483.4,
+        "index": 108.11,
+        "yoy_percent": 1.27
       },
       "1995": {
-        "value_billions": 3640.7,
-        "index": 111.11,
-        "yoy_percent": 4.12
+        "value_billions": 3555.6,
+        "index": 110.35,
+        "yoy_percent": 2.07
       },
       "1996": {
-        "value_billions": 3820.1,
-        "index": 116.58,
-        "yoy_percent": 4.93
+        "value_billions": 3729.0,
+        "index": 115.73,
+        "yoy_percent": 4.88
       },
       "1997": {
-        "value_billions": 4033.4,
-        "index": 123.09,
-        "yoy_percent": 5.58
+        "value_billions": 3925.7,
+        "index": 121.83,
+        "yoy_percent": 5.27
       },
       "1998": {
-        "value_billions": 4377.4,
-        "index": 133.59,
-        "yoy_percent": 8.53
+        "value_billions": 4206.6,
+        "index": 130.55,
+        "yoy_percent": 7.16
       },
       "1999": {
-        "value_billions": 4635.0,
-        "index": 141.45,
-        "yoy_percent": 5.88
+        "value_billions": 4518.2,
+        "index": 140.22,
+        "yoy_percent": 7.41
       },
       "2000": {
-        "value_billions": 4917.2,
-        "index": 150.06,
-        "yoy_percent": 6.09
+        "value_billions": 4792.1,
+        "index": 148.72,
+        "yoy_percent": 6.06
       },
       "2001": {
-        "value_billions": 5431.2,
-        "index": 165.75,
-        "yoy_percent": 10.45
+        "value_billions": 5208.9,
+        "index": 161.66,
+        "yoy_percent": 8.7
       },
       "2002": {
-        "value_billions": 5784.7,
-        "index": 176.54,
-        "yoy_percent": 6.51
+        "value_billions": 5598.2,
+        "index": 173.74,
+        "yoy_percent": 7.47
       },
       "2003": {
-        "value_billions": 6071.7,
-        "index": 185.3,
-        "yoy_percent": 4.96
+        "value_billions": 5988.1,
+        "index": 185.84,
+        "yoy_percent": 6.96
       },
       "2004": {
-        "value_billions": 6412.2,
-        "index": 195.69,
-        "yoy_percent": 5.61
+        "value_billions": 6273.8,
+        "index": 194.71,
+        "yoy_percent": 4.77
       },
       "2005": {
-        "value_billions": 6674.1,
-        "index": 203.69,
-        "yoy_percent": 4.08
+        "value_billions": 6541.1,
+        "index": 203.0,
+        "yoy_percent": 4.26
       },
       "2006": {
-        "value_billions": 7033.6,
-        "index": 214.66,
-        "yoy_percent": 5.39
+        "value_billions": 6884.9,
+        "index": 213.67,
+        "yoy_percent": 5.26
       },
       "2007": {
-        "value_billions": 7438.4,
-        "index": 227.02,
-        "yoy_percent": 5.76
+        "value_billions": 7308.2,
+        "index": 226.81,
+        "yoy_percent": 6.15
       },
       "2008": {
-        "value_billions": 8153.7,
-        "index": 248.85,
-        "yoy_percent": 9.62
+        "value_billions": 7804.2,
+        "index": 242.2,
+        "yoy_percent": 6.79
       },
       "2009": {
-        "value_billions": 8483.9,
-        "index": 258.93,
-        "yoy_percent": 4.05
+        "value_billions": 8433.3,
+        "index": 261.72,
+        "yoy_percent": 8.06
       },
       "2010": {
-        "value_billions": 8662.3,
-        "index": 264.37,
-        "yoy_percent": 2.1
+        "value_billions": 8645.6,
+        "index": 268.31,
+        "yoy_percent": 2.52
       },
       "2011": {
-        "value_billions": 9314.6,
-        "index": 284.28,
-        "yoy_percent": 7.53
+        "value_billions": 9282.6,
+        "index": 288.08,
+        "yoy_percent": 7.37
       },
       "2012": {
-        "value_billions": 10020.8,
-        "index": 305.83,
-        "yoy_percent": 7.58
+        "value_billions": 10073.9,
+        "index": 312.64,
+        "yoy_percent": 8.52
       },
       "2013": {
-        "value_billions": 10672.7,
-        "index": 325.73,
-        "yoy_percent": 6.51
+        "value_billions": 10752.4,
+        "index": 333.7,
+        "yoy_percent": 6.74
       },
       "2014": {
-        "value_billions": 11361.4,
-        "index": 346.75,
-        "yoy_percent": 6.45
+        "value_billions": 11414.4,
+        "index": 354.24,
+        "yoy_percent": 6.16
       },
       "2015": {
-        "value_billions": 12046.6,
-        "index": 367.67,
-        "yoy_percent": 6.03
+        "value_billions": 12074.4,
+        "index": 374.73,
+        "yoy_percent": 5.78
       },
       "2016": {
-        "value_billions": 12888.0,
-        "index": 393.34,
-        "yoy_percent": 6.98
+        "value_billions": 12892.2,
+        "index": 400.11,
+        "yoy_percent": 6.77
       },
       "2017": {
-        "value_billions": 13603.6,
-        "index": 415.18,
-        "yoy_percent": 5.55
+        "value_billions": 13621.5,
+        "index": 422.74,
+        "yoy_percent": 5.66
       },
       "2018": {
-        "value_billions": 14254.5,
-        "index": 435.05,
-        "yoy_percent": 4.78
+        "value_billions": 14141.6,
+        "index": 438.88,
+        "yoy_percent": 3.82
       },
       "2019": {
-        "value_billions": 14917.2,
-        "index": 455.28,
-        "yoy_percent": 4.65
+        "value_billions": 14863.8,
+        "index": 461.29,
+        "yoy_percent": 5.11
       },
       "2020": {
-        "value_billions": 18321.7,
-        "index": 559.19,
-        "yoy_percent": 22.83
+        "value_billions": 17696.6,
+        "index": 549.21,
+        "yoy_percent": 19.06
       },
       "2021": {
-        "value_billions": 20715.5,
-        "index": 632.25,
-        "yoy_percent": 13.07
+        "value_billions": 20546.1,
+        "index": 637.64,
+        "yoy_percent": 16.1
       },
       "2022": {
-        "value_billions": 21321.9,
-        "index": 650.75,
-        "yoy_percent": 2.93
+        "value_billions": 21588.5,
+        "index": 669.99,
+        "yoy_percent": 5.07
       },
       "2023": {
-        "value_billions": 20867.3,
-        "index": 636.88,
-        "yoy_percent": -2.13
+        "value_billions": 20850.7,
+        "index": 647.1,
+        "yoy_percent": -3.42
       },
       "2024": {
-        "value_billions": 21300.0,
-        "index": 650.2,
-        "yoy_percent": 2.07
+        "value_billions": 21108.9,
+        "index": 655.11,
+        "yoy_percent": 1.24
+      },
+      "2025": {
+        "value_billions": 21936.6,
+        "index": 680.8,
+        "yoy_percent": 3.92
       }
-    }
+    },
+    "index_2025": 680.8
   },
   "cpi": {
     "base_year": 1990,
     "base_index": 100.0,
-    "end_year": 2024,
-    "end_index": 243.5,
-    "cumulative_inflation_percent": 143.5,
-    "cagr_percent": 2.65,
-    "multiplier": 2.44,
-    "description": "Consumer Price Index, rebased to 1990=100"
+    "base_value": 130.7,
+    "end_year": 2025,
+    "end_value": 321.943,
+    "end_index": 246.32,
+    "cumulative_inflation_percent": 146.32,
+    "cagr_percent": 2.61,
+    "multiplier": 2.463,
+    "index_2024": 240.01,
+    "description": "CPI-U (BLS CUUR0000SA0) annual averages, rebased to 1990=100",
+    "annual_index": {
+      "1990": 100.0,
+      "1991": 104.21,
+      "1992": 107.35,
+      "1993": 110.56,
+      "1994": 113.39,
+      "1995": 116.6,
+      "1996": 120.05,
+      "1997": 122.8,
+      "1998": 124.71,
+      "1999": 127.47,
+      "2000": 131.75,
+      "2001": 135.5,
+      "2002": 137.64,
+      "2003": 140.78,
+      "2004": 144.53,
+      "2005": 149.43,
+      "2006": 154.25,
+      "2007": 158.64,
+      "2008": 164.73,
+      "2009": 164.14,
+      "2010": 166.84,
+      "2011": 172.1,
+      "2012": 175.66,
+      "2013": 178.24,
+      "2014": 181.13,
+      "2015": 181.34,
+      "2016": 183.63,
+      "2017": 187.54,
+      "2018": 192.12,
+      "2019": 195.61,
+      "2020": 198.02,
+      "2021": 207.32,
+      "2022": 223.91,
+      "2023": 233.13,
+      "2024": 240.01,
+      "2025": 246.32
+    }
   },
   "gap_analysis": {
     "di_m2_gap": {
-      "annual_pp": 26.03,
-      "annual_rounded": 26.0,
+      "annual_pp": 25.94,
+      "annual_rounded": 25.9,
       "description": "Annual gap between DI deflation rate and M2 expansion rate",
-      "formula": "|DI annual rate| + M2 annual rate = |-20.37| + 5.66 = 26.03"
+      "formula": "|DI annual rate| + M2 annual rate = |-20.31| + 5.63"
     },
     "abundance_gap": {
-      "cumulative_pp": 526,
-      "description": "Cumulative gap: tech savings + monetary expansion - actual inflation",
-      "formula": "|DI cumulative| + M2 cumulative - CPI cumulative (2025) = 99.97 + 575.69 - 150.10 = 525.6"
+      "cumulative_pp": 534,
+      "description": "Cumulative gap: tech savings + monetary expansion - actual inflation (percentage points; a descriptive sum, not a measured quantity)",
+      "formula": "|DI cumulative| + M2 cumulative - CPI cumulative (2025) = 99.96 + 580.8 - 146.32"
     }
   },
   "sector_weights": {
@@ -253,21 +301,22 @@
   },
   "key_statistics_for_display": {
     "hero_numbers": {
-      "di_annual": "-20.4%",
-      "di_cumulative": "-99.97%",
-      "m2_annual": "+5.7%",
-      "m2_cumulative": "+576% (2025)",
-      "gap_annual": "26.0pp"
+      "di_annual": "-20.3%",
+      "di_cumulative": "-99.96%",
+      "cpi_cumulative": "+146%",
+      "m2_annual": "+5.6%",
+      "m2_cumulative": "+581% (2025)",
+      "gap_annual": "25.9pp"
     },
     "prose_descriptions": {
-      "di": "Technology made things 99.97% cheaper (1990-2025, v4 geometric)",
-      "m2": "Money supply expanded 576% (6.8x) over the same period",
-      "gap": "Technology deflates ~20% a year against money growing 5.7% - a 26-point annual gap"
+      "di": "Technology inputs became 99.96% cheaper per unit of capability (1990-2025, v4 geometric)",
+      "cpi": "Consumer prices (CPI-U, annual average) rose 146% over the same period",
+      "m2": "Money supply (M2) expanded 581% (6.8x) over the same period"
     }
   },
   "supplemental_2025": {
-    "status": "early_read",
-    "description": "Measured 2025 monetary data from live FRED retrieval plus published 2025 sector headlines. The weighted Deflation Index remains 1990-2024; 2025 is integrated into the headline DI in v4.0 when IRENA & NREL publish (mid-2026).",
+    "status": "superseded",
+    "description": "Historical early-read snapshot retrieved 2026-04-20, kept for the record. 2025 is a measured year in the headline index since v4.0; use deflation_index, cpi and m2_money_supply above, not this block.",
     "retrieved": "2026-04-20",
     "retrieval_method": "FRED CSV direct download (M2SL, CPIAUCSL)",
     "m2": {

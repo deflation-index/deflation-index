@@ -124,7 +124,7 @@ function HeroBattery({ T }) {
       <text x="150" y="190" textAnchor="middle" fontFamily={T.font} fontSize="28" fontWeight="600" fill={T.bg}>$108</text>
       <text x="150" y="210" textAnchor="middle" fontFamily={T.mono} fontSize="9" fill={T.bg} letterSpacing=".1em" opacity="0.85">PER kWh · 2025</text>
       {/* Drop arrow */}
-      <text x="160" y="290" textAnchor="middle" fontFamily={T.mono} fontSize="11" fill={T.inkMute}>2010 · $1,160</text>
+      <text x="160" y="290" textAnchor="middle" fontFamily={T.mono} fontSize="11" fill={T.inkMute}>2010 · ~$1,000</text>
       <path d="M 160 300 L 160 330" stroke={T.accent2} strokeWidth="2" strokeLinecap="round"/>
       <polygon points="155,322 165,322 160,335" fill={T.accent2}/>
       <text x="160" y="356" textAnchor="middle" fontFamily={T.font} fontSize="20" fontWeight="500" fill={T.ink}>−91% in 15 yrs</text>
