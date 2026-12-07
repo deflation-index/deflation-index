@@ -1,11 +1,11 @@
-> **Out of date (2026-12-07):** figures below predate the v4.0.2 data corrections. Current numbers: technology −99.96% (1990–2025), CPI-U +146%, battery packs −89.3% since 2010. See `data/constants.json` and `docs/operations/CHANGELOG.md`.
+> **Updated 7 December 2026 (site v4.1.2, composite series v4.0.2).** Headline figures below match `data/constants.json`. Some older sector colour in the body may still predate v4; the method page and `data/v4/` are authoritative.
 
 > **Updated for v4.0.0 (2026-07-13).** Headline figures below use the audited v4 geometric index. Sector-level details predating v4 are superseded by [`data/v4/sources_manifest.md`](../../data/v4/sources_manifest.md).
 
 # Executive Summary: The Deflation Index
 ## Measuring Technological Progress and the Missing Abundance (1990–2025)
 
-**Version**: 4.0.0 (Audited Geometric Rebuild)
+**Version**: site 4.1.2, composite series 4.0.2
 **Date**: January 2026
 **Status**: Publication-Ready | FRED-Verified | Zero Formula Errors
 
@@ -23,12 +23,12 @@
 
 ### Technology Deflation (Deflation Index)
 - **Annual Average**: -20.4% deflation per year (v4 geometric)
-- **Cumulative**: -99.97% total deflation over 35 years (1990–2025)
+- **Cumulative**: -99.96% total deflation over 35 years (1990–2025)
 - **Meaning**: What cost $100 in 1990 costs about 3 cents in 2025
 
 ### M2 Money Supply Expansion (FRED M2SL)
 - **Annual Average**: +5.7% growth per year (precise: 5.66%)
-- **Cumulative**: +576% total growth 1990–2025 (2024: +550.2%)
+- **Cumulative**: +580.8% total growth 1990–2025 (FRED M2SL annual averages)
 - **Multiplier**: 6.5x increase
 - **Meaning**: Money supply grew from $3.28T to $21.3T
 - **Source**: Federal Reserve FRED Series M2SL (verified December 2025)
@@ -52,9 +52,9 @@
 
 **The Gap = Redistribution of Productivity Gains**
 
-Technology made its input layer 99.97% cheaper. Money expansion added 576% of pressure.
+Technology made its input layer 99.96% cheaper. Money expansion added 580.8% of pressure.
 
-Consumer prices (CPI) rose only 150%.
+Consumer prices (CPI-U, annual average) rose 146%.
 
 **The ~526-point cumulative gap represents productivity gains that flowed elsewhere:**
 1. **Asset Appreciation**: Stocks +1,500%, housing +400% (not captured in CPI)
@@ -86,7 +86,7 @@ Consumer prices (CPI) rose only 150%.
 - **Coverage**: 1990-2024 (35 years, 211 formulas, 0 errors)
 
 ### 4. Transportation (17.65% weight)
-- **Cumulative**: 88% deflation since 2010 (EV batteries: $1,160/kWh → $139/kWh)
+- **Cumulative**: −89.3% since 2010 in nominal dollars (EV battery packs: about $1,007/kWh in 2010 dollars → $108/kWh in 2025; BNEF's 2010 figure of $1,160 was in real 2018 dollars).
 - **Components**: EV batteries (60%), Autonomous tech (25%), Vehicle efficiency (10%), Ridesharing (5%)
 - **Annual Rate**: 18-22% deflation
 - **Coverage**: 2010-2024 (15 years, 64 formulas, 0 errors)

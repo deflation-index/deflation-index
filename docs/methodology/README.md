@@ -80,7 +80,7 @@ Where:
 |--------|-------|
 | 1990 Baseline | 100.00 |
 | 2025 Value | 0.034 |
-| Cumulative Deflation | -99.97% |
+| Cumulative Deflation | -99.96% |
 | Annual Rate (CAGR) | -20.4% |
 
 ### M2 Money Supply (FRED M2SL)

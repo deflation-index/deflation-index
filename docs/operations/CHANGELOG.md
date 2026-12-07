@@ -5,6 +5,44 @@ All notable changes to the Deflation Index will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.2] - 2026-12-07 — cache-busting and copy consistency
+
+No change to the v4.0.2 composite series. This release makes sure a visitor
+cannot keep seeing a previous release's numbers.
+
+### Fixed - CACHING
+- `/src/data.js` and `/dist/*.js` were served with `max-age=14400,
+  stale-while-revalidate=86400`. After v4.1.1 merged, a cached copy of those
+  files kept the explore app on the old freeze banner and the pre-correction
+  CPI line. The explore app now loads content-hashed `/b/<name>.<hash>.js`
+  (immutable). HTML, JSON, and the unhashed fallback paths revalidate
+  (`max-age=0, must-revalidate`).
+- After deploy, purge the zone cache: Cloudflare dashboard → Caching →
+  Configuration → Purge Everything. See `docs/operations/CACHE.md`.
+
+### Fixed - COPY
+- Computing narrative and home/share cards no longer say "nine-million-fold"
+  or "the steepest in economic history"; they describe a decline of hundreds
+  of thousands to millions of times, depending on how it is measured.
+- Explore method copy, chart captions, `src/data.js` header, and
+  `constants.json` no longer present v4.0 / v4.1.0 as the current version.
+  The single current site version is **4.1.2**, from `site_version.json`.
+- Docs that were still on −99.97 / +150% / +576% / $1,160 as current figures
+  were updated. The leftover essay `docs/about/WHY_TECHNOLOGY_MATTERS.md` is
+  removed from the tree (git history keeps it; the URL still redirects to
+  `/method`).
+- The OG card (`assets/logo/marks/di_og_card.svg` / `.png`) now reads
+  TECH −99.96% · M2 +580.8% · CPI +146%. Pages themselves use the
+  `share/*.png` chart cards.
+- `/explore` percentage formatters no longer round −99.96% (or the
+  computing and communications drops) to −100%. Battery copy is −89.3%
+  in 15 years, from the series, in both the hero and the sectors view.
+- The computing dollar-calculator no longer shows ×9.3M; it uses the same
+  “hundreds of thousands to millions of times, depending on how it is
+  measured” wording as the rest of the site.
+- `/method` current labels (the kicker and the table caption) now say
+  v4.1.2. Historical “v4.0 rebuilt the index…” lines are unchanged.
+
 ## [4.1.1] - 2026-12-07 — data corrections from a pre-launch audit
 
 A red-team audit re-derived every headline number from its primary source. Four data errors were

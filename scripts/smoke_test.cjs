@@ -76,6 +76,63 @@ check('sitemap has no stories', !read('sitemap.xml').includes('/stories'));
 check('old /data/api/ paths redirect to api_legacy_v3.0', /\/data\/api\/\*\s+\/data\/api_legacy_v3.0\/:splat\s+301/.test(read('_redirects')));
 
 
+
+// ---------- stale-figure sweep of everything the site serves ----------
+const stale = require('./stale_patterns.cjs');
+const versions = require('../site_version.json');
+const walk = (dir, acc = []) => {
+  for (const ent of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+    const rel = path.join(dir, ent.name);
+    if (ent.isDirectory()) walk(rel, acc);
+    else acc.push(rel);
+  }
+  return acc;
+};
+const served = [
+  'index.html', 'method.html', 'explore.html', '404.html', 'ai-price-of-capability.html',
+  'src/data.js', 'src/app.jsx', 'src/abundance-v2-pages.jsx', 'src/abundance-v2.jsx', 'src/DIChart.jsx',
+  ...['DIChart', 'abundance-v2', 'abundance-v2-pages', 'app'].map(f => `dist/${f}.js`),
+  ...walk('sectors').filter(f => f.endsWith('.html')),
+  ...walk('share/cards').filter(f => f.endsWith('.html')),
+  ...walk('assets').filter(f => /\.(svg|txt|json)$/.test(f)),
+  'data/constants.json', 'data/master_index.json', 'site_version.json',
+  ...fs.existsSync(path.join(ROOT, 'b')) ? walk('b') : [],
+];
+for (const f of served) {
+  if (!exists(f)) { check(`stale sweep: ${f} exists`, false); continue; }
+  const text = read(f);
+  for (const { name, re } of stale) {
+    const m = text.match(re);
+    check(`${f}: no ${name}`, !m);
+    if (m) console.error('  HIT', f, name, '→', m[0]);
+  }
+}
+check('explore.html loads hashed /b/ assets', /src="\/b\/data\.[a-f0-9]{10}\.js"/.test(read('explore.html')) && /src="\/b\/app\.[a-f0-9]{10}\.js"/.test(read('explore.html')));
+check('explore.html does not load unhashed /src/data.js or /dist/*.js', !/src="(?:src\/data\.js|dist\/[^"]+)"/.test(read('explore.html')));
+check('site_version matches package.json and constants',
+  require('../package.json').version === versions.site &&
+  JSON.parse(read('data/constants.json')).version === versions.site);
+check('site_version is 4.1.2', versions.site === '4.1.2' && versions.series === '4.0.2');
+check('essay file is not in the tree', !exists('docs/about/WHY_TECHNOLOGY_MATTERS.md'));
+check('_headers: hashed /b/ is immutable', /\/b\/\*\s*\n\s*Cache-Control: public, max-age=31536000, immutable/.test(read('_headers')));
+check('_headers: /src and /dist must revalidate',
+  /\/src\/\*\s*\n\s*Cache-Control: public, max-age=0, must-revalidate/.test(read('_headers')) &&
+  /\/dist\/\*\s*\n\s*Cache-Control: public, max-age=0, must-revalidate/.test(read('_headers')));
+
+check('method kicker and caption use the current site version',
+  read('method.html').includes('Method · v' + versions.site) &&
+  read('method.html').includes('sources (v' + versions.site + ')') &&
+  !/Method · v4\.0(?!\.\d)/.test(read('method.html')));
+check('formatPercent: composite is −99.96%, not −100%', DI.formatPercent(-99.96, false) === '\u221299.96%');
+check('formatPercent: computing drop does not round to −100%',
+  DI.formatPercent(-99.99999, false) !== '\u2212100%' && !/[-−]100%/.test(DI.formatPercent(-99.99999, false)));
+check('formatPercent: communications is not −100%',
+  !/[-−]100%/.test(DI.formatPercent(-99.994, false)));
+check('formatPercent: batteries are −89.3%', DI.formatPercent(-89.3, false) === '\u221289.3%');
+const imgCheck = require('./check_image_text.cjs');
+check('image-text manifest: no failures', imgCheck.failed === 0);
+
+
 // ---------- interactive app ----------
 const dom = new JSDOM('<!doctype html><html><body><div id="app"></div></body></html>', {
   url: 'https://deflationindex.com/explore.html', runScripts: 'outside-only', pretendToBeVisual: true,
@@ -97,17 +154,53 @@ for (const f of ['DIChart', 'abundance-v2', 'abundance-v2-pages', 'app']) {
 }
 check('explore.html loads no essay renderer', !read('explore.html').includes('marked'));
 
-setTimeout(() => {
-  const h1 = w.document.getElementById('app').innerHTML;
+function renderedText() {
+  return (w.document.getElementById('app') || w.document.body).innerHTML;
+}
+function go(hash) {
+  return new Promise((resolve) => {
+    w.location.hash = hash;
+    setTimeout(() => resolve(renderedText()), 300);
+  });
+}
+function staleHits(label, html) {
+  for (const { name, re } of stale) {
+    const m = html.match(re);
+    check(`rendered ${label}: no ${name}`, !m);
+    if (m) console.error('  HIT rendered', label, name, '→', m[0]);
+  }
+}
+
+setTimeout(async () => {
+  const h1 = renderedText();
   check('explore: app mounts on explore by default', h1.includes('Comparison year A') && h1.includes('Dollar amount'));
   check('explore: no stories nav', !/Stories|#\/stories/.test(h1));
-  w.location.hash = '#/method';
-  setTimeout(() => {
-    const h2 = w.document.getElementById('app').innerHTML;
-    check('explore: method route renders formula', h2.includes('DI(t)'));
-    let failed = 0;
-    for (const [name, ok] of results) { console.log(ok ? 'PASS' : 'FAIL', name); if (!ok) failed++; }
-    console.log(failed ? `\n${failed} check(s) failed` : '\nAll checks passed');
-    process.exit(failed ? 1 : 0);
-  }, 250);
+  check('explore: computing calculator has no ×9.3M', !/[×xX]9\.3M/.test(h1) && !/9\.3 million/i.test(h1));
+  staleHits('#/explore', h1);
+
+  const routes = {
+    '#/method': 'DI(t)',
+    '#/sectors': 'Sectors',
+    '#/sectors/computing': null,
+    '#/sectors/communications': null,
+    '#/sectors/energy': null,
+    '#/sectors/transportation': null,
+    '#/home': null,
+  };
+  for (const [hash, needle] of Object.entries(routes)) {
+    const html = await go(hash);
+    if (needle) check(`explore: ${hash} renders expected copy`, html.includes(needle));
+    if (hash === '#/sectors/computing' || hash === '#/sectors/communications' || hash === '#/sectors') {
+      check(`explore: ${hash} does not say −100%`, !/[-−]100%/.test(html));
+    }
+    if (hash === '#/sectors/transportation' || hash === '#/sectors') {
+      check(`explore: ${hash} uses −89.3% (not −91% / −89%)`, html.includes('\u221289.3%') && !/[-−]91%\s*in\s*15/.test(html));
+    }
+    staleHits(hash, html);
+  }
+
+  let failed = 0;
+  for (const [name, ok] of results) { console.log(ok ? 'PASS' : 'FAIL', name); if (!ok) failed++; }
+  console.log(failed ? `\n${failed} check(s) failed` : '\nAll checks passed');
+  process.exit(failed ? 1 : 0);
 }, 500);

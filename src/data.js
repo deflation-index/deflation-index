@@ -1,5 +1,8 @@
-// Deflation Index data — index series v4.0 (generated from data/v4/draft_output.json); site release v4.1.0
-// Available on window.DI
+// Deflation Index data — composite series v4.0.2 (generated from data/v4/draft_output.json); site release v4.1.2
+// Available on window.DI. Versions also on window.DI_SITE_VERSION / window.DI_SERIES_VERSION.
+
+window.DI_SITE_VERSION = '4.1.2';
+window.DI_SERIES_VERSION = '4.0.2';
 
 window.DI = (function(){
   // 1990–2025 inclusive (36 years). v4.0.0: all four sectors
@@ -32,7 +35,7 @@ window.DI = (function(){
      raw1990:'~$963k/GFLOPS · $9,000/GB disk', raw2025:'$0.0123/GFLOPS · $0.010/GB disk',
      buysPer100: {then: '0.0001 GFLOPS', now: '8,130 GFLOPS (8.1 TFLOPS)'},
      tangible:{then:'A GFLOP of compute cost roughly a million dollars. A gigabyte of disk: $9,000.', now:'A penny buys the GFLOP; the gigabyte costs one cent.'},
-     narrative:'Moore\'s Law, then GPUs, then the AI accelerator boom — a roughly nine-million-fold composite decline, the steepest in economic history. One honest wrinkle: memory and storage prices turned UP in late 2025 on AI datacenter demand.',
+     narrative:'Moore\'s Law, then GPUs, then the AI accelerator boom — a decline of hundreds of thousands to millions of times, depending on how it is measured (see Known limits). One honest wrinkle: memory and storage prices turned UP in late 2025 on AI datacenter demand.',
      sources:['Cost-of-computing record','Komorowski / Backblaze','McCallum']},
 
     {id:'communications', name:'Communications', icon:'wave', weight:0.2353, metric:'$/Mbps·mo transit',
@@ -106,7 +109,7 @@ window.DI = (function(){
     {year:2000, title:'Computing bends the curve', text:"The dot-com boom wires the world. A commodity cluster delivers a GFLOPS for $640. A gigabyte of disk: $10. Wholesale internet transit, first surveyed in 1998 at $1,200/Mbps, is already at $675."},
     {year:2010, title:'Measurement broadens', text:'IRENA starts tracking solar ($0.28/kWh in 2010 dollars). BloombergNEF\'s battery price series begins (about $1,007/kWh per pack in 2010 dollars). Two more sectors become measurable.'},
     {year:2020, title:'The stress test', text:'Pandemic supply shocks hit every sector at once. Battery packs stall near $137 for three years; solar\'s decline flattens. The curve bends — then resumes: packs fall to $115 by 2024.'},
-    {year:2025, title:'Where the line ends up', text:'Thirty-five years on, the index reads 0.03: the technology basket costs a three-thousandth of its 1990 price — roughly 20% cheaper every year, for thirty-five years straight. No other measured price series has done this.'},
+    {year:2025, title:'Where the line ends up', text:'Thirty-five years on, the index reads 0.0353: the technology basket costs about 3.5 cents on a 1990 hundred-dollar bill — roughly 20% cheaper every year, for thirty-five years straight. No other measured price series has done this.'},
     {year:2026, title:'The curve meets resistance', text:'For the first time in the record, parts of the curve turn up: AI demand pushes memory and storage prices higher, and solar\'s decline has flattened. Batteries keep falling — packs under $100/kWh. Whether technology deflation continues is now a live question. The index is measured through 2025; the 2026 point is added when its source series publish. Meanwhile AI inference became the fastest cost curve yet measured: about 13× cheaper per year for the same benchmark score (Epoch AI), tracked here as a companion series.'}
   ];
 
@@ -125,3 +128,38 @@ window.DI = (function(){
 
   return { years, di, m2, cpi, sectors, headline, early2025, timeline, dollarTest, dataEndMeasured, dataEndEarly };
 })();
+
+// Shared formatters. Percentages near ±100 keep enough decimals that they
+// never round to ±100% unless the value is actually ±100.
+window.DI.formatPercent = function formatPercent(v, plus) {
+  if (plus === undefined) plus = true;
+  if (!Number.isFinite(v)) return '';
+  const sign = v > 0 && plus ? '+' : (v < 0 ? '\u2212' : '');
+  const abs = Math.abs(v);
+  let decimals;
+  if (abs >= 99.5 && abs < 100) {
+    decimals = 2;
+    while (decimals < 6 && Number(abs.toFixed(decimals)) >= 100) decimals++;
+  } else if (abs < 10) {
+    decimals = 1;
+  } else if (Math.abs(abs - Math.round(abs)) < 0.05) {
+    decimals = 0;
+  } else {
+    decimals = 1;
+  }
+  let body = abs.toFixed(decimals);
+  if (decimals > 1) body = body.replace(/0+$/, '').replace(/\.$/, '');
+  return sign + body + '%';
+};
+window.DI.formatCompact = function formatCompact(n) {
+  const sign = n < 0 ? '\u2212' : '';
+  const abs = Math.abs(n);
+  let body;
+  if (abs >= 1e9) body = (abs/1e9).toFixed(1).replace(/\.0$/,'') + 'B';
+  else if (abs >= 1e6) body = (abs/1e6).toFixed(1).replace(/\.0$/,'') + 'M';
+  else if (abs >= 1e3) body = (abs/1e3).toFixed(1).replace(/\.0$/,'') + 'k';
+  else if (abs >= 1) body = abs.toFixed(0);
+  else if (abs >= 0.01) body = abs.toFixed(2);
+  else body = abs.toExponential(1);
+  return sign + body;
+};

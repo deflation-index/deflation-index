@@ -25,7 +25,6 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const ORIGIN = 'https://deflationindex.com';
-const OG_IMG = `${ORIGIN}/assets/logo/marks/di_og_card.png`;
 const TODAY = new Date().toISOString().slice(0, 10);
 
 // Load window.DI from src/data.js (classic script that assigns to window)
@@ -225,7 +224,7 @@ function buildMethod() {
     `      <tr><td><a href="/sectors/${s.id}.html">${esc(s.name)}</a></td><td>${esc(s.metric)}</td><td>${(s.weight * 100).toFixed(2)}%</td><td>${s.dataStart || 1990}</td><td>${s.sources.map(esc).join(', ')}</td></tr>`
   ).join('\n');
   const body = `  <article>
-    <div class="kickrow"><span class="kicker">Method · v4.0</span><span class="mins"><a href="/explore.html#/method">Interactive version</a></span></div>
+    <div class="kickrow"><span class="kicker">Method · v${KIT.VERSION}</span><span class="mins"><a href="/explore.html#/method">Interactive version</a></span></div>
     <h1>How it's built.</h1>
     <p class="dek">The Deflation Index measures cost per unit of capability: what a dollar buys in compute, bandwidth, kilowatt-hours, and stored energy. It is not a cost-of-living measure. The distance between the two is the subject. Mechanically: a weighted geometric mean of four technology-cost series, indexed to 1990 = 100, with CPI as the reference line.</p>
     <div class="di-prose">
@@ -234,7 +233,7 @@ function buildMethod() {
       <h2>The four series</h2>
     </div>
     <table class="di">
-      <caption>Sectors, weights, and sources (v4.0)</caption>
+      <caption>Sectors, weights, and sources (v${KIT.VERSION})</caption>
       <thead><tr><th>Sector</th><th>Metric</th><th>Weight</th><th>Starts</th><th>Sources</th></tr></thead>
       <tbody>
 ${weightRows}

@@ -6,68 +6,80 @@
 # every other rule, producing a doubled, ambiguous value. So Cache-Control
 # is set per-directory only, and /* carries security headers alone.
 #
-# HTML and JSON are NOT cacheable by this file. Measured in production:
-#   /vendor/*, /dist/*  -> cf-cache-status HIT
-#   /, /data/*.json     -> cf-cache-status DYNAMIC (straight to origin)
-# deflationindex.com is a Cloudflare zone with Pages behind it, and the
-# zone treats HTML and .json as uncacheable by default regardless of the
-# Cache-Control we send. Fixing that needs a zone Cache Rule:
-#   Caching > Cache Rules > Create rule
-#     If:  hostname eq "deflationindex.com"
-#     Then: Eligible for cache
-#           Edge TTL  - Use cache-control header if present, bypass if not
-#           Browser TTL - Respect origin
-# Rationale: the index changes at most a few times a year (annual data
-# updates), so it should be cached like near-static content.
+# Hashed, immutable files live under /b/<name>.<hash>.js (stamped at build
+# time). Everything that can carry a corrected number — HTML, JSON, and
+# non-hashed JS — must revalidate. Do not put a long TTL on /src/* or
+# /dist/*: those filenames do not change, and a cached copy of data.js or
+# an app bundle will keep serving old headlines (this is what left
+# explore#/home on the v4.0 freeze copy and the pre-correction CPI line
+# after v4.1.1 shipped).
 #
-# Note: Pages enforces its own max-age ceiling on static assets (observed:
-# 14400s), so the long TTLs below are an upper bound, not a guarantee.
+# After every production deploy, purge the zone cache:
+#   Cloudflare dashboard → Caching → Configuration → Purge Everything
+# See docs/operations/CACHE.md.
 
-# Version-pinned vendor libraries — the filename changes on upgrade, so
-# these can never go stale.
+# Version-pinned vendor libraries — the filename changes on upgrade.
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Logos and favicons.
+# Content-hashed build outputs (explore app + data). Filename changes
+# whenever the file changes, so these are safe to cache for a long time.
+/b/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Logos, favicons, self-hosted fonts (stable filenames). One day only.
 /assets/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=86400, must-revalidate
 
-# Compiled app bundles. Not version-pinned in the filename, so revalidate
-# hourly but serve stale while doing it.
+# Unhashed compiled bundles and data.js — fallback URLs only. The live
+# explore page loads /b/*, but anyone (or an old tab) hitting these
+# paths must not receive a hours-old copy.
 /dist/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-
+  Cache-Control: public, max-age=0, must-revalidate
 /src/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 
-# The dataset. Changes rarely; keep a revalidation window so an update or
-# correction still propagates within a day.
+# Dataset. Corrections must be visible immediately. CORS stays open.
 /data/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   Access-Control-Allow-Origin: *
 
-# HTML. These paths contain nothing but HTML, so they don't overlap the
-# rules above and no Cache-Control gets doubled. An explicit value here is
-# what makes the zone Cache Rule usable: Pages otherwise serves HTML as
-# max-age=0, must-revalidate, and a rule set to "use cache-control if
-# present" would then decline to cache it. Short browser TTL, long edge
-# reuse — a change still propagates in five minutes.
+# HTML, sitemap, robots — always revalidate. Pretty URLs included,
+# because Pages serves /method as well as /method.html.
 /
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /index.html
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
+/method
+  Cache-Control: public, max-age=0, must-revalidate
 /method.html
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
+/sectors
+  Cache-Control: public, max-age=0, must-revalidate
+/sectors/
+  Cache-Control: public, max-age=0, must-revalidate
 /sectors/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
+/explore
+  Cache-Control: public, max-age=0, must-revalidate
 /explore.html
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
+/ai-price-of-capability
+  Cache-Control: public, max-age=0, must-revalidate
 /ai-price-of-capability.html
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
+/404
+  Cache-Control: public, max-age=0, must-revalidate
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate
+/robots.txt
+  Cache-Control: public, max-age=0, must-revalidate
 
-# Share images (chart PNGs for social cards) and their source cards.
+# Share images and source cards (not hashed).
 /share/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
 /share/cards/*
   X-Robots-Tag: noindex
 

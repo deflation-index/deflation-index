@@ -146,7 +146,7 @@ function App() {
           ))}
         </div>
         <div style={{maxWidth:1100, margin:'2.5rem auto 0', paddingTop:'1.4rem', borderTop:'1px solid rgba(255,255,255,0.1)', display:'flex', justifyContent:'space-between', fontFamily:T.mono, fontSize:'.72rem', color:'rgba(255,255,255,0.5)', letterSpacing:'.06em'}}>
-          <span>v4.1.0 · DATA THROUGH 2025</span>
+          <span>{'v' + (window.DI_SITE_VERSION || '4.1.2') + ' · Data through 2025'}</span>
           <span>updated dec 2026 · maintained independently</span>
         </div>
       </footer>
