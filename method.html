@@ -162,6 +162,17 @@ details.more > .body { padding:0 1.2rem 1rem; }
 .di-prose ul.limits > li { margin:0 0 .8rem; }
 .di-prose ul.limits details.more { margin:0; }
 .di-prose details.more > .body > p:last-child { margin-bottom:0; }
+.bars.gapbars { margin:.2rem 0 1.3rem; max-width:40em; }
+ol.chain { list-style:none; padding:0; margin:.2rem 1.2rem 1rem; display:flex; flex-wrap:wrap; align-items:flex-start; gap:.6rem 0; }
+ol.chain > li { flex:1 1 0; min-width:min-content; padding:.2rem 1rem .2rem 0; }
+ol.chain > li + li { padding-left:1.6rem; position:relative; }
+ol.chain > li + li::before { content:'→'; position:absolute; left:0; top:.1rem; color:var(--muted); font-size:1.3rem; }
+ol.chain > li.res { flex-basis:100%; padding-left:0; margin-top:.8rem; padding-top:.8rem; border-top:1px solid var(--line); }
+ol.chain > li.res::before { content:none; }
+ol.chain .n { font-size:1.55rem; font-weight:700; letter-spacing:-.02em; color:var(--tech); line-height:1.1; white-space:nowrap; }
+ol.chain .l { font-size:.85rem; color:var(--muted); margin-top:.2rem; }
+@media (max-width:699px) { ol.chain { flex-direction:column; } ol.chain > li { flex:0 0 auto; } ol.chain > li + li { padding-left:0; padding-top:1.5rem; } ol.chain > li + li::before { content:'↓'; top:0; } }
+@media (min-width:700px) { ol.chain > li.res { flex-basis:0; margin-top:0; padding-top:.2rem; border-top:0; border-left:1px solid var(--line); padding-left:1.4rem; } }
 .cardlist { list-style:none; margin:1.6rem 0; padding:0; display:grid; gap:1rem; }
 @media (min-width:700px) { .cardlist { grid-template-columns:1fr 1fr; } }
 .cardlist a { display:block; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.3rem 1.4rem; text-decoration:none; color:inherit; height:100%; }
@@ -220,6 +231,13 @@ details.more > .body { padding:0 1.2rem 1rem; }
       </div></details>
       <h2 id="abundance-gap" style="scroll-margin-top:6rem">The abundance gap</h2>
       <p class="take">One number: what $100 of 1990 consumer goods costs today divided by what $100 of 1990 technology costs today.</p>
+      <div class="bars gapbars" role="img" aria-label="Bar comparison, 2025: $246.32 (CPI-U) against 8.2¢ (the Deflation Index), about 3,000×.">
+        <div class="bar"><div class="lab"><span>Everyday goods (CPI-U)</span><span class="v" style="color:var(--price)">$246.32</span></div>
+          <div class="track"><div class="fill" style="width:100%;background:var(--price)"></div></div></div>
+        <div class="bar"><div class="lab"><span>Technology (Deflation Index)</span><span class="v" style="color:var(--tech)">8.2¢</span></div>
+          <div class="track"><div class="fill" style="width:0.60%;background:var(--tech)"></div></div>
+          <div class="note">Abundance gap: about 3,000×.</div></div>
+      </div>
       <p>In 2025 that is $246.32 (CPI-U) against 8.2¢ (the Deflation Index), about 3,000×. It is published per year as <code>abundance_gap_ratio</code> in <a href="/data/master_index.json">master_index.json</a>. Older percentage-point versions in the JSON are marked deprecated.</p>
       <h2>The line, and its reference</h2>
       <p class="take">The index is drawn against <strong>CPI-U</strong> (BLS series CUUR0000SA0, annual averages), indexed to 1990 = 100, so a nominal-dollar series has its context.</p>
@@ -237,7 +255,13 @@ details.more > .body { padding:0 1.2rem 1rem; }
       <h2>Known limits</h2>
       <ul class="limits">
         <li><details class="more"><summary><strong>Annual values are interpolated.</strong></summary><div class="body di-prose"><p>Each series is measured at anchor years (6 to 13 per series) and log-linearly interpolated between them. The anchors and their sources are in <a href="https://github.com/deflation-index/deflation-index/tree/main/data/v4">data/v4</a>.</p></div></details></li>
-        <li id="limits-computing"><details class="more"><summary><strong>Computing is chain-linked, not one measure end to end.</strong></summary><div class="body di-prose"><p>No free, consistent price-performance series covers 1990–2025. Processing cost uses the record-low Linpack cost of complete systems up to 2007 (1990 is interpolated between 1984 and 1997). From 2007 it uses the launch price per peak single-precision (FP32) GFLOPS of NVIDIA's mid-range GeForce card (8800 GT in 2007 to RTX 5070 in 2025). The two are joined in a single year, 2007, so only changes within each measure count: about 20,000× from 1990 to 2007 and 33× from 2007 to 2025. The computing sector comes out about 530,000× cheaper. Reasonable alternatives (a different 2007 card, AMD's RX 9070 XT for 2025, top-tier x80 cards, Epoch AI's average GPU trend, AI Impacts' frontier range) give 310,000× to 1.4 million×. That means a headline between −99.90% and −99.94%. Launch prices are list prices, not street prices (RTX 5070 cards sold above $549 for much of 2025); most come from Wikipedia's NVIDIA GPU list, each checked against an NVIDIA release or launch review. Any error in the 2007 join carries into every later year. Details and sources: <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/COMPUTING_CHAIN_LINK.md">the computing note</a>.</p></div></details></li>
+        <li id="limits-computing"><details class="more"><summary><strong>Computing is chain-linked, not one measure end to end.</strong></summary>
+          <div class="body di-prose"><p>No free, consistent price-performance series covers 1990–2025. Processing cost uses the record-low Linpack cost of complete systems up to 2007 (1990 is interpolated between 1984 and 1997). From 2007 it uses the launch price per peak single-precision (FP32) GFLOPS of NVIDIA's mid-range GeForce card (8800 GT in 2007 to RTX 5070 in 2025). The two are joined in a single year, 2007, so only changes within each measure count: about 20,000× from 1990 to 2007 and 33× from 2007 to 2025. The computing sector comes out about 530,000× cheaper. Reasonable alternatives (a different 2007 card, AMD's RX 9070 XT for 2025, top-tier x80 cards, Epoch AI's average GPU trend, AI Impacts' frontier range) give 310,000× to 1.4 million×. That means a headline between −99.90% and −99.94%. Launch prices are list prices, not street prices (RTX 5070 cards sold above $549 for much of 2025); most come from Wikipedia's NVIDIA GPU list, each checked against an NVIDIA release or launch review. Any error in the 2007 join carries into every later year. Details and sources: <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/COMPUTING_CHAIN_LINK.md">the computing note</a>.</p></div></details>
+          <ol class="chain" aria-label="Chain-link steps">
+            <li><div class="n">about 20,000×</div><div class="l">Processing cost,<br>1990–2007</div></li>
+            <li><div class="n">33×</div><div class="l">Processing cost,<br>2007–2025 (NVIDIA GeForce cards)</div></li>
+            <li class="res"><div class="n">about 530,000×</div><div class="l">Computing sector,<br>1990–2025 (processing, storage, memory)</div></li>
+          </ol></li>
         <li><details class="more"><summary><strong>Bandwidth splices two sources.</strong></summary><div class="body di-prose"><p>DrPeering's informal US survey (1998–2010) and TeleGeography's lowest 10 GigE price in the most competitive markets (2022–2025).</p></div></details></li>
         <li><details class="more"><summary><strong>Nominal dollars throughout.</strong></summary><div class="body di-prose"><p>Where a source publishes real (inflation-adjusted) prices, as IRENA and BloombergNEF do, we convert to nominal with CPI-U annual averages. In real terms, IRENA reports solar −89% and BloombergNEF reports battery packs −93% since 2010.</p></div></details></li>
       </ul>
