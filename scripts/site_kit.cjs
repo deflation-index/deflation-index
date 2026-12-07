@@ -388,11 +388,14 @@ function homeModel(DI, ai) {
   return {
     H, S, techCents, cpiDollars, gapX, gapXs,
     cards: [
-      { id: 'computing', n: '530,000×', h: 'A dollar buys about 530,000 times more computing than in 1990 (range 310,000–1.4 million; see Known limits on the method page).',
+      { id: 'computing', n: '530,000×', h: 'A dollar buys that much more computing than in 1990 (range 310,000–1.4 million; see Known limits on the method page).',
+        shareH: 'A dollar buys about 530,000 times more computing than in 1990 (range 310,000–1.4 million; see Known limits on the method page).',
         src: 'Computing blend: $/GFLOPS (Linpack records to 2007, chain-linked to GPU peak FP32), $/GB disk, $/GB RAM · cost-of-computing record, NVIDIA, Backblaze, McCallum' },
-      { id: 'communications', n: `${(Math.round(commX / 1000) * 1000).toLocaleString('en-US')}×`, h: `Wholesale internet bandwidth is ${Math.round(commX / 1000).toLocaleString('en-US')},000× cheaper than in 1998.`,
+      { id: 'communications', n: `${(Math.round(commX / 1000) * 1000).toLocaleString('en-US')}×`, h: 'Wholesale internet bandwidth is cheaper than in 1998.',
+        shareH: `Wholesale internet bandwidth is ${Math.round(commX / 1000).toLocaleString('en-US')},000× cheaper than in 1998.`,
         src: 'Wholesale IP transit, $/Mbps per month · DrPeering (Norton), TeleGeography' },
-      { id: 'energy', n: `${String(S.energy.drop).replace('-', '−')}%`, h: 'Solar power fell 84% after 2010, then stopped falling.',
+      { id: 'energy', n: `${String(S.energy.drop).replace('-', '−')}%`, h: 'Solar power fell after 2010, then stopped falling.',
+        shareH: 'Solar power fell 84% after 2010, then stopped falling.',
         src: 'Utility-scale solar levelized cost, nominal $ · IRENA' },
       { id: 'transportation', n: `${String(S.transportation.drop).replace('-', '−')}%`, h: 'Battery packs: about $1,000 per kWh in 2010, $108 now.',
         src: 'Lithium-ion pack price, volume-weighted, nominal $ · BloombergNEF' },
@@ -462,7 +465,6 @@ function buildHome(ctx) {
   <div class="in split">
     <div>
       <span class="tag">Companion series · not in the index</span>
-      <p class="kpi t">13×</p>
       <h2 id="h-ai">AI gets about 13× cheaper every year.</h2>
       <p class="sub">The same test score cost 30¢ a question in January 2025 and $0.0004 less than 18 months later.</p>
       <div class="deeper"><a class="primary" href="/ai-price-of-capability.html">See the AI data</a></div>
@@ -546,7 +548,7 @@ function buildShareCards(ctx) {
   };
   for (const c of M.cards) {
     const s = M.S[c.id];
-    cards[c.id] = cardDoc({ eyebrow: `${s.name} · since ${s.dataStart || 1990}`, num: c.n, numColor: C.dTech, head: c.h, chart: darkSector(s),
+    cards[c.id] = cardDoc({ eyebrow: `${s.name} · since ${s.dataStart || 1990}`, num: c.n, numColor: C.dTech, head: c.shareH || c.h, chart: darkSector(s),
       source: c.src.split(' · ').pop() + ' · dashed line: consumer prices' });
   }
   for (const [id, html] of Object.entries(cards)) fs.writeFileSync(path.join(dir, id + '.html'), html);
