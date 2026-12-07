@@ -65,29 +65,13 @@ else
 fi
 echo
 
-echo "-- headless render of JS routes (plain URL, no cache-bust) --"
+echo "-- headless render of every route, including /explore hash routes --"
 if [ -z "$CHROME" ]; then
-  echo "SKIP: no Chrome/Chromium in PATH; could not render hash routes"
+  echo "FAIL: no Chrome/Chromium in PATH; could not render hash routes"
+  fail=$((fail+1))
 else
-  mkdir -p "$tmpdir/render"
-  for url in \
-      "$BASE/" \
-      "$BASE/method.html" \
-      "$BASE/explore" \
-      "$BASE/explore#/home" \
-      "$BASE/explore#/explore" \
-      "$BASE/explore#/method" \
-      "$BASE/explore#/sectors" \
-      "$BASE/sectors/computing.html" \
-      "$BASE/ai-price-of-capability.html"
-  do
-    name="$(echo "$url" | sed "s#^$BASE##; s#[/?#]#_#g")"
-    timeout 45 "$CHROME" --headless=new --no-sandbox --disable-gpu --dump-dom "$url" \
-      > "$tmpdir/render/$name.html" 2>/dev/null || true
-    echo "rendered $url ($(wc -c < "$tmpdir/render/$name.html") bytes)"
-  done
-  if node "$ROOT/scripts/grep_stale.cjs" "$tmpdir/render"; then
-    echo "no stale-figure hits in rendered DOM"
+  if bash "$ROOT/scripts/verify_rendered.sh" "$BASE"; then
+    echo "verify_rendered: OK"
   else
     fail=$((fail+1))
   fi

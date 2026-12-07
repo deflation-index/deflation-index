@@ -5,15 +5,8 @@ const DI2 = window.DI;
 // ============================================================
 // SHARED HELPERS
 // ============================================================
-const fmt2 = (v, plus=true) => `${v>0&&plus?'+':''}${v.toFixed(v<10&&v>-10?1:0)}%`;
-const compact = (n) => {
-  if (n >= 1e9) return (n/1e9).toFixed(1).replace(/\.0$/,'') + 'B';
-  if (n >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,'') + 'M';
-  if (n >= 1e3) return (n/1e3).toFixed(1).replace(/\.0$/,'') + 'k';
-  if (n >= 1)   return n.toFixed(0);
-  if (n >= 0.01) return n.toFixed(2);
-  return n.toExponential(1);
-};
+const fmt2 = (v, plus=true) => window.DI.formatPercent(v, plus);
+const compact = (n) => window.DI.formatCompact(n);
 
 // Reveal-on-scroll wrapper
 function Reveal({ children, as='div', style={} }) {
@@ -106,6 +99,9 @@ function HeroSolar({ T }) {
   );
 }
 function HeroBattery({ T }) {
+  const batt = DI2.sectors.find(s => s.id === 'transportation');
+  const dropLabel = window.DI.formatPercent(batt.drop, false);
+  const yrs = (DI2.dataEndMeasured || 2025) - (batt.dataStart || 2010);
   return (
     <svg viewBox="0 0 320 380" style={{width:'100%', height:'auto'}}>
       <defs>
@@ -127,7 +123,7 @@ function HeroBattery({ T }) {
       <text x="160" y="290" textAnchor="middle" fontFamily={T.mono} fontSize="11" fill={T.inkMute}>2010 · ~$1,000</text>
       <path d="M 160 300 L 160 330" stroke={T.accent2} strokeWidth="2" strokeLinecap="round"/>
       <polygon points="155,322 165,322 160,335" fill={T.accent2}/>
-      <text x="160" y="356" textAnchor="middle" fontFamily={T.font} fontSize="20" fontWeight="500" fill={T.ink}>−91% in 15 yrs</text>
+      <text x="160" y="356" textAnchor="middle" fontFamily={T.font} fontSize="20" fontWeight="500" fill={T.ink}>{dropLabel} in {yrs} yrs</text>
     </svg>
   );
 }
@@ -360,7 +356,9 @@ function ThenNowV2({ entry, T, onClick }) {
         <div style={{color:T.accent2}}>{entry.nowText}</div>
       </div>
       <div style={{position:'absolute', top:18, right:18, background:T.bgDeep, color:T.bg, padding:'.3rem .8rem', borderRadius:999, fontFamily:T.mono, fontSize:'.7rem', fontWeight:700, letterSpacing:'.04em'}}>
-        ×{compact(entry.now/entry.then)}
+        {(entry.id === 'computing' || entry.id === 'compute')
+          ? 'varies'
+          : '×' + compact(entry.now/entry.then)}
       </div>
     </button>
   );

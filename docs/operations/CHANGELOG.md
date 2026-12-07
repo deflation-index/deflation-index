@@ -22,8 +22,8 @@ cannot keep seeing a previous release's numbers.
 
 ### Fixed - COPY
 - Computing narrative and home/share cards no longer say "nine-million-fold"
-  or "the steepest in economic history"; they describe a decline of millions
-  of hundreds of thousands to millions of times, depending on how it is measured.
+  or "the steepest in economic history"; they describe a decline of hundreds
+  of thousands to millions of times, depending on how it is measured.
 - Explore method copy, chart captions, `src/data.js` header, and
   `constants.json` no longer present v4.0 / v4.1.0 as the current version.
   The single current site version is **4.1.2**, from `site_version.json`.
@@ -31,6 +31,17 @@ cannot keep seeing a previous release's numbers.
   were updated. The leftover essay `docs/about/WHY_TECHNOLOGY_MATTERS.md` is
   removed from the tree (git history keeps it; the URL still redirects to
   `/method`).
+- The OG card (`assets/logo/marks/di_og_card.svg` / `.png`) now reads
+  TECH −99.96% · M2 +580.8% · CPI +146%. Pages themselves use the
+  `share/*.png` chart cards.
+- `/explore` percentage formatters no longer round −99.96% (or the
+  computing and communications drops) to −100%. Battery copy is −89.3%
+  in 15 years, from the series, in both the hero and the sectors view.
+- The computing dollar-calculator no longer shows ×9.3M; it uses the same
+  “hundreds of thousands to millions of times, depending on how it is
+  measured” wording as the rest of the site.
+- `/method` current labels (the kicker and the table caption) now say
+  v4.1.2. Historical “v4.0 rebuilt the index…” lines are unchanged.
 
 ## [4.1.1] - 2026-12-07 — data corrections from a pre-launch audit
 

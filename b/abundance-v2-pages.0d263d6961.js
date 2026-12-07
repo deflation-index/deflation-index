@@ -8,15 +8,8 @@ const DIp = window.DI;
 const RevealP = window.AbundanceV2Reveal;
 const DatelineP = window.AbundanceV2Dateline;
 const HEROES_P = window.AbundanceV2Heroes;
-const fmtP = (v, plus = true) => `${v > 0 && plus ? '+' : ''}${v.toFixed(v < 10 && v > -10 ? 1 : 0)}%`;
-const compactP = n => {
-  if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
-  if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  if (n >= 1) return n.toFixed(0);
-  if (n >= 0.01) return n.toFixed(2);
-  return n.toExponential(1);
-};
+const fmtP = (v, plus = true) => window.DI.formatPercent(v, plus);
+const compactP = n => window.DI.formatCompact(n);
 function SectorPageV2({
   id,
   T,
@@ -835,12 +828,21 @@ function ExploreV2({
       color: T.inkMute,
       marginTop: '.3rem'
     }
-  }, unit)), React.createElement("div", {
+  }, unit)), sector.id === 'computing' ? React.createElement("div", {
+    style: {
+      fontFamily: T.sans,
+      fontSize: '.95rem',
+      color: T.inkSoft,
+      textAlign: 'center',
+      maxWidth: '18ch',
+      lineHeight: 1.35
+    }
+  }, "hundreds of thousands to millions of times, depending on how it is measured") : React.createElement("div", {
     style: {
       fontSize: '2rem',
       color: T.accent
     }
-  }, "\xD7", compactP(buyB / buyA)), React.createElement("div", {
+  }, '×', compactP(buyB / buyA)), React.createElement("div", {
     style: {
       textAlign: 'center'
     }
@@ -970,7 +972,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       color: T.ink
     }
-  }, "Deflation Index (DI):"), " the weighted geometric mean above \u2014 the measurement this site exists for. A value of 0.03 in 2025 means the basket costs three-hundredths of one percent of its 1990 price \u2014 a roughly 3,300-fold decline."), React.createElement("p", {
+  }, "Deflation Index (DI):"), " the weighted geometric mean above \u2014 the measurement this site exists for. A value of 0.0353 in 2025 (1990=100) means the basket costs about 3.5 cents on a 1990 hundred-dollar bill \u2014 a roughly 2,800-fold decline."), React.createElement("p", {
     style: para
   }, React.createElement("strong", {
     style: {

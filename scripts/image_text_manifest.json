@@ -1,0 +1,33 @@
+{
+  "_comment": "What each raster image is supposed to say. PNGs are checked via their text source (SVG or share-card HTML) plus a .txt sidecar for the OG card. Historical mentions belong only in CHANGELOG.md.",
+  "assets/logo/marks/di_og_card.svg": {
+    "must_contain": ["TECH −99.96%", "M2 +580.8%", "CPI +146%"],
+    "must_not_contain": ["−99.97%", "+576%", "+150%"]
+  },
+  "assets/logo/marks/di_og_card.png": {
+    "source": "assets/logo/marks/di_og_card.svg",
+    "sidecar": "assets/logo/marks/di_og_card.txt",
+    "must_contain": ["TECH −99.96%", "M2 +580.8%", "CPI +146%"]
+  },
+  "share/gap.png": {
+    "source": "share/cards/gap.html",
+    "must_contain": ["−99.96%"]
+  },
+  "share/computing.png": {
+    "source": "share/cards/computing.html",
+    "must_contain": ["hundreds of thousands to millions"]
+  },
+  "share/communications.png": {
+    "source": "share/cards/communications.html"
+  },
+  "share/energy.png": {
+    "source": "share/cards/energy.html"
+  },
+  "share/transportation.png": {
+    "source": "share/cards/transportation.html",
+    "must_contain": ["−89.3%"]
+  },
+  "share/ai.png": {
+    "source": "share/cards/ai.html"
+  }
+}

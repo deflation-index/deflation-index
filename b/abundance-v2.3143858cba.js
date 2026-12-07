@@ -4,15 +4,8 @@ const {
   useMemo
 } = React;
 const DI2 = window.DI;
-const fmt2 = (v, plus = true) => `${v > 0 && plus ? '+' : ''}${v.toFixed(v < 10 && v > -10 ? 1 : 0)}%`;
-const compact = n => {
-  if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
-  if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  if (n >= 1) return n.toFixed(0);
-  if (n >= 0.01) return n.toFixed(2);
-  return n.toExponential(1);
-};
+const fmt2 = (v, plus = true) => window.DI.formatPercent(v, plus);
+const compact = n => window.DI.formatCompact(n);
 function Reveal({
   children,
   as = 'div',
@@ -224,6 +217,9 @@ function HeroSolar({
 function HeroBattery({
   T
 }) {
+  const batt = DI2.sectors.find(s => s.id === 'transportation');
+  const dropLabel = window.DI.formatPercent(batt.drop, false);
+  const yrs = (DI2.dataEndMeasured || 2025) - (batt.dataStart || 2010);
   return React.createElement("svg", {
     viewBox: "0 0 320 380",
     style: {
@@ -318,7 +314,7 @@ function HeroBattery({
     fontSize: "20",
     fontWeight: "500",
     fill: T.ink
-  }, "\u221291% in 15 yrs"));
+  }, dropLabel, " in ", yrs, " yrs"));
 }
 function HeroChip({
   T
@@ -910,7 +906,7 @@ function ThenNowV2({
       fontWeight: 700,
       letterSpacing: '.04em'
     }
-  }, "\xD7", compact(entry.now / entry.then)));
+  }, entry.id === 'computing' || entry.id === 'compute' ? 'varies' : '×' + compact(entry.now / entry.then)));
 }
 window.AbundanceV2Theme = makeTheme;
 window.AbundanceV2Nav = NavV2;

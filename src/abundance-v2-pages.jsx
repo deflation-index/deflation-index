@@ -5,15 +5,8 @@ const RevealP = window.AbundanceV2Reveal;
 const DatelineP = window.AbundanceV2Dateline;
 const HEROES_P = window.AbundanceV2Heroes;
 
-const fmtP = (v, plus=true) => `${v>0&&plus?'+':''}${v.toFixed(v<10&&v>-10?1:0)}%`;
-const compactP = (n) => {
-  if (n >= 1e9) return (n/1e9).toFixed(1).replace(/\.0$/,'') + 'B';
-  if (n >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,'') + 'M';
-  if (n >= 1e3) return (n/1e3).toFixed(1).replace(/\.0$/,'') + 'k';
-  if (n >= 1)   return n.toFixed(0);
-  if (n >= 0.01) return n.toFixed(2);
-  return n.toExponential(1);
-};
+const fmtP = (v, plus=true) => window.DI.formatPercent(v, plus);
+const compactP = (n) => window.DI.formatCompact(n);
 
 // =====================================================================
 // SECTOR PAGE — expanded narrative
@@ -312,7 +305,13 @@ function ExploreV2({ T }) {
                 <div style={{fontFamily:T.font, fontSize:'clamp(1.8rem,4vw,2.6rem)', fontWeight:500, color:T.inkSoft}}>{compactP(buyA)}</div>
                 <div style={{fontFamily:T.mono, fontSize:'.78rem', color:T.inkMute, marginTop:'.3rem'}}>{unit}</div>
               </div>
-              <div style={{fontSize:'2rem', color:T.accent}}>×{compactP(buyB/buyA)}</div>
+              {sector.id === 'computing' ? (
+                <div style={{fontFamily:T.sans, fontSize:'.95rem', color:T.inkSoft, textAlign:'center', maxWidth:'18ch', lineHeight:1.35}}>
+                  hundreds of thousands to millions of times, depending on how it is measured
+                </div>
+              ) : (
+                <div style={{fontSize:'2rem', color:T.accent}}>{'×'}{compactP(buyB/buyA)}</div>
+              )}
               <div style={{textAlign:'center'}}>
                 <div style={{...lbl, color:T.accent2}}>{yearB}</div>
                 <div style={{fontFamily:T.font, fontSize:'clamp(1.8rem,4vw,2.6rem)', fontWeight:600, color:T.accent2}}>{compactP(buyB)}</div>
@@ -375,7 +374,7 @@ as a sensitivity in data/v4/draft_output.json.`}</pre>
         <RevealP>
           <h2 style={sectionTitle}>The line, and its reference</h2>
           <p style={para}>
-            <strong style={{color:T.ink}}>Deflation Index (DI):</strong> the weighted geometric mean above — the measurement this site exists for. A value of 0.03 in 2025 means the basket costs three-hundredths of one percent of its 1990 price — a roughly 3,300-fold decline.
+            <strong style={{color:T.ink}}>Deflation Index (DI):</strong> the weighted geometric mean above — the measurement this site exists for. A value of 0.0353 in 2025 (1990=100) means the basket costs about 3.5 cents on a 1990 hundred-dollar bill — a roughly 2,800-fold decline.
           </p>
           <p style={para}>
             <strong style={{color:T.ink}}>CPI (reference):</strong> the Consumer Price Index for All Urban Consumers, from the Bureau of Labor Statistics (series CUUR0000SA0, annual averages), indexed to 1990 = 100. Drawn alongside the index so a nominal-dollar series has its context: it answers "compared to what?" before you have to ask.

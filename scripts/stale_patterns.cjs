@@ -25,4 +25,12 @@ module.exports = [
   { name: 'footer v4.1.0', re: /v4\.1\.0\s*·/ },
   { name: 'caption Deflation Index v4.0', re: /Deflation Index v4\.0(?!\.\d)/ },
   { name: 'interim 1.2 million like-for-like', re: /1\.2 million/i },
+  { name: 'rounded −100%', re: /(?<![\d.])[-−]100%/ },
+  { name: '×9.3M computing multiplier', re: /[×xX]9\.3M/ },
+  { name: '9.3 million', re: /9\.3 million/i },
+  { name: 'million-class compact multiplier', re: /[×xX]\d+(?:\.\d+)?M\b/ },
+  { name: 'OG trio 99.97 / 576 / 150', re: /99\.97%\s*·\s*M2\s*\+576%\s*·\s*CPI\s*\+150%/ },
+  { name: 'batteries −91% in 15 yrs', re: /[-−]91%\s*in\s*15/ },
+  { name: 'Method kicker v4.0 as current', re: /Method\s*·\s*v4\.0(?!\.\d)/ },
+  { name: 'table caption (v4.0) as current', re: /sources \(v4\.0\)/ },
 ];
