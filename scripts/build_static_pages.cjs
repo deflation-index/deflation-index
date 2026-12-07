@@ -455,6 +455,47 @@ function build404() {
   console.log('built 404.html');
 }
 
+// Legal page (served at /legal via Pages pretty URLs). Plain language, no byline.
+function buildLegal() {
+  const url = `${ORIGIN}/legal`;
+  const body = `<article class="di-page">
+    <div class="kickrow"><span class="kicker">Legal</span></div>
+    <h1>Legal</h1>
+    <p class="dek">The short version: this is an informational dataset. Use it, check it, credit it, but don't treat it as advice.</p>
+    <div class="di-prose">
+      <h2>Informational only</h2>
+      <p>The Deflation Index is an informational dataset about what technology costs. Nothing on this site is financial, investment or tax advice, and nothing here recommends buying, selling or holding anything.</p>
+      <h2>Figures can be wrong, and they change</h2>
+      <p>Every figure is built from published sources, and <a href="/method.html">How it's built</a> shows how. Figures may still contain errors, and they change when sources revise their data or when we correct the method. The <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md">changelog</a> records every change. The site and its data are provided as is, without warranty of any kind, including accuracy, completeness or fitness for a particular purpose.</p>
+      <h2>No liability</h2>
+      <p>We are not liable for any loss or damage arising from decisions made using this site or its data. You use it at your own risk.</p>
+      <h2>Third-party data</h2>
+      <p>Source data and charts belong to their owners and are used under their terms:</p>
+      <ul>
+        <li>Consumer prices (CPI-U): U.S. Bureau of Labor Statistics, series CUUR0000SA0.</li>
+        <li>Money supply (M2): Federal Reserve Bank of St. Louis, FRED, series M2SL.</li>
+        <li>Computing: the cost-of-computing record (to 2007), NVIDIA GeForce launch specifications (2007–2025), Komorowski / Backblaze, McCallum.</li>
+        <li>Communications: DrPeering (Norton), TeleGeography.</li>
+        <li>Energy: IRENA.</li>
+        <li>Transportation: BloombergNEF, IEA.</li>
+        <li>AI price of capability: Epoch AI, “The plunging price of thought”, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+      </ul>
+      <p>Each <a href="/sectors/">sector page</a> links its sources.</p>
+      <h2>Reusing our charts and data</h2>
+      <p>The site's own charts, data files and text are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. You may copy, share and adapt them, including commercially, as long as you credit “The Deflation Index, deflationindex.com”. The code is <a href="https://github.com/deflation-index/deflation-index/blob/main/LICENSE">MIT-licensed</a>. Third-party data stays under its owners' terms.</p>
+      <h2>Privacy</h2>
+      <p>As checked on 7 December 2026: the site sets no cookies. It loads no analytics, advertising or tracking scripts, and no third-party fonts (fonts are served from this domain). There are no forms or accounts. Our host, Cloudflare Pages, adds one small script, served from this domain, that decodes the email address on each page so spam bots can't read it; it sets no cookies. Like any web host, Cloudflare processes visitors' IP addresses and basic request data to deliver pages and protect the site.</p>
+      <h2>Contact</h2>
+      <p><a href="mailto:info@deflationindex.com">info@deflationindex.com</a></p>
+      <p class="src">Last updated 7 December 2026.</p>
+    </div>
+  </article>`;
+  const jsonld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Legal — The Deflation Index', url, isPartOf: { '@type': 'WebSite', name: 'The Deflation Index', url: ORIGIN } };
+  fs.writeFileSync(path.join(ROOT, 'legal.html'),
+    shell({ title: 'Legal — The Deflation Index', description: 'Informational only, not advice. Data provided as is. Third-party credits, reuse licence (CC BY 4.0), privacy and contact.', canonical: url, jsonld, body, active: '' }));
+  console.log('built legal.html');
+}
+
 
 function buildExplore() {
   const { VERSION } = KIT;
@@ -551,5 +592,6 @@ DI.sectors.forEach(buildSector);
 buildSectorsIndex();
 buildMethod();
 build404();
+buildLegal();
 buildExplore();
 console.log('static pages done.');

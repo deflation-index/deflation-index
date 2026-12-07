@@ -74,6 +74,7 @@ async function httpCode(url) {
     '/sectors/energy.html',
     '/sectors/transportation.html',
     '/ai-price-of-capability.html',
+    '/legal',
   ];
 
   const ud = fs.mkdtempSync(path.join(os.tmpdir(), 'di-pw-'));
@@ -101,6 +102,10 @@ async function httpCode(url) {
         console.log(`rendered ${url} (${html.length} bytes, ${Date.now() - t0}ms)`);
         if (html.length < 2000) {
           console.error(`  FAIL: dump too small for ${url}`);
+          failed++;
+        }
+        if (!html.includes('For informational purposes only. Not financial or investment advice. Data provided as is, without warranty.') || !/href="\/legal"/.test(html)) {
+          console.error(`  FAIL: footer disclaimer or /legal link missing on ${route}`);
           failed++;
         }
         for (const { name: pname, re } of stale) {

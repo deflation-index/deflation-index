@@ -158,6 +158,8 @@ details.more > .body { padding:0 1.2rem 1rem; }
 .foot a { color:${C.dInk}; text-decoration:none; display:inline-block; padding:.2rem 0; }
 .foot a:hover { text-decoration:underline; }
 .foot .small { font-size:.8rem; }
+.foot .disc { margin-bottom:.4rem; }
+.foot .disc a { text-decoration:underline; padding:0; }
 `;
 
 function navHTML(active, dark) {
@@ -182,6 +184,7 @@ function footerHTML() {
   <div class="fb">The Deflation Index</div>
   <div>What a dollar buys in technology, 1990–2025. Not a cost-of-living measure.</div>
   <ul>${L.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
+  <div class="small disc">For informational purposes only. Not financial or investment advice. Data provided as is, without warranty. <a href="/legal">Legal</a></div>
   <div class="small">v${VERSION} · Data through 2025 · Maintained independently · Data and docs CC BY 4.0, code MIT</div>
 </div></footer>`;
 }
@@ -543,4 +546,6 @@ function buildShareCards(ctx) {
   console.log(`built share/cards/*.html (${Object.keys(cards).length})`);
 }
 
-module.exports = { CSS, C, ORIGIN, VERSION, esc, shell, footerHTML, chartSVG, pair, gapChart, aiChart, sectorChart, buildHome, buildShareCards, homeModel };
+const DISCLAIMER = 'For informational purposes only. Not financial or investment advice. Data provided as is, without warranty.';
+module.exports = {
+  DISCLAIMER, CSS, C, ORIGIN, VERSION, esc, shell, footerHTML, chartSVG, pair, gapChart, aiChart, sectorChart, buildHome, buildShareCards, homeModel };

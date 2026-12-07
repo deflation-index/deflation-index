@@ -33,7 +33,7 @@ header_check() {
 }
 
 echo "-- cache headers (plain GET) --"
-for p in / /src/data.js /dist/app.js /data/constants.json /data/master_index.json /explore.html /explore /method.html; do
+for p in / /src/data.js /dist/app.js /data/constants.json /data/master_index.json /explore.html /explore /method.html /legal; do
   header_check "$p"
 done
 # Follow redirects: Pages serves /explore.html as 308 → /explore.
@@ -48,7 +48,7 @@ echo
 
 echo "-- stale-figure grep of fetched HTML and JS (plain GET) --"
 tmpdir="$(mktemp -d)"
-paths="/ /method.html /explore.html /explore /sectors/ /sectors/computing.html /sectors/communications.html /sectors/energy.html /sectors/transportation.html /ai-price-of-capability.html /src/data.js /dist/app.js /dist/abundance-v2-pages.js /data/constants.json"
+paths="/ /method.html /explore.html /explore /sectors/ /sectors/computing.html /sectors/communications.html /sectors/energy.html /sectors/transportation.html /ai-price-of-capability.html /legal /src/data.js /dist/app.js /dist/abundance-v2-pages.js /data/constants.json"
 for p in $paths; do
   safe="$(echo "$p" | tr '/?' '__')"
   curl -sSL -A "DeflationIndex-verify_live/1.0" --max-time 30 -o "$tmpdir/$safe" "$BASE$p" || echo "FETCH_FAIL $p"
@@ -58,6 +58,19 @@ for src in $(rg -o '/b/[a-zA-Z0-9._-]+\.js' "$tmpdir/"*explore.html 2>/dev/null 
   curl -sSL -A "DeflationIndex-verify_live/1.0" --max-time 30 -o "$tmpdir/$safe" "$BASE$src" || true
 done
 
+legal_code="$(curl -sS -o /dev/null -A "DeflationIndex-verify_live/1.0" --max-time 30 -w "%{http_code}" "$BASE/legal" || echo ERR)"
+if [ "$legal_code" = "200" ] && rg -q "financial, investment or tax advice" "$tmpdir/_legal"; then
+  echo "/legal: HTTP 200, legal page content present"
+else
+  echo "FAIL: /legal returned $legal_code or lacks the legal page text"; fail=$((fail+1))
+fi
+for f in "$tmpdir"/*; do
+  case "$f" in *.js|*.json|*data.js|*app.js|*pages.js|*constants.json) continue;; esac
+  rg -q "<html" "$f" || continue
+  if ! rg -qF "For informational purposes only. Not financial or investment advice. Data provided as is, without warranty." "$f"; then
+    echo "FAIL: footer disclaimer missing in $(basename "$f")"; fail=$((fail+1))
+  fi
+done
 if node "$ROOT/scripts/grep_stale.cjs" "$tmpdir"; then
   echo "no stale-figure hits in fetched files"
 else
