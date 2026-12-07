@@ -6,7 +6,58 @@
 <title>Explore the data — The Deflation Index</title>
 <meta name="description" content="Interactive charts for the Deflation Index: four technology-cost series, 1990–2025, against consumer prices.">
 <link rel="canonical" href="https://deflationindex.com/explore.html">
-<script type="application/ld+json">
+<meta name="theme-color" content="#111316">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Deflation Index">
+<meta property="og:url" content="https://deflationindex.com/explore.html">
+<meta property="og:title" content="Explore the data — The Deflation Index">
+<meta property="og:description" content="Interactive charts for the Deflation Index: four technology-cost series, 1990–2025, against consumer prices.">
+<meta property="og:image" content="https://deflationindex.com/share/gap.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Explore the data — The Deflation Index">
+<meta name="twitter:description" content="Interactive charts for the Deflation Index: four technology-cost series, 1990–2025, against consumer prices.">
+<meta name="twitter:image" content="https://deflationindex.com/share/gap.png">
+<style>
+  input[type=range] { -webkit-appearance: none; height: 4px; background: var(--line); border-radius: 999px; outline: none; }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: currentColor; cursor: pointer; border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: currentColor; cursor: pointer; border: 2px solid white;
+  }
+  .di-cols-1to2, .di-cols-1to3, .di-cols-1to4, .di-cols-1to-fixL, .di-cols-1to-fixR, .di-cols-1to-1p3 { display:grid; grid-template-columns:1fr; }
+  .di-timeline-row { display:grid; grid-template-columns:52px 1fr; column-gap:1.4rem; }
+  .di-timeline-line { left:65px; }
+  @media (min-width:600px) {
+    .di-cols-1to2, .di-cols-1to3, .di-cols-1to4 { grid-template-columns:1fr 1fr; }
+  }
+  @media (min-width:900px) {
+    .di-cols-1to3 { grid-template-columns:1fr 1fr 1fr; }
+    .di-cols-1to4 { grid-template-columns:repeat(4,1fr); }
+    .di-cols-1to-fixL { grid-template-columns:200px 1fr; }
+    .di-cols-1to-fixR { grid-template-columns:1fr 200px; }
+    .di-cols-1to-1p3 { grid-template-columns:1.3fr 1fr; }
+    .di-timeline-row { grid-template-columns:68px 1fr; column-gap:2.6rem; }
+    .di-timeline-line { left:92px; }
+  }
+  .di-hide-mobile { }
+  .di-show-mobile { display:none !important; }
+  @media (max-width:768px) {
+    .di-hide-mobile { display:none !important; }
+    .di-show-mobile { display:flex !important; }
+    .di-tap { min-height:44px; }
+    .di-tap-pill { min-height:44px; padding:.8rem 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+</style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
@@ -25,187 +76,199 @@
   },
   "temporalCoverage": "1990/2025",
   "spatialCoverage": "United States",
-  "keywords": ["technological deflation", "cost per performance", "M2 money supply", "CPI", "productivity", "computing costs", "solar LCOE", "battery prices", "broadband prices"],
+  "keywords": [
+    "technological deflation",
+    "cost per performance",
+    "M2 money supply",
+    "CPI",
+    "productivity",
+    "computing costs",
+    "solar LCOE",
+    "battery prices",
+    "broadband prices"
+  ],
   "isAccessibleForFree": true,
-  "version": "4.1.0",
+  "version": "4.1.2",
   "distribution": [
     {
       "@type": "DataDownload",
       "encodingFormat": "application/json",
       "contentUrl": "https://deflationindex.com/data/master_index.json"
-    },
-    {
-      "@type": "DataDownload",
-      "encodingFormat": "application/json",
-      "contentUrl": "https://raw.githubusercontent.com/deflation-index/deflation-index/main/data/master_index.json"
     }
   ]
 }
 </script>
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://deflationindex.com/explore.html">
-<meta property="og:title" content="The Deflation Index">
-<meta property="og:description" content="Technology inputs fell 99.96% per unit of capability, 1990–2025. Cost per unit of capability. Not the cost of living. The gap between them is the finding.">
-<meta property="og:image" content="https://deflationindex.com/share/gap.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Deflation Index">
-<meta name="twitter:description" content="Technology inputs fell 99.96% per unit of capability, 1990–2025. Cost per unit of capability. Not the cost of living. The gap between them is the finding.">
-<meta name="twitter:image" content="https://deflationindex.com/share/gap.png">
-
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/di_logo_32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/logo/di_logo_64.png">
-<link rel="apple-touch-icon" href="assets/logo/di_logo_64.png">
-
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/di_logo_32.png">
+<link rel="apple-touch-icon" href="/assets/logo/di_logo_64.png">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"Space Grotesk";src:url(/assets/fonts/space-grotesk-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}</style>
-
 <style>
-  :root { color-scheme: light; --di-bp-md: 768px; }
-  html, body { margin:0; padding:0; background:#FFFFFF; font-family: 'Space Grotesk', system-ui, sans-serif; color:#1A1A1A; }
-  * { box-sizing: border-box; }
-  img { max-width: 100%; height: auto; }
+@font-face { font-family:'Space Grotesk'; src:url('/assets/fonts/space-grotesk-latin.woff2') format('woff2'); font-weight:300 700; font-display:swap; }
+:root { color-scheme: light; --ink:#111316; --paper:#FBFAF7; --muted:#55585F; --line:#E3E1DB; --tech:#0B6E4F; --price:#B4380C; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size:17px; line-height:1.55; font-feature-settings:'tnum' 1; }
+img, svg { max-width:100%; }
+a { color:var(--tech); text-underline-offset:3px; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline:3px solid #2563EB; outline-offset:3px; border-radius:6px; }
+.skip { position:absolute; left:-999px; top:0; background:#fff; color:#111; padding:.6rem 1rem; z-index:100; }
+.skip:focus { left:1rem; top:1rem; }
 
-  /* Custom range slider */
-  input[type=range] { -webkit-appearance: none; height: 4px; background: #E8E8E5; border-radius: 999px; outline: none; }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none;
-    width: 18px; height: 18px; border-radius: 50%;
-    background: currentColor; cursor: pointer; border: 2px solid white;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  }
-  input[type=range]::-moz-range-thumb {
-    width: 18px; height: 18px; border-radius: 50%;
-    background: currentColor; cursor: pointer; border: 2px solid white;
-  }
+/* nav */
+.nav { position:sticky; top:0; z-index:20; background:rgba(251,250,247,.92); backdrop-filter:saturate(160%) blur(10px); border-bottom:1px solid var(--line); }
+.nav.dark { background:rgba(17,19,22,.9); border-bottom-color:#24272c; }
+.nav .in { max-width:1180px; margin:0 auto; padding:.7rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.brand { display:flex; align-items:center; gap:.55rem; text-decoration:none; color:var(--ink); font-weight:700; letter-spacing:-.01em; white-space:nowrap; }
+.brand img { width:28px; height:28px; border-radius:6px; background:#fff; display:block; }
+.nav.dark .brand { color:#F3F1EC; }
+.nav nav { display:flex; gap:.2rem; flex-wrap:wrap; justify-content:flex-end; }
+.nav nav a { text-decoration:none; color:var(--muted); font-size:.92rem; font-weight:500; padding:.45rem .7rem; border-radius:999px; min-height:40px; display:inline-flex; align-items:center; }
+.nav nav a:hover, .nav nav a[aria-current=page] { color:var(--ink); background:#EFEDE7; }
+.nav.dark nav a { color:#A7AAB2; }
+.nav.dark nav a:hover { color:#F3F1EC; background:#22252a; }
+@media (max-width:640px) { .nav .in { flex-wrap:wrap; padding:.55rem 1rem; gap:.3rem; } .nav nav { width:100%; justify-content:space-between; } .nav nav a { padding:.4rem .5rem; font-size:.88rem; } }
 
-  /* === Responsive utilities — mobile first === */
-  /* Multi-column grids that stack on mobile and expand at breakpoints */
-  .di-cols-1to2,
-  .di-cols-1to3,
-  .di-cols-1to4,
-  .di-cols-1to-fixL,
-  .di-cols-1to-fixR,
-  .di-cols-1to-1p3 {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  /* Footer special: stacked → 2 cols → 4 cols */
-  .di-footer-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-  /* Timeline: narrower pip column on mobile */
-  .di-timeline-row {
-    display: grid;
-    grid-template-columns: 52px 1fr;
-    column-gap: 1.4rem;
-  }
-  .di-timeline-line { left: 65px; }
+/* hero */
+.hero { background:#111316; color:#F3F1EC; padding:3.2rem 1.25rem 3rem; }
+.hero .in { max-width:1180px; margin:0 auto; }
+.eyebrow { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--muted); margin:0 0 1rem; }
+.hero .eyebrow { color:#A7AAB2; }
+.hero h1 { font-size:clamp(2.5rem, 7.4vw, 5.6rem); line-height:.98; letter-spacing:-.035em; font-weight:700; margin:0 0 1.2rem; max-width:13ch; }
+.hero h1 .t { color:#45D69A; } .hero h1 .p { color:#FF7A45; }
+.hero .lede { font-size:clamp(1.08rem, 2.2vw, 1.35rem); color:#D5D3CD; max-width:46ch; margin:0 0 2rem; }
+.big2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:640px; margin:0 0 1.6rem; }
+.big2 .n { font-size:clamp(2.4rem, 7vw, 4rem); font-weight:700; letter-spacing:-.03em; line-height:1; }
+.big2 .l { font-size:.92rem; color:#A7AAB2; margin-top:.35rem; }
+.hero .chart { margin-top:.5rem; }
+.src { font-size:.8rem; color:var(--muted); margin:.7rem 0 0; }
+.hero .src { color:#A7AAB2; }
+.src a { color:inherit; }
+.share { display:flex; gap:1rem; flex-wrap:wrap; margin-top:.4rem; font-size:.82rem; }
+.share a { color:var(--muted); }
+.hero .share a { color:#A7AAB2; }
 
-  @media (min-width: 600px) {
-    .di-cols-1to2 { grid-template-columns: 1fr 1fr; }
-    .di-cols-1to3 { grid-template-columns: 1fr 1fr; }
-    .di-cols-1to4 { grid-template-columns: 1fr 1fr; }
-    .di-footer-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (min-width: 900px) {
-    .di-cols-1to3 { grid-template-columns: 1fr 1fr 1fr; }
-    .di-cols-1to4 { grid-template-columns: repeat(4, 1fr); }
-    .di-cols-1to-fixL { grid-template-columns: 200px 1fr; }
-    .di-cols-1to-fixR { grid-template-columns: 1fr 200px; }
-    .di-cols-1to-1p3 { grid-template-columns: 1.3fr 1fr; }
-    .di-timeline-row {
-      grid-template-columns: 68px 1fr;
-      column-gap: 2.6rem;
-    }
-    .di-timeline-line { left: 92px; }
-  }
-  @media (min-width: 1000px) {
-    .di-footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
-  }
+/* responsive chart pairs: wide SVG on desktop, narrow SVG with 1:1 type on phones */
+.chart svg { display:block; width:100%; height:auto; }
+.chart .narrow { display:none; }
+@media (max-width:640px) { .chart .wide { display:none; } .chart .narrow { display:block; } }
 
-  /* Show / hide by breakpoint */
-  .di-hide-mobile { /* visible by default */ }
-  .di-show-mobile { display: none !important; }
-  @media (max-width: 768px) {
-    .di-hide-mobile { display: none !important; }
-    .di-show-mobile { display: flex !important; }
-  }
+/* sections */
+.sec { padding:4.5rem 1.25rem; border-bottom:1px solid var(--line); }
+.sec .in { max-width:1180px; margin:0 auto; }
+.sec h2 { font-size:clamp(1.9rem, 4.6vw, 3.3rem); line-height:1.04; letter-spacing:-.03em; font-weight:700; margin:0 0 .8rem; max-width:20ch; }
+.sec .sub { font-size:1.1rem; color:var(--muted); max-width:52ch; margin:0 0 2rem; }
+.kpi { font-size:clamp(3rem, 10vw, 6.5rem); font-weight:700; letter-spacing:-.045em; line-height:.95; margin:0 0 .4rem; }
+.kpi.t { color:var(--tech); } .kpi.p { color:var(--price); }
+.split { display:grid; gap:2.4rem; align-items:center; }
+@media (min-width:900px) { .split { grid-template-columns: 5fr 7fr; } }
+.tag { display:inline-block; font-size:.74rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; border:1px solid currentColor; border-radius:999px; padding:.2rem .6rem; color:var(--muted); margin-bottom:1rem; }
 
-  /* Touch targets ≥ 44px on mobile */
-  @media (max-width: 768px) {
-    .di-tap { min-height: 44px; }
-    .di-tap-pill { min-height: 44px; padding: .8rem 1.1rem; }
-  }
+/* dollar bars */
+.bars { display:grid; gap:1.6rem; max-width:900px; }
+.bar .lab { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; font-weight:600; margin-bottom:.45rem; }
+.bar .lab .v { font-size:clamp(1.6rem, 5vw, 2.6rem); letter-spacing:-.03em; }
+.bar .track { height:44px; background:#EFEDE7; border-radius:10px; overflow:hidden; }
+.bar .fill { height:100%; border-radius:10px; }
+.bar .note { font-size:.9rem; color:var(--muted); margin-top:.4rem; }
 
-  /* Keyboard focus — visible ring on all interactive elements */
-  a:focus-visible, button:focus-visible, input:focus-visible, [role=button]:focus-visible {
-    outline: 2px solid #B88A2B;
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
+/* sector cards */
+.grid4 { display:grid; gap:1.2rem; }
+@media (min-width:760px) { .grid4 { grid-template-columns:1fr 1fr; } }
+.card { background:#FFFFFF; border:1px solid var(--line); border-radius:18px; padding:1.5rem 1.5rem 1.2rem; display:flex; flex-direction:column; }
+.card .n { font-size:clamp(2.6rem, 7vw, 3.6rem); font-weight:700; letter-spacing:-.04em; line-height:1; color:var(--tech); }
+.card h3 { font-size:1.3rem; line-height:1.2; letter-spacing:-.015em; margin:.55rem 0 1rem; font-weight:600; }
+.card .chart { margin-top:auto; }
+.card .src { font-size:.78rem; }
+.card a.more { font-size:.88rem; font-weight:600; margin-top:.6rem; display:inline-block; }
 
-  /* Honor reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
+/* deeper links */
+.deeper { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.4rem; }
+.deeper a { text-decoration:none; color:var(--ink); border:1px solid var(--line); background:#fff; border-radius:999px; padding:.65rem 1.05rem; font-weight:600; font-size:.95rem; min-height:44px; display:inline-flex; align-items:center; }
+.deeper a:hover { border-color:var(--ink); }
+.deeper a.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
 
+/* inner pages */
+.wrap, .wrap-wide { margin:0 auto; padding:2.6rem 1.25rem 4rem; }
+.wrap { max-width:720px; } .wrap-wide { max-width:900px; }
+.kickrow { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin:0 0 .8rem; flex-wrap:wrap; }
+.kicker { font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--muted); }
+.mins { font-size:.85rem; color:var(--muted); }
+.mins a { color:var(--muted); }
+main h1 { font-size:clamp(2.1rem, 5.4vw, 3.4rem); line-height:1.02; letter-spacing:-.035em; font-weight:700; margin:0 0 .8rem; }
+main h2 { font-size:1.55rem; letter-spacing:-.02em; font-weight:700; margin:2.6rem 0 .7rem; line-height:1.15; }
+.dek { color:var(--muted); font-size:1.15rem; max-width:56ch; margin:0 0 2rem; }
+.di-prose { font-size:1.02rem; line-height:1.7; color:#2B2E33; }
+.di-prose p { margin:0 0 1.05rem; }
+.di-prose h2 { color:var(--ink); }
+.di-prose ul, .di-prose ol { padding-left:1.3rem; }
+.stats { display:flex; flex-wrap:wrap; gap:1.2rem 2.4rem; margin:1.4rem 0 1.8rem; }
+.stats .stat .n { font-size:clamp(2rem, 6vw, 2.8rem); font-weight:700; letter-spacing:-.03em; color:var(--tech); line-height:1.05; }
+.stats .stat .l { font-size:.85rem; color:var(--muted); margin-top:.2rem; max-width:22ch; }
+figure { margin:1.8rem 0; }
+figure .chart, figure > svg { background:#fff; border:1px solid var(--line); border-radius:16px; padding:.6rem; }
+figure > svg { display:block; width:100%; height:auto; }
+figcaption { font-size:.82rem; color:var(--muted); margin-top:.6rem; }
+.tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table.di { border-collapse:collapse; width:100%; margin:1rem 0 1.6rem; font-size:.9rem; }
+table.di caption { text-align:left; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem; font-weight:600; }
+table.di th { text-align:right; font-size:.76rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--line); padding:.45rem .55rem; font-weight:600; }
+table.di td { text-align:right; border-bottom:1px solid var(--grid, #ECEAE4); padding:.42rem .55rem; color:#2B2E33; }
+table.di th:first-child, table.di td:first-child { text-align:left; }
+details.more { border:1px solid var(--line); border-radius:14px; background:#fff; margin:1.2rem 0; }
+details.more > summary { cursor:pointer; padding:1rem 1.2rem; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:1rem; min-height:44px; }
+details.more > summary::-webkit-details-marker { display:none; }
+details.more > summary::after { content:'+'; font-size:1.3rem; line-height:1; color:var(--muted); }
+details.more[open] > summary::after { content:'–'; }
+details.more > .body { padding:0 1.2rem 1rem; }
+.cardlist { list-style:none; margin:1.6rem 0; padding:0; display:grid; gap:1rem; }
+@media (min-width:700px) { .cardlist { grid-template-columns:1fr 1fr; } }
+.cardlist a { display:block; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.3rem 1.4rem; text-decoration:none; color:inherit; height:100%; }
+.cardlist a:hover { border-color:var(--ink); }
+.cardlist .name { font-size:1.3rem; font-weight:700; letter-spacing:-.015em; }
+.cardlist .drop { font-size:2rem; font-weight:700; color:var(--tech); letter-spacing:-.03em; margin-top:.2rem; }
+.cardlist .meta { font-size:.85rem; color:var(--muted); margin-top:.3rem; }
+.note-box { border-left:4px solid var(--price); background:#fff; padding:.9rem 1.1rem; border-radius:0 12px 12px 0; margin:1.4rem 0; font-size:.98rem; }
+
+/* footer */
+.foot { background:#111316; color:#A7AAB2; padding:3rem 1.25rem 3.4rem; font-size:.92rem; }
+.foot .in { max-width:1180px; margin:0 auto; }
+.foot .fb { color:#F3F1EC; font-weight:700; font-size:1.1rem; margin-bottom:.4rem; }
+.foot ul { list-style:none; padding:0; margin:1.4rem 0; display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; }
+.foot a { color:#F3F1EC; text-decoration:none; display:inline-block; padding:.2rem 0; }
+.foot a:hover { text-decoration:underline; }
+.foot .small { font-size:.8rem; }
 </style>
-
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="in">
+  <a class="brand" href="/"><img src="/assets/logo/di_logo_no_border.svg" alt="" width="28" height="28">The Deflation Index</a>
+  <nav aria-label="Main"><a href="/#ai">AI</a><a href="/sectors/">Sectors</a><a href="/explore.html" aria-current="page">Explore</a><a href="/method.html">How it's built</a></nav>
+</div></header>
+<main id="main">
 <div id="app">
-  <!-- Static fallback: replaced by the interactive app on load -->
-  <div style="max-width:720px;margin:0 auto;padding:4rem 1.5rem;font-family:system-ui,sans-serif;color:#1A1A1A">
-    <h1 style="font-size:2rem;line-height:1.15">Explore the data</h1>
-    <p style="font-size:1.05rem;line-height:1.6;color:#3F4247">Interactive charts for the four technology-cost series behind the Deflation Index. They need JavaScript. The same numbers are on the <a href="/" style="color:#0B6E4F">home page</a>, the <a href="/sectors/" style="color:#0B6E4F">sector pages</a> and <a href="https://github.com/deflation-index/deflation-index" style="color:#0B6E4F">GitHub</a>.</p>
+  <div class="di-page" style="max-width:720px;margin:0 auto;padding:4rem 1.5rem">
+    <h1>Explore the data</h1>
+    <p class="dek">Interactive charts for the four technology-cost series behind the Deflation Index. They need JavaScript. The same numbers are on the <a href="/">home page</a>, the <a href="/sectors/">sector pages</a> and <a href="https://github.com/deflation-index/deflation-index">GitHub</a>.</p>
   </div>
 </div>
-
+</main>
+<footer class="foot"><div class="in">
+  <div class="fb">The Deflation Index</div>
+  <div>What a dollar buys in technology, 1990–2025. Not a cost-of-living measure.</div>
+  <ul><li><a href="/method.html">How it's built</a></li><li><a href="/sectors/">Sectors</a></li><li><a href="/ai-price-of-capability.html">AI price of capability</a></li><li><a href="/explore.html">Explore the data</a></li><li><a href="https://github.com/deflation-index/deflation-index/tree/main/data">Data downloads</a></li><li><a href="https://github.com/deflation-index/deflation-index/blob/main/docs/reference/API.md">Free JSON data files</a></li><li><a href="https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/deflation-index/deflation-index">Source (GitHub)</a></li><li><a href="https://deflationindex.substack.com">Newsletter</a></li><li><a href="mailto:info@deflationindex.com">info@deflationindex.com</a></li></ul>
+  <div class="small">v4.1.2 · Data through 2025 · Maintained independently · Data and docs CC BY 4.0, code MIT</div>
+</div></footer>
 <script>
-  window.__TWEAKS__ = /*EDITMODE-BEGIN*/{
-    "palette": "paper",
-    "device": "desktop"
-  }/*EDITMODE-END*/;
-  // Clear any stale palette overrides from previous designs so Paper is the active default.
-  try {
-    const saved = JSON.parse(localStorage.getItem('di-v2-tweaks')||'{}');
-    if (saved && saved.palette && saved.palette !== 'paper') {
-      saved.palette = 'paper';
-      localStorage.setItem('di-v2-tweaks', JSON.stringify(saved));
-    }
-  } catch(e){}
+  window.__TWEAKS__ = /*EDITMODE-BEGIN*/{ "palette": "paper", "device": "desktop" }/*EDITMODE-END*/;
 </script>
-
-<!-- React (production builds, self-hosted from vendor/ — byte-identical to the npm
-     tarball, SRI-pinned to the same SHA-384. Served from origin so the page has no
-     third-party runtime dependency and sits behind our own cache rules. Update via
-     `npm install` then re-copy from node_modules; see README. -->
 <script src="vendor/react-18.3.1.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
 <script src="vendor/react-dom-18.3.1.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
-
-
-<!-- Precompiled from src/*.jsx — run `npm run build` after editing JSX (see README).
-     type="module" is required: each file declares top-level consts (e.g. useState
-     destructured from React), and module scope keeps them from colliding the way
-     plain script tags share one global lexical scope. Modules are deferred and
-     execute in document order, so the dependency chain below is preserved. -->
 <script src="/b/data.7dabfad91d.js"></script>
 <script type="module" src="/b/DIChart.bcbc9ca053.js"></script>
-<script type="module" src="/b/abundance-v2.3143858cba.js"></script>
+<script type="module" src="/b/abundance-v2.7f09230999.js"></script>
 <script type="module" src="/b/abundance-v2-pages.0d263d6961.js"></script>
-<script type="module" src="/b/app.4bd056adc5.js"></script>
-
+<script type="module" src="/b/app.d887656f24.js"></script>
 </body>
 </html>

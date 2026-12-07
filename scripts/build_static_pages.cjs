@@ -451,6 +451,92 @@ function build404() {
   console.log('built 404.html');
 }
 
+
+function buildExplore() {
+  const { VERSION } = KIT;
+  const jsonld = {
+    '@context': 'https://schema.org', '@type': 'Dataset', name: 'The Deflation Index',
+    description: 'A weighted geometric index of technology cost per unit of capability across computing ($/GFLOPS), communications ($/GB), energy ($/kWh solar LCOE), and transportation (lithium-ion $/kWh), 1990–2025. Technology inputs fell 99.96% per unit of capability over the period; this is not a cost-of-living measure. Rebased to 1990=100, with CPI as reference; M2 and CPI series published alongside. Data through 2025; updated when the source series publish.',
+    url: `${ORIGIN}/`, sameAs: ['https://github.com/deflation-index/deflation-index', 'https://deflationindex.substack.com'],
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    creator: { '@type': 'Organization', name: 'The Deflation Index', url: `${ORIGIN}/` },
+    temporalCoverage: '1990/2025', spatialCoverage: 'United States',
+    keywords: ['technological deflation', 'cost per performance', 'M2 money supply', 'CPI', 'productivity', 'computing costs', 'solar LCOE', 'battery prices', 'broadband prices'],
+    isAccessibleForFree: true, version: VERSION,
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${ORIGIN}/data/master_index.json` },
+    ],
+  };
+  const extraHead = `<style>
+  input[type=range] { -webkit-appearance: none; height: 4px; background: var(--line); border-radius: 999px; outline: none; }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: currentColor; cursor: pointer; border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: currentColor; cursor: pointer; border: 2px solid white;
+  }
+  .di-cols-1to2, .di-cols-1to3, .di-cols-1to4, .di-cols-1to-fixL, .di-cols-1to-fixR, .di-cols-1to-1p3 { display:grid; grid-template-columns:1fr; }
+  .di-timeline-row { display:grid; grid-template-columns:52px 1fr; column-gap:1.4rem; }
+  .di-timeline-line { left:65px; }
+  @media (min-width:600px) {
+    .di-cols-1to2, .di-cols-1to3, .di-cols-1to4 { grid-template-columns:1fr 1fr; }
+  }
+  @media (min-width:900px) {
+    .di-cols-1to3 { grid-template-columns:1fr 1fr 1fr; }
+    .di-cols-1to4 { grid-template-columns:repeat(4,1fr); }
+    .di-cols-1to-fixL { grid-template-columns:200px 1fr; }
+    .di-cols-1to-fixR { grid-template-columns:1fr 200px; }
+    .di-cols-1to-1p3 { grid-template-columns:1.3fr 1fr; }
+    .di-timeline-row { grid-template-columns:68px 1fr; column-gap:2.6rem; }
+    .di-timeline-line { left:92px; }
+  }
+  .di-hide-mobile { }
+  .di-show-mobile { display:none !important; }
+  @media (max-width:768px) {
+    .di-hide-mobile { display:none !important; }
+    .di-show-mobile { display:flex !important; }
+    .di-tap { min-height:44px; }
+    .di-tap-pill { min-height:44px; padding:.8rem 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+</style>`;
+  const body = `<div id="app">
+  <div class="di-page" style="max-width:720px;margin:0 auto;padding:4rem 1.5rem">
+    <h1>Explore the data</h1>
+    <p class="dek">Interactive charts for the four technology-cost series behind the Deflation Index. They need JavaScript. The same numbers are on the <a href="/">home page</a>, the <a href="/sectors/">sector pages</a> and <a href="https://github.com/deflation-index/deflation-index">GitHub</a>.</p>
+  </div>
+</div>`;
+  const extraTail = `<script>
+  window.__TWEAKS__ = /*EDITMODE-BEGIN*/{ "palette": "paper", "device": "desktop" }/*EDITMODE-END*/;
+</script>
+<script src="vendor/react-18.3.1.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
+<script src="vendor/react-dom-18.3.1.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
+<script src="src/data.js"></script>
+<script type="module" src="dist/DIChart.js"></script>
+<script type="module" src="dist/abundance-v2.js"></script>
+<script type="module" src="dist/abundance-v2-pages.js"></script>
+<script type="module" src="dist/app.js"></script>`;
+  fs.writeFileSync(path.join(ROOT, 'explore.html'),
+    shell({
+      title: 'Explore the data — The Deflation Index',
+      description: 'Interactive charts for the Deflation Index: four technology-cost series, 1990–2025, against consumer prices.',
+      canonical: `${ORIGIN}/explore.html`,
+      jsonld,
+      body,
+      bare: true,
+      active: 'explore',
+      extraHead,
+      extraTail,
+    }));
+  console.log('built explore.html (shared shell)');
+}
+
 // ---------------------------------------------------------------------------
 fs.mkdirSync(path.join(ROOT, 'sectors'), { recursive: true });
 const AI_CTX = { records: readCSV(`${AI_DIR}/ai_cost_records.csv`), traces: readCSV(`${AI_DIR}/ai_cost_traces.csv`) };
@@ -461,4 +547,5 @@ DI.sectors.forEach(buildSector);
 buildSectorsIndex();
 buildMethod();
 build404();
+buildExplore();
 console.log('static pages done.');

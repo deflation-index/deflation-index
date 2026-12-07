@@ -193,7 +193,7 @@ else if(p[0]==='explore')to='/explore.html#/explore';
 else if(p[0]==='stories'){if(p[1]==='the-honest-index'||p[1]==='what-is-deflation-index')to='/method.html';else if(p[1]==='the-price-of-thought')to='/ai-price-of-capability.html';}
 if(to)location.replace(to);else history.replaceState(null,'',location.pathname);})();</script>`;
 
-function shell({ title, description, canonical, ogType = 'website', jsonld, body, wide = false, ogImage, active = '', bare = false, darkNav = false, extraHead = '' }) {
+function shell({ title, description, canonical, ogType = 'website', jsonld, body, wide = false, ogImage, active = '', bare = false, darkNav = false, extraHead = '', extraTail = '' }) {
   const og = ogImage || `${ORIGIN}/share/gap.png`;
   return `<!doctype html>
 <html lang="en">
@@ -229,6 +229,7 @@ ${JSON.stringify(jsonld, null, 2)}
 ${navHTML(active, darkNav)}
 ${bare ? `<main id="main">\n${body}\n</main>` : `<main id="main" class="${wide ? 'wrap-wide' : 'wrap'}">\n${body}\n</main>`}
 ${footerHTML()}
+${extraTail}
 </body>
 </html>
 `;
