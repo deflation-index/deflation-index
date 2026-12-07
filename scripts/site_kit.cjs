@@ -441,7 +441,7 @@ function buildHome(ctx) {
       <div><div class="n" style="color:${C.dPrice}">+${cpiPct}%</div><div class="l">Consumer prices (CPI-U)</div></div>
     </div>
     ${pair(gapChart(DI, { size: 'wide' }), gapChart(DI, { size: 'narrow' }))}
-    <p class="src">1990 = 100. Deflation Index v${VERSION}: computing, bandwidth, solar, batteries (weighted geometric mean). CPI-U: U.S. Bureau of Labor Statistics. <a href="/method.html">How it's built</a> · <a href="/method.html#abundance-gap">How we measure the gap →</a></p>
+    <p class="src">1990 = 100. Deflation Index v${VERSION}: computing, bandwidth, solar, batteries (weighted geometric mean). CPI-U: U.S. Bureau of Labor Statistics. <a href="/method.html#abundance-gap">How we measure the gap →</a></p>
     <div class="share"><a href="/share/gap.png" download>Download this chart (PNG)</a><a href="#gap">Link to this chart</a></div>
   </div>
 </section>
