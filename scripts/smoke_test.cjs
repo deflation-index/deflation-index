@@ -42,6 +42,9 @@ check('home: no essays or stories linked', !home.querySelector('a[href*="stories
 check('home: AI section labelled outside the index', /not in the index/i.test(home.getElementById('ai').textContent) && !!home.querySelector('a[href="/ai-price-of-capability.html"]'));
 check('home: four sector cards', home.querySelectorAll('#sectors article.card').length === 4);
 check('home: method one click away', !!home.querySelector('a[href="/method.html"]'));
+check('home: honest email signup (Substack, no yearly promise)', !!home.querySelector('a[href="https://deflationindex.substack.com"]') && /Get updates by email/.test(homeText) && !/Yearly update/.test(homeText));
+check('home: data files not pitched as a live API', /Free JSON data files/.test(homeText) && !/>API</.test(home.innerHTML));
+
 const svgs = [...home.querySelectorAll('svg')];
 check('home: every chart has title + desc', svgs.length >= 6 && svgs.every(s => s.getAttribute('role') === 'img' && s.querySelector('title') && s.querySelector('desc')));
 check('home: images have alt', [...home.querySelectorAll('img')].every(i => i.hasAttribute('alt')));
@@ -70,6 +73,8 @@ for (const slug of ['the-price-of-thought', 'what-is-deflation-index', 'the-abun
   check(`redirect: /stories/${slug}`, redirects.includes(`/stories/${slug}.html `) && redirects.includes(`/stories/${slug} `));
 }
 check('sitemap has no stories', !read('sitemap.xml').includes('/stories'));
+check('old /data/api/ paths redirect to api_legacy_v3.0', /\/data\/api\/\*\s+\/data\/api_legacy_v3.0\/:splat\s+301/.test(read('_redirects')));
+
 
 // ---------- interactive app ----------
 const dom = new JSDOM('<!doctype html><html><body><div id="app"></div></body></html>', {

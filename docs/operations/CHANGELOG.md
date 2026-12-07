@@ -59,6 +59,12 @@ series publish.
 - Also shipped here for the record: the 12 September 2026 design pass (inner pages, alignment, self-hosted
   vendor scripts) and cache-header fix, merged after 4.0.2 without a changelog entry.
 
+### Changed - DATA ACCESS COPY
+
+- Site no longer labels the data files an "API". The home and footer links now read "Free JSON data files" and point at `docs/reference/API.md`.
+- That doc was updated (December 2026): examples now match the v4 `master_index.json` shape (they had still used the v3 `summary` / `annual_data` fields); it lists the website `/data/` URLs, CORS, the companion series, and the `/data/api/*` → `/data/api_legacy_v3.0/*` redirect.
+- Home call-to-action "Yearly update by email" is now "Get updates by email", still linking to the existing free Substack (`deflationindex.substack.com`). No frequency is promised; sending any issue still needs approval.
+
 ### Changed - DOCS
 
 - README, `CONTRIBUTING.md`, and the weighting doc's review line: archive/read-only language replaced;

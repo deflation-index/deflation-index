@@ -173,7 +173,7 @@ function footerHTML() {
   const L = [
     ['/method.html', "How it's built"], ['/sectors/', 'Sectors'], ['/ai-price-of-capability.html', 'AI price of capability'],
     ['/explore.html', 'Explore the data'], ['https://github.com/deflation-index/deflation-index/tree/main/data', 'Data downloads'],
-    ['https://github.com/deflation-index/deflation-index/blob/main/docs/reference/API.md', 'API'],
+    ['https://github.com/deflation-index/deflation-index/blob/main/docs/reference/API.md', 'Free JSON data files'],
     ['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md', 'Changelog'],
     ['https://github.com/deflation-index/deflation-index', 'Source (GitHub)'],
     ['https://deflationindex.substack.com', 'Newsletter'], ['mailto:info@deflationindex.com', 'info@deflationindex.com'],
@@ -477,9 +477,9 @@ ${M.cards.map(card).join('\n')}
       <a class="primary" href="/method.html">How it's built</a>
       <a href="/explore.html">Explore the data</a>
       <a href="https://github.com/deflation-index/deflation-index/tree/main/data">Data downloads</a>
-      <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/reference/API.md">API</a>
+      <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/reference/API.md">Free JSON data files</a>
       <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md">Changelog</a>
-      <a href="https://deflationindex.substack.com">Yearly update by email</a>
+      <a href="https://deflationindex.substack.com">Get updates by email</a>
     </div>
   </div>
 </section>`;

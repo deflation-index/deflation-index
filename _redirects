@@ -14,3 +14,8 @@
 /stories                                /                        301
 /stories/*                              /                        301
 /data/stories/*                         /                        301
+
+# v3 JSON files moved from /data/api/ to /data/api_legacy_v3.0/ (v4.0).
+# Without this, Cloudflare Pages would serve the homepage HTML at these
+# paths with a 200, which looks like a working API and is not.
+/data/api/*                             /data/api_legacy_v3.0/:splat  301
