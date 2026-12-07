@@ -968,7 +968,7 @@ function HomeV2({
     }
   }, React.createElement(Dateline, {
     T: T,
-    parts: ['v4.0', 'Complete through 2025', 'No further updates planned']
+    parts: ['v4.1', 'Data through 2025', 'Updated December 2026']
   }))), React.createElement(Reveal, null, React.createElement("h1", {
     style: {
       fontFamily: T.font,
@@ -1422,7 +1422,7 @@ function HomeV2({
       letterSpacing: '-.015em',
       margin: 0
     }
-  }, "Three longer pieces")), React.createElement("a", {
+  }, "Longer pieces")), React.createElement("a", {
     href: "#/stories",
     onClick: e => {
       e.preventDefault();
@@ -1489,6 +1489,59 @@ function HomeV2({
     }
   }, st.dek))))))), React.createElement("section", {
     style: {
+      padding: '4rem 1.5rem 0'
+    }
+  }, React.createElement("div", {
+    style: {
+      maxWidth: 1100,
+      margin: '0 auto'
+    }
+  }, React.createElement(Reveal, null, React.createElement("a", {
+    href: "/ai-price-of-capability.html",
+    style: {
+      display: 'block',
+      background: T.bg,
+      border: `1px solid ${T.line}`,
+      borderLeft: `4px solid ${T.accent2}`,
+      borderRadius: 14,
+      padding: '1.8rem 2rem',
+      textDecoration: 'none',
+      color: 'inherit'
+    }
+  }, React.createElement("div", {
+    style: {
+      fontFamily: T.mono,
+      fontSize: '.7rem',
+      letterSpacing: '.1em',
+      textTransform: 'uppercase',
+      color: T.accent2,
+      marginBottom: '.6rem'
+    }
+  }, "Companion series \xB7 not part of the index"), React.createElement("div", {
+    style: {
+      fontFamily: T.font,
+      fontSize: 'clamp(1.4rem,3vw,1.9rem)',
+      fontWeight: 500,
+      letterSpacing: '-.01em',
+      lineHeight: 1.2,
+      marginBottom: '.5rem'
+    }
+  }, "The price of thought: about 13\xD7 cheaper every year."), React.createElement("p", {
+    style: {
+      color: T.inkSoft,
+      fontSize: '.98rem',
+      margin: 0,
+      lineHeight: 1.6,
+      maxWidth: '68ch'
+    }
+  }, "Epoch AI measured what it costs to reach a fixed AI benchmark score: down about 47% per quarter since 2023. We chart their open data beside the index, with their caveats, and keep it out of the 1990-based composite. ", React.createElement("span", {
+    style: {
+      color: T.accent,
+      textDecoration: 'underline',
+      textUnderlineOffset: '2px'
+    }
+  }, "See the series \u2192")))))), React.createElement("section", {
+    style: {
       padding: '4rem 1.5rem'
     }
   }, React.createElement("div", {
@@ -1505,13 +1558,13 @@ function HomeV2({
       letterSpacing: '-.015em',
       margin: '0 0 .7rem'
     }
-  }, "Nothing planned. Sign up anyway."), React.createElement("p", {
+  }, "Get the next update."), React.createElement("p", {
     style: {
       color: T.inkSoft,
       fontSize: '1rem',
       marginBottom: '1.4rem'
     }
-  }, "The index is complete through 2025. If the work ever resumes, subscribers hear it first. No weekly anything, no upsell."), React.createElement(NewsletterForm, {
+  }, "The index is updated when its source series publish a new year; essays arrive occasionally. No weekly anything, no upsell."), React.createElement(NewsletterForm, {
     T: T
   }))));
 }

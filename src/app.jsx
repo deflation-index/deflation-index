@@ -129,7 +129,7 @@ function App() {
           </div>
           {[
             {h:'Site', l:[['home','Home'],['sectors','Sectors'],['explore','Explore'],['stories','Stories'],['method','Method']]},
-            {h:'Data', l:[['method','Sources & method'],['https://github.com/deflation-index/deflation-index','Data & code (GitHub)'],['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md','Changelog']]},
+            {h:'Data', l:[['method','Sources & method'],['/ai-price-of-capability.html','AI price of capability (companion)'],['https://github.com/deflation-index/deflation-index','Data & code (GitHub)'],['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md','Changelog']]},
             {h:'Updates', l:[['https://deflationindex.substack.com','Newsletter'],['https://deflationindex.substack.com/feed','RSS'],['mailto:info@deflationindex.com','info@deflationindex.com']]},
           ].map((col,i)=>(
             <div key={i}>
@@ -137,11 +137,12 @@ function App() {
               <ul style={{listStyle:'none', padding:0, margin:0, display:'flex', flexDirection:'column', gap:'.5rem'}}>
                 {col.l.map(([k,v])=>{
                   const ext = k.startsWith('http') || k.startsWith('mailto:');
+                  const page = k.startsWith('/');
                   return (
                     <li key={v}>
-                      <a href={ext ? k : '#/'+k}
+                      <a href={ext || page ? k : '#/'+k}
                          target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}
-                         onClick={(e)=>{if(!ext){e.preventDefault();nav(k);}}}
+                         onClick={(e)=>{if(!ext && !page){e.preventDefault();nav(k);}}}
                          style={{color:'rgba(255,255,255,0.85)', textDecoration:'none', fontSize:'.92rem'}}>{v}</a>
                     </li>
                   );
@@ -151,8 +152,8 @@ function App() {
           ))}
         </div>
         <div style={{maxWidth:1100, margin:'2.5rem auto 0', paddingTop:'1.4rem', borderTop:'1px solid rgba(255,255,255,0.1)', display:'flex', justifyContent:'space-between', fontFamily:T.mono, fontSize:'.72rem', color:'rgba(255,255,255,0.5)', letterSpacing:'.06em'}}>
-          <span>v4.0.1 · COMPLETE THROUGH 2025</span>
-          <span>no further updates planned · data through dec 2025</span>
+          <span>v4.1.0 · DATA THROUGH 2025</span>
+          <span>updated dec 2026 · maintained independently</span>
         </div>
       </footer>
 

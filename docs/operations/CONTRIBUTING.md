@@ -1,9 +1,9 @@
 # Contributing to The Deflation Index
 
-> **August 2026:** this repository is archived and read-only; the index is
-> complete through 2025 (v4.0.1, final release). This document is preserved
-> for the record — and applies again if the archive is ever reopened.
-> Corrections are welcome by email: info@deflationindex.com.
+> **December 2026 (v4.1.0):** the project is active again and maintained
+> independently, with no company behind it. The index is measured through
+> 2025; the 2026 point is added when its source series publish. Issues, pull
+> requests, and corrections by email (info@deflationindex.com) are welcome.
 
 Thanks for being here. The Deflation Index is an open research project, and
 contributions — from typo fixes to new sector proposals — are welcome.

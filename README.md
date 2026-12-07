@@ -2,8 +2,8 @@
 
 An open record of how technology made things radically cheaper, and where the abundance went.
 
-> **Complete through 2025 · no further updates planned.**
-> Technology inputs fell **99.97%** per unit of capability, 1990–2025 (v4.0, weighted geometric). The index measures cost per unit of capability — what a dollar buys in compute, bandwidth, kilowatt-hours, and stored energy. It is not a cost-of-living measure. The distance between the two is the subject.
+> **v4.1 · data through 2025 · updated December 2026.**
+> Technology inputs fell **99.97%** per unit of capability, 1990–2025 (v4.0 index, weighted geometric). The index measures cost per unit of capability — what a dollar buys in compute, bandwidth, kilowatt-hours, and stored energy. It is not a cost-of-living measure. The distance between the two is the subject.
 
 ## Running locally
 
@@ -40,6 +40,7 @@ data/
   master_index.json           Computed geometric index, 1990-2025 (v4.0)
   sectors.json                v3 sector series (superseded; see data/v4/)
   v4/                         Anchor ledger: per-datapoint provenance + verification status
+  companion/                  Companion series, NOT part of the index (AI price of capability, Epoch AI)
 assets/logo/                  Favicons + lockup
 favicon.ico
 ```
@@ -51,6 +52,10 @@ Series-level URLs and per-datapoint provenance live in [`data/constants.json`](d
 The v4.0 index is a weighted geometric mean of four single-metric sector series; every anchor datapoint, its source, and its verification status live in [`data/v4/`](data/v4/sources_manifest.md), and the audit that produced the v4 revision is at [`docs/methodology/AUDIT_2026-07_COMPUTING_SERIES.md`](docs/methodology/AUDIT_2026-07_COMPUTING_SERIES.md). Two published sensitivities: the retired arithmetic variant (`data/v4/draft_output.json`) and the no-deflationary-force weighting variant (`data/v4/sensitivity_no_df.json` — see [the circularity disclosure](docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting)).
 
 The legacy v3.0.3 source spreadsheets are in [`data/excel/`](data/excel/). Detailed methodology, weighting, and changelog live in [`docs/`](docs/). The legacy v3.0 JSON API contract is preserved in [`data/api_legacy_v3.0/`](data/api_legacy_v3.0/) for anyone who linked to it.
+
+## Companion series: AI price of capability
+
+[`data/companion/ai-price-of-capability/`](data/companion/ai-price-of-capability/) holds the cost of reaching a fixed AI benchmark score, from Epoch AI's open data (Emberson and Roodman, "The plunging price of thought", 22 September 2026; CC BY 4.0). Raw upstream files, processed CSVs and a manifest with source URL, retrieval date, licence and checksums live there. It is charted on [`/ai-price-of-capability.html`](https://deflationindex.com/ai-price-of-capability.html) and is **not** part of the 1990-based composite. Rebuild with `python3 scripts/build_ai_companion.py` (add `--fetch` to re-download at the pinned commit), then `npm run build`.
 
 ## License
 
@@ -64,6 +69,6 @@ See [`LICENSE`](LICENSE) for the full text.
 
 ## Contributing
 
-This repository is archived and read-only — the index is complete through 2025. Corrections or critiques are still welcome by email (info@deflationindex.com); if the work ever resumes, the archive is reversible. [`docs/operations/CONTRIBUTING.md`](docs/operations/CONTRIBUTING.md) is preserved for the record.
+The site is maintained independently, with no company behind it. The index is measured through 2025, and the 2026 point is added when its source series publish. Corrections and critiques are welcome as issues, pull requests, or by email (info@deflationindex.com). See [`docs/operations/CONTRIBUTING.md`](docs/operations/CONTRIBUTING.md).
 
 Site: <https://deflationindex.com> · Contact: info@deflationindex.com

@@ -389,7 +389,7 @@ function HomeV2({ nav, T }) {
         <div style={{maxWidth:1100, margin:'0 auto', padding:'0 1.5rem', position:'relative', zIndex:1}}>
           <Reveal>
             <div style={{marginBottom:'1.5rem'}}>
-              <Dateline T={T} parts={['v4.0', 'Complete through 2025', 'No further updates planned']}/>
+              <Dateline T={T} parts={['v4.1', 'Data through 2025', 'Updated December 2026']}/>
             </div>
           </Reveal>
           <Reveal>
@@ -544,7 +544,7 @@ function HomeV2({ nav, T }) {
           <Reveal>
             <div style={{display:'flex', justifyContent:'space-between', alignItems:'flex-end', marginBottom:'2rem', flexWrap:'wrap'}}>
               <div>
-                <h2 style={{fontFamily:T.font, fontSize:'clamp(2rem,4vw,2.8rem)', fontWeight:400, letterSpacing:'-.015em', margin:0}}>Three longer pieces</h2>
+                <h2 style={{fontFamily:T.font, fontSize:'clamp(2rem,4vw,2.8rem)', fontWeight:400, letterSpacing:'-.015em', margin:0}}>Longer pieces</h2>
               </div>
               <a href="#/stories" onClick={(e)=>{e.preventDefault();nav('stories');}} style={{textDecoration:'none', background:'transparent', border:`1px solid ${T.ink}`, padding:'.6rem 1.1rem', borderRadius:999, fontFamily:T.sans, fontWeight:500, color:T.ink, cursor:'pointer'}}>All stories →</a>
             </div>
@@ -564,11 +564,25 @@ function HomeV2({ nav, T }) {
         </div>
       </section>
 
+      {/* COMPANION SERIES — beside the index, not inside it */}
+      <section style={{padding:'4rem 1.5rem 0'}}>
+        <div style={{maxWidth:1100, margin:'0 auto'}}>
+          <Reveal>
+            <a href="/ai-price-of-capability.html"
+               style={{display:'block', background:T.bg, border:`1px solid ${T.line}`, borderLeft:`4px solid ${T.accent2}`, borderRadius:14, padding:'1.8rem 2rem', textDecoration:'none', color:'inherit'}}>
+              <div style={{fontFamily:T.mono, fontSize:'.7rem', letterSpacing:'.1em', textTransform:'uppercase', color:T.accent2, marginBottom:'.6rem'}}>Companion series · not part of the index</div>
+              <div style={{fontFamily:T.font, fontSize:'clamp(1.4rem,3vw,1.9rem)', fontWeight:500, letterSpacing:'-.01em', lineHeight:1.2, marginBottom:'.5rem'}}>The price of thought: about 13× cheaper every year.</div>
+              <p style={{color:T.inkSoft, fontSize:'.98rem', margin:0, lineHeight:1.6, maxWidth:'68ch'}}>Epoch AI measured what it costs to reach a fixed AI benchmark score: down about 47% per quarter since 2023. We chart their open data beside the index, with their caveats, and keep it out of the 1990-based composite. <span style={{color:T.accent, textDecoration:'underline', textUnderlineOffset:'2px'}}>See the series →</span></p>
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
       {/* CTA */}
       <section style={{padding:'4rem 1.5rem'}}>
         <div style={{maxWidth:560, margin:'0 auto', textAlign:'center'}}>
-          <h2 style={{fontFamily:T.font, fontSize:'2rem', fontWeight:400, letterSpacing:'-.015em', margin:'0 0 .7rem'}}>Nothing planned. Sign up anyway.</h2>
-          <p style={{color:T.inkSoft, fontSize:'1rem', marginBottom:'1.4rem'}}>The index is complete through 2025. If the work ever resumes, subscribers hear it first. No weekly anything, no upsell.</p>
+          <h2 style={{fontFamily:T.font, fontSize:'2rem', fontWeight:400, letterSpacing:'-.015em', margin:'0 0 .7rem'}}>Get the next update.</h2>
+          <p style={{color:T.inkSoft, fontSize:'1rem', marginBottom:'1.4rem'}}>The index is updated when its source series publish a new year; essays arrive occasionally. No weekly anything, no upsell.</p>
           <NewsletterForm T={T}/>
         </div>
       </section>

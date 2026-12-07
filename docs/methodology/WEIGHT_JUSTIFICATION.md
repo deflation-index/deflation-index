@@ -512,4 +512,4 @@ info@deflationindex.com
 **Document Version**: 3.1
 **Last Updated**: August 2026
 **Changes**: Added "A Circularity in the Weighting" — disclosure and no-deflationary-force sensitivity (v4.0.1). Previous (3.0, January 2026): added comprehensive BEA/GDP data section with citations; strengthened academic foundation
-**Next Review**: none planned — project complete through 2025
+**Next Review**: with the annual data update (2026 data year)

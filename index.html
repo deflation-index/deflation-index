@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Deflation Index — where the abundance went</title>
-<meta name="description" content="Technology inputs fell 99.97% per unit of capability, 1990–2025. Cost per unit of capability, not the cost of living — the gap between them is the finding. Complete through 2025; no further updates planned.">
+<meta name="description" content="Technology inputs fell 99.97% per unit of capability, 1990–2025. Cost per unit of capability, not the cost of living — the gap between them is the finding. Data through 2025; updated December 2026.">
 <link rel="canonical" href="https://deflationindex.com/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "The Deflation Index",
-  "description": "A weighted geometric index of technology cost per unit of capability across computing ($/GFLOPS), communications ($/GB), energy ($/kWh solar LCOE), and transportation (lithium-ion $/kWh), 1990–2025. Technology inputs fell 99.97% per unit of capability over the period; this is not a cost-of-living measure. Rebased to 1990=100, with CPI as reference; M2 and CPI series published alongside. Complete through 2025; no further updates planned.",
+  "description": "A weighted geometric index of technology cost per unit of capability across computing ($/GFLOPS), communications ($/GB), energy ($/kWh solar LCOE), and transportation (lithium-ion $/kWh), 1990–2025. Technology inputs fell 99.97% per unit of capability over the period; this is not a cost-of-living measure. Rebased to 1990=100, with CPI as reference; M2 and CPI series published alongside. Data through 2025; updated when the source series publish.",
   "url": "https://deflationindex.com/",
   "sameAs": [
     "https://github.com/deflation-index/deflation-index",
@@ -27,7 +27,7 @@
   "spatialCoverage": "United States",
   "keywords": ["technological deflation", "cost per performance", "M2 money supply", "CPI", "productivity", "computing costs", "solar LCOE", "battery prices", "broadband prices"],
   "isAccessibleForFree": true,
-  "version": "4.0.1",
+  "version": "4.1.0",
   "distribution": [
     {
       "@type": "DataDownload",
@@ -170,13 +170,14 @@
 <div id="app">
   <!-- Static fallback: replaced by the React app on load; read by crawlers and no-JS visitors -->
   <div style="max-width:720px;margin:0 auto;padding:4rem 1.5rem;font-family:'Space Grotesk',system-ui,sans-serif;color:#1A1A1A">
-    <p style="font-family:'Space Mono',ui-monospace,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#9A9A98;margin:0 0 1.5rem"><strong style="color:#1A1A1A">v4.0</strong> · Complete through 2025 · No further updates planned</p>
+    <p style="font-family:'Space Mono',ui-monospace,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#9A9A98;margin:0 0 1.5rem"><strong style="color:#1A1A1A">v4.1</strong> · Data through 2025 · Updated December 2026</p>
     <h1 style="font-family:'Spectral',Georgia,serif;font-weight:400;font-size:2.4rem;line-height:1.1;letter-spacing:-.02em">Where the <em style="color:#B88A2B">abundance</em> went</h1>
     <p style="font-size:1.1rem;line-height:1.6;color:#4A4A4A">Technology inputs fell <strong>99.97%</strong> per unit of capability, 1990–2025 — what a dollar buys in compute, bandwidth, kilowatt-hours, stored energy. Not the cost of living: the prices people actually pay rose <strong>150%</strong>.</p>
     <p style="font-size:1rem;line-height:1.6;color:#4A4A4A">The index (v4.0) is a weighted geometric mean of four technology-cost series, each a single sourced metric starting when measurement starts: computing (compute/storage/memory blend, since 1990), communications (wholesale IP transit, since 1998, −99.99%), energy (IRENA solar LCOE, since 2010, −89%), and transportation (BloombergNEF battery packs, since 2010, −91%). Methodology, sources, the audit that produced this revision, and all data are open on <a href="https://github.com/deflation-index/deflation-index" style="color:#B88A2B">GitHub</a>.</p>
     <p style="font-size:1rem;color:#4A4A4A"><a href="#/sectors" style="color:#B88A2B">Sectors</a> · <a href="#/explore" style="color:#B88A2B">Explore the data</a> · <a href="#/stories" style="color:#B88A2B">Stories</a> · <a href="#/method" style="color:#B88A2B">How it's built</a></p>
-    <p style="font-size:1rem;line-height:1.6;color:#4A4A4A">Essays: <a href="stories/what-is-deflation-index.html" style="color:#B88A2B">What the Deflation Index actually measures</a> · <a href="stories/the-abundance-gap.html" style="color:#B88A2B">The Abundance Gap</a> · <a href="stories/the-honest-index.html" style="color:#B88A2B">We audited our own index</a></p>
+    <p style="font-size:1rem;line-height:1.6;color:#4A4A4A">Essays: <a href="stories/the-price-of-thought.html" style="color:#B88A2B">The price of thought is falling 13× a year</a> · <a href="stories/what-is-deflation-index.html" style="color:#B88A2B">What the Deflation Index actually measures</a> · <a href="stories/the-abundance-gap.html" style="color:#B88A2B">The Abundance Gap</a> · <a href="stories/the-honest-index.html" style="color:#B88A2B">We audited our own index</a></p>
     <p style="font-size:1rem;line-height:1.6;color:#4A4A4A">The four sectors: <a href="sectors/computing.html" style="color:#B88A2B">Computing</a> · <a href="sectors/communications.html" style="color:#B88A2B">Communications</a> · <a href="sectors/energy.html" style="color:#B88A2B">Energy</a> · <a href="sectors/transportation.html" style="color:#B88A2B">Transportation</a> · <a href="method.html" style="color:#B88A2B">How the index is built</a></p>
+    <p style="font-size:1rem;line-height:1.6;color:#4A4A4A">Companion series, not part of the index: <a href="ai-price-of-capability.html" style="color:#B88A2B">AI price of capability</a> (Epoch AI data, CC BY 4.0).</p>
     <noscript><p style="font-family:'Space Mono',monospace;font-size:.85rem;color:#9A9A98">The interactive charts need JavaScript. The data itself doesn't — it's all on <a href="https://github.com/deflation-index/deflation-index" style="color:#B88A2B">GitHub</a>.</p></noscript>
   </div>
 </div>

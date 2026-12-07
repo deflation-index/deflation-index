@@ -206,7 +206,7 @@ function App() {
     l: [['home', 'Home'], ['sectors', 'Sectors'], ['explore', 'Explore'], ['stories', 'Stories'], ['method', 'Method']]
   }, {
     h: 'Data',
-    l: [['method', 'Sources & method'], ['https://github.com/deflation-index/deflation-index', 'Data & code (GitHub)'], ['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md', 'Changelog']]
+    l: [['method', 'Sources & method'], ['/ai-price-of-capability.html', 'AI price of capability (companion)'], ['https://github.com/deflation-index/deflation-index', 'Data & code (GitHub)'], ['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md', 'Changelog']]
   }, {
     h: 'Updates',
     l: [['https://deflationindex.substack.com', 'Newsletter'], ['https://deflationindex.substack.com/feed', 'RSS'], ['mailto:info@deflationindex.com', 'info@deflationindex.com']]
@@ -232,14 +232,15 @@ function App() {
     }
   }, col.l.map(([k, v]) => {
     const ext = k.startsWith('http') || k.startsWith('mailto:');
+    const page = k.startsWith('/');
     return React.createElement("li", {
       key: v
     }, React.createElement("a", {
-      href: ext ? k : '#/' + k,
+      href: ext || page ? k : '#/' + k,
       target: ext ? '_blank' : undefined,
       rel: ext ? 'noopener' : undefined,
       onClick: e => {
-        if (!ext) {
+        if (!ext && !page) {
           e.preventDefault();
           nav(k);
         }
@@ -263,7 +264,7 @@ function App() {
       color: 'rgba(255,255,255,0.5)',
       letterSpacing: '.06em'
     }
-  }, React.createElement("span", null, "v4.0.1 \xB7 COMPLETE THROUGH 2025"), React.createElement("span", null, "no further updates planned \xB7 data through dec 2025"))), editMode && React.createElement("div", {
+  }, React.createElement("span", null, "v4.1.0 \xB7 DATA THROUGH 2025"), React.createElement("span", null, "updated dec 2026 \xB7 maintained independently"))), editMode && React.createElement("div", {
     style: {
       position: 'fixed',
       bottom: 20,

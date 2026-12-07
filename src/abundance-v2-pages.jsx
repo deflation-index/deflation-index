@@ -335,7 +335,7 @@ function StoriesV2({ T, nav }) {
       <div style={{maxWidth:780, margin:'0 auto'}}>
         <RevealP>
           <div style={{marginBottom:'2.5rem'}}>
-            <h1 style={{fontFamily:T.font, fontSize:'clamp(2.2rem,5vw,3.4rem)', fontWeight:400, letterSpacing:'-.02em', margin:0}}>Three essays on the data</h1>
+            <h1 style={{fontFamily:T.font, fontSize:'clamp(2.2rem,5vw,3.4rem)', fontWeight:400, letterSpacing:'-.02em', margin:0}}>Essays on the data</h1>
           </div>
         </RevealP>
         <div style={{display:'flex', flexDirection:'column', gap:'1rem'}}>
@@ -507,13 +507,16 @@ as a sensitivity in data/v4/draft_output.json.`}</pre>
           <p style={para}>
             <strong style={{color:T.ink}}>M2:</strong> the broad money supply (FRED, M2SL) is published in our data and available in <a href="#/explore" style={{color:T.accent}}>Explore</a> for anyone who wants the monetary comparison. What that comparison suggests is an essay, not a headline — <a href="#/stories/the-abundance-gap" style={{color:T.accent}}>we make that argument here</a>, separately from the measurement.
           </p>
+          <p style={para}>
+            <strong style={{color:T.ink}}>AI price of capability (companion series):</strong> the cost of reaching a fixed AI benchmark score, from Epoch AI's open data (CC BY 4.0). It is charted <a href="/ai-price-of-capability.html" style={{color:T.accent}}>on its own page</a> and is <strong style={{color:T.ink}}>not</strong> part of the composite: the series is about three years long, and it prices a test score rather than a physical unit.
+          </p>
         </RevealP>
 
         <RevealP>
           <h2 style={sectionTitle}>What v4.0 means</h2>
-          <DatelineP T={T} parts={['v4.0', '2025 measured', 'Ledger open']}/>
+          <DatelineP T={T} parts={['v4.0 index', '2025 measured', 'Ledger open']}/>
           <p style={{...para, marginTop:'1rem'}}>
-            Every sector's 2025 point is now <strong style={{color:T.ink}}>measured</strong> — IRENA published solar in July 2026, BloombergNEF's battery survey and TeleGeography's transit pricing are in, and M2/CPI come directly from FRED/BLS. The verification ledger stays open by design: every anchor datapoint in <a href="https://github.com/deflation-index/deflation-index/tree/main/data/v4" target="_blank" rel="noopener" style={{color:T.accent}}>data/v4</a> carries a status — verified against a primary document, cross-checked against a cited secondary, or interpolated within documented bounds — and the release standard requires every row to cite a published source. The ledger is preserved as shipped — the index is complete through 2025, and anyone can promote or challenge a row from the public record.
+            Every sector's 2025 point is now <strong style={{color:T.ink}}>measured</strong> — IRENA published solar in July 2026, BloombergNEF's battery survey and TeleGeography's transit pricing are in, and M2/CPI come directly from FRED/BLS. The verification ledger stays open by design: every anchor datapoint in <a href="https://github.com/deflation-index/deflation-index/tree/main/data/v4" target="_blank" rel="noopener" style={{color:T.accent}}>data/v4</a> carries a status — verified against a primary document, cross-checked against a cited secondary, or interpolated within documented bounds — and the release standard requires every row to cite a published source. The ledger stays open: anyone can promote or challenge a row from the public record, and the 2026 point is added when its source series publish.
           </p>
           <div className="di-cols-1to2" style={{gap:'1rem', marginTop:'1.5rem'}}>
             <div style={{padding:'1.2rem', background:T.bgAlt, borderRadius:12}}>

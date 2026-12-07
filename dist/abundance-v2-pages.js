@@ -893,7 +893,7 @@ function StoriesV2({
       letterSpacing: '-.02em',
       margin: 0
     }
-  }, "Three essays on the data"))), React.createElement("div", {
+  }, "Essays on the data"))), React.createElement("div", {
     style: {
       display: 'flex',
       flexDirection: 'column',
@@ -1274,11 +1274,26 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       color: T.accent
     }
-  }, "we make that argument here"), ", separately from the measurement.")), React.createElement(RevealP, null, React.createElement("h2", {
+  }, "we make that argument here"), ", separately from the measurement."), React.createElement("p", {
+    style: para
+  }, React.createElement("strong", {
+    style: {
+      color: T.ink
+    }
+  }, "AI price of capability (companion series):"), " the cost of reaching a fixed AI benchmark score, from Epoch AI's open data (CC BY 4.0). It is charted ", React.createElement("a", {
+    href: "/ai-price-of-capability.html",
+    style: {
+      color: T.accent
+    }
+  }, "on its own page"), " and is ", React.createElement("strong", {
+    style: {
+      color: T.ink
+    }
+  }, "not"), " part of the composite: the series is about three years long, and it prices a test score rather than a physical unit.")), React.createElement(RevealP, null, React.createElement("h2", {
     style: sectionTitle
   }, "What v4.0 means"), React.createElement(DatelineP, {
     T: T,
-    parts: ['v4.0', '2025 measured', 'Ledger open']
+    parts: ['v4.0 index', '2025 measured', 'Ledger open']
   }), React.createElement("p", {
     style: {
       ...para,
@@ -1295,7 +1310,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       color: T.accent
     }
-  }, "data/v4"), " carries a status \u2014 verified against a primary document, cross-checked against a cited secondary, or interpolated within documented bounds \u2014 and the release standard requires every row to cite a published source. The ledger is preserved as shipped \u2014 the index is complete through 2025, and anyone can promote or challenge a row from the public record."), React.createElement("div", {
+  }, "data/v4"), " carries a status \u2014 verified against a primary document, cross-checked against a cited secondary, or interpolated within documented bounds \u2014 and the release standard requires every row to cite a published source. The ledger stays open: anyone can promote or challenge a row from the public record, and the 2026 point is added when its source series publish."), React.createElement("div", {
     className: "di-cols-1to2",
     style: {
       gap: '1rem',

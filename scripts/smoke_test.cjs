@@ -76,11 +76,15 @@ setTimeout(() => {
   check('newsletter form present', html.includes('Delivered via Substack'));
   check('footer substack + changelog links', html.includes('deflationindex.substack.com') && html.includes('CHANGELOG.md'));
   check('no emoji icons', !/\u{1F4F6}|\u{1F4BB}|☀|\u{1F50B}/u.test(html));
+  check('no freeze copy on home', !/no further updates planned|complete through 2025/i.test(html));
+  check('companion series linked (and labelled not-in-index)', html.includes('/ai-price-of-capability.html') && html.includes('not part of the index'));
+  check('new essay on the shelf', html.includes('The price of thought is falling'));
 
   w.location.hash = '#/method';
   setTimeout(() => {
     const h2 = w.document.getElementById('app').innerHTML;
     check('method route renders formula', h2.includes('DI(t)'));
+    check('method notes companion is outside the composite', h2.includes('AI price of capability') && h2.includes('not'));
 
     w.location.hash = '#/explore';
     setTimeout(() => {

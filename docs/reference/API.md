@@ -65,7 +65,7 @@ Data, methodology, and documentation are released under [Creative Commons Attrib
 A suitable academic citation:
 
 ```
-Deflation Index LLC. (2026). The Deflation Index: Measuring Technological
+The Deflation Index. (2026). The Deflation Index: Measuring Technological
 Progress (1990–2025) [Data set]. https://github.com/deflation-index/deflation-index
 ```
 
