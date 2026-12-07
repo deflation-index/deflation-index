@@ -466,7 +466,7 @@ function buildHome(ctx) {
     <div>
       <span class="tag">Companion series · not in the index</span>
       <h2 id="h-ai">AI gets about 13× cheaper every year.</h2>
-      <p class="sub">The same test score cost 30¢ a question in January 2025 and $0.0004 less than 18 months later.</p>
+      <p class="sub">The same test score cost 30¢ a question in January 2025. Less than 18 months later, it cost $0.0004.</p>
       <div class="deeper"><a class="primary" href="/ai-price-of-capability.html">See the AI data</a></div>
     </div>
     <div>
