@@ -2,8 +2,8 @@
 
 An open record of how technology made things radically cheaper, and where the abundance went.
 
-> **v4.1.2 · data through 2025 · updated December 2026.**
-> Technology inputs fell **99.96%** per unit of capability, 1990–2025 (v4.0.2 index, weighted geometric), while consumer prices (CPI-U, annual average) rose 146%. The index measures cost per unit of capability — what a dollar buys in compute, bandwidth, kilowatt-hours, and stored energy. It is not a cost-of-living measure. The distance between the two is the subject.
+> **v4.2.0 · data through 2025 · updated December 2026.**
+> Technology inputs fell **99.92%** per unit of capability, 1990–2025 (v4.1.0 index, weighted geometric), while consumer prices (CPI-U, annual average) rose 146%. The index measures cost per unit of capability — what a dollar buys in compute, bandwidth, kilowatt-hours, and stored energy. It is not a cost-of-living measure. The distance between the two is the subject.
 
 ## Running locally
 

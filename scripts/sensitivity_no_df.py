@@ -47,13 +47,12 @@ NO_DF_WEIGHTS = {k: (GDP_ONLY[k] + ENABLING_ONLY[k]) / 2 for k in GDP_ONLY}
 
 
 def load_anchors(name):
-    rows = []
-    with open(V4 / f'{name}.csv') as f:
-        for r in csv.DictReader(f):
-            price_col = [k for k in r if k.startswith('usd_per')][0]
-            rows.append((int(r['year']), float(r[price_col])))
-    rows.sort()
-    return rows
+    # Same loader as the published build (handles excluded rows and the
+    # computing chain-link), so the sector series are identical.
+    import sys
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import build_v4_index
+    return build_v4_index.load_anchors(name)[0]
 
 
 def log_interp(anchors, years):

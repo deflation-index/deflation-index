@@ -307,7 +307,7 @@ function ExploreV2({ T }) {
               </div>
               {sector.id === 'computing' ? (
                 <div style={{fontFamily:T.sans, fontSize:'.95rem', color:T.inkSoft, textAlign:'center', maxWidth:'18ch', lineHeight:1.35}}>
-                  hundreds of thousands to millions of times, depending on how it is measured
+                  about 530,000× on one chain-linked measure (range 310,000–1.4 million; see Known limits)
                 </div>
               ) : (
                 <div style={{fontSize:'2rem', color:T.accent}}>{'×'}{compactP(buyB/buyA)}</div>
@@ -356,7 +356,7 @@ where:
   Iᵢ(t) = sector index, 100 at its first measured year;
           held at 100 before measurement begins
 
-Sector weights (composite series v4.0.2):          Series starts:
+Sector weights (composite series v4.1.0):          Series starts:
   Computing       0.2941          1990
   Communications  0.2353          1998
   Energy          0.2941          2010
@@ -367,14 +367,14 @@ it happens; an arithmetic mean is dominated by the
 slowest components. The arithmetic variant is published
 as a sensitivity in data/v4/draft_output.json.`}</pre>
           <p style={{...para, fontSize:'.92rem'}}>
-            The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting" target="_blank" rel="noopener" style={{color:T.accent}}>the weighting doc</a>: removing the factor entirely leaves the composite at −99.974% (published: −99.96%).
+            The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting" target="_blank" rel="noopener" style={{color:T.accent}}>the weighting doc</a>: removing the factor entirely leaves the composite at −99.93% (published: −99.92%).
           </p>
         </RevealP>
 
         <RevealP>
           <h2 style={sectionTitle}>The line, and its reference</h2>
           <p style={para}>
-            <strong style={{color:T.ink}}>Deflation Index (DI):</strong> the weighted geometric mean above — the measurement this site exists for. A value of 0.0353 in 2025 (1990=100) means the basket costs about 3.5 cents on a 1990 hundred-dollar bill — a roughly 2,800-fold decline.
+            <strong style={{color:T.ink}}>Deflation Index (DI):</strong> the weighted geometric mean above — the measurement this site exists for. A value of 0.082 in 2025 (1990=100) means the basket costs about 8.2 cents on a 1990 hundred-dollar bill. The same $100 of 1990 consumer goods costs $246: that ratio, about 3,000×, is the abundance gap.
           </p>
           <p style={para}>
             <strong style={{color:T.ink}}>CPI (reference):</strong> the Consumer Price Index for All Urban Consumers, from the Bureau of Labor Statistics (series CUUR0000SA0, annual averages), indexed to 1990 = 100. Drawn alongside the index so a nominal-dollar series has its context: it answers "compared to what?" before you have to ask.
@@ -389,7 +389,7 @@ as a sensitivity in data/v4/draft_output.json.`}</pre>
 
         <RevealP>
           <h2 style={sectionTitle}>What the v4 series means</h2>
-          <DatelineP T={T} parts={['composite v4.0.2', 'site v' + (window.DI_SITE_VERSION || '4.1.2'), '2025 measured']}/>
+          <DatelineP T={T} parts={['composite v4.1.0', 'site v' + (window.DI_SITE_VERSION || '4.2.0'), '2025 measured']}/>
           <p style={{...para, marginTop:'1rem'}}>
             Every sector's 2025 point is now <strong style={{color:T.ink}}>measured</strong> — IRENA published solar in July 2026, BloombergNEF's battery survey and TeleGeography's transit pricing are in, and M2/CPI come directly from FRED/BLS. The verification ledger stays open by design: every anchor datapoint in <a href="https://github.com/deflation-index/deflation-index/tree/main/data/v4" target="_blank" rel="noopener" style={{color:T.accent}}>data/v4</a> carries a status — verified against a primary document, cross-checked against a cited secondary, or interpolated within documented bounds — and the release standard requires every row to cite a published source. The ledger stays open: anyone can promote or challenge a row from the public record, and the 2026 point is added when its source series publish.
           </p>

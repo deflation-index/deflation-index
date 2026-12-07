@@ -299,7 +299,7 @@ function gapChart(DI, { dark = true, size = 'wide' } = {}) {
       { x: 2025, y: 0, dx: 10, dy: -4, text: size === 'wide' ? `Tech ${String(H.di_2025_cumulative_pct).replace('-', '−')}%` : 'Tech', color: tech, fs: cfg.lf },
     ],
     title: `Technology costs fell ${H.di_2025_cumulative_pct}% while consumer prices rose ${Math.round(H.cpi_2025_cumulative_pct)}%, 1990–2025`,
-    desc: `Two lines indexed to 100 in 1990. Consumer prices (CPI-U) climb steadily to about ${Math.round(DI.cpi[DI.cpi.length - 1])}. The Deflation Index falls below 10 by 2001 and to ${DI.di[DI.di.length - 1].toFixed(3)} by 2025. The shaded area between them is the abundance gap.`,
+    desc: `Two lines indexed to 100 in 1990. Consumer prices (CPI-U) climb steadily to about ${Math.round(DI.cpi[DI.cpi.length - 1])}. The Deflation Index falls below 10 by 2001 and to ${DI.di[DI.di.length - 1].toFixed(3)} by 2025. By 2025, $100 of 1990 consumer goods costs about $${Math.round(DI.cpi[DI.cpi.length - 1])} and $100 of 1990 technology about ${(DI.di[DI.di.length - 1]).toFixed(3)} dollars: an abundance gap of about ${Number((DI.cpi[DI.cpi.length - 1] / DI.di[DI.di.length - 1]).toPrecision(2)).toLocaleString('en-US')}×.`,
   });
 }
 
@@ -368,14 +368,18 @@ function homeModel(DI, ai) {
   const last = (a) => a[a.length - 1];
   const techCents = last(DI.di);              // $100 of 1990 capability, in dollars today
   const cpiDollars = last(DI.cpi);
+  // The abundance gap (one definition, site-wide): what $100 of 1990 consumer
+  // goods costs today divided by what $100 of 1990 technology costs today.
+  const gapX = cpiDollars / techCents;
+  const gapXs = Number(gapX.toPrecision(2)).toLocaleString('en-US');
   const compX = 100 / last(S.computing.data);
   const commX = 100 / last(S.communications.data);
   const gpqa = ai.traces.find(t => t.benchmark_id === 'gpqa' && t.performance_level === '0.75');
   return {
-    H, S, techCents, cpiDollars,
+    H, S, techCents, cpiDollars, gapX, gapXs,
     cards: [
-      { id: 'computing', n: '10⁵–10⁶×', h: 'A dollar buys hundreds of thousands to millions of times more computing than in 1990, depending on how it is measured.',
-        src: 'Computing blend: $/GFLOPS, $/GB disk, $/GB RAM · cost-of-computing record, Backblaze, McCallum' },
+      { id: 'computing', n: '530,000×', h: 'A dollar buys about 530,000 times more computing than in 1990 (range 310,000–1.4 million; see Known limits on the method page).',
+        src: 'Computing blend: $/GFLOPS (Linpack records to 2007, chain-linked to GPU peak FP32), $/GB disk, $/GB RAM · cost-of-computing record, NVIDIA, Backblaze, McCallum' },
       { id: 'communications', n: `${(Math.round(commX / 1000) * 1000).toLocaleString('en-US')}×`, h: `Wholesale internet bandwidth is ${Math.round(commX / 1000).toLocaleString('en-US')},000× cheaper than in 1998.`,
         src: 'Wholesale IP transit, $/Mbps per month · DrPeering (Norton), TeleGeography' },
       { id: 'energy', n: `${String(S.energy.drop).replace('-', '−')}%`, h: 'Solar power fell 84% after 2010, then stopped falling.',
@@ -392,7 +396,7 @@ function buildHome(ctx) {
   const M = homeModel(DI, ai);
   const H = M.H;
   const cpiPct = Math.round(H.cpi_2025_cumulative_pct);
-  const techPct = H.di_2025_cumulative_pct;            // e.g. -99.96
+  const techPct = H.di_2025_cumulative_pct;            // e.g. -99.92
   const cents = (Math.round(M.techCents * 1000) / 10).toFixed(1); // 3.5
   const techW = Math.max(0.6, M.techCents / M.cpiDollars * 100);
   const jsonld = {
@@ -418,7 +422,7 @@ function buildHome(ctx) {
   <div class="in">
     <p class="eyebrow">The Deflation Index · 1990–2025</p>
     <h1 id="h1">Technology keeps getting <span class="t">cheaper</span>. Living <span class="p">doesn't</span>.</h1>
-    <p class="lede">Since 1990, the cost of technology's building blocks fell ${Math.abs(techPct)}% while consumer prices rose ${cpiPct}%. That distance is the abundance gap.</p>
+    <p class="lede">Since 1990, the cost of technology's building blocks fell ${Math.abs(techPct)}% while consumer prices rose ${cpiPct}%. $100 of 1990 consumer goods now costs $${Math.round(M.cpiDollars)}; $100 of 1990 technology costs ${cents}¢. That ratio, about ${M.gapXs}×, is the abundance gap.</p>
     <div class="big2">
       <div><div class="n" style="color:${C.dTech}">${String(techPct).replace('-', '−')}%</div><div class="l">Technology cost per unit of capability</div></div>
       <div><div class="n" style="color:${C.dPrice}">+${cpiPct}%</div><div class="l">Consumer prices (CPI-U)</div></div>
@@ -432,7 +436,7 @@ function buildHome(ctx) {
 <section class="sec" id="dollar" aria-labelledby="h-dollar">
   <div class="in">
     <h2 id="h-dollar">$100 of 1990 technology now costs ${cents}¢.</h2>
-    <p class="sub">The same $100 of everyday spending now costs $${Math.round(M.cpiDollars)}.</p>
+    <p class="sub">The same $100 of everyday spending now costs $${Math.round(M.cpiDollars)}: an abundance gap of about ${M.gapXs}×.</p>
     <div class="bars" role="img" aria-label="Bar comparison: what $100 of 1990 purchases costs in 2025. Technology capability: ${cents} cents. Everyday consumer spending: $${Math.round(M.cpiDollars)}.">
       <div class="bar"><div class="lab"><span>Everyday spending (CPI-U)</span><span class="v" style="color:var(--price)">$${Math.round(M.cpiDollars)}</span></div>
         <div class="track"><div class="fill" style="width:100%;background:var(--price)"></div></div></div>
@@ -487,7 +491,7 @@ ${M.cards.map(card).join('\n')}
 </section>`;
   const html = shell({
     title: 'The Deflation Index: technology keeps getting cheaper, living doesn’t',
-    description: `Since 1990, technology costs fell ${Math.abs(techPct)}% while consumer prices rose ${cpiPct}%. The distance between them is the abundance gap.`,
+    description: `Since 1990, technology costs fell ${Math.abs(techPct)}% while consumer prices rose ${cpiPct}%. $100 of 1990 consumer goods now costs $${Math.round(M.cpiDollars)}, $100 of 1990 technology ${cents}¢: an abundance gap of about ${M.gapXs}×.`,
     canonical: `${ORIGIN}/`, jsonld, body, bare: true, darkNav: true, active: '', extraHead: HASH_ROUTER + '\n',
   });
   fs.writeFileSync(path.join(ROOT, 'index.html'), html);
@@ -522,9 +526,10 @@ function buildShareCards(ctx) {
   const dir = path.join(ROOT, 'share', 'cards');
   fs.mkdirSync(dir, { recursive: true });
   const darkSector = (s) => sectorChart(DI, s, { size: 'wide' }).replace(new RegExp(C.grid, 'g'), C.dGrid).replace(new RegExp(C.muted, 'g'), C.dMuted).replace(new RegExp(C.tech, 'g'), C.dTech).replace(new RegExp(C.price, 'g'), C.dPrice);
+  const last = (a) => a[a.length - 1];
   const cards = {
-    gap: cardDoc({ eyebrow: 'The abundance gap · 1990–2025', num: `${String(H.di_2025_cumulative_pct).replace('-', '−')}%`, numColor: C.dTech,
-      head: `Technology got cheaper. Prices rose ${Math.round(H.cpi_2025_cumulative_pct)}%.`, chart: gapChart(DI, { size: 'wide' }).replace(/Prices \+\d+%/, 'Prices').replace(/Tech −?[\d.]+%/, 'Tech'),
+    gap: cardDoc({ eyebrow: 'The abundance gap · 1990–2025', num: `${Number((last(DI.cpi) / last(DI.di)).toPrecision(2)).toLocaleString('en-US')}×`, numColor: C.dTech,
+      head: `$100 of 1990 tech now costs ${(Math.round(last(DI.di) * 1000) / 10).toFixed(1)}¢. Everyday goods: $${Math.round(last(DI.cpi))}. Tech ${String(H.di_2025_cumulative_pct).replace('-', '−')}%, prices +${Math.round(H.cpi_2025_cumulative_pct)}%.`, chart: gapChart(DI, { size: 'wide' }).replace(/Prices \+\d+%/, 'Prices').replace(/Tech −?[\d.]+%/, 'Tech'),
       source: `Deflation Index v${VERSION} · CPI-U, BLS · 1990 = 100` }),
     ai: cardDoc({ eyebrow: 'AI price of capability', num: '13× / yr', numColor: C.dTech, head: 'AI gets about 13× cheaper every year.',
       chart: aiChart(ai.records, { dark: true, size: 'wide' }), source: 'Epoch AI, “The plunging price of thought” (2026) · CC BY 4.0' }),

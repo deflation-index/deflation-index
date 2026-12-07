@@ -30,17 +30,51 @@ SECTOR_WEIGHTS = {'computing': 0.2941, 'communications': 0.2353,
 
 def load_anchors(name):
     """Statuses: verified (primary) / cross_checked (cited secondary) /
-    interpolated / to_verify. Only 'verified' counts as final."""
+    interpolated / projection (a source's forecast, not a measured price;
+    disclosed) / excluded (kept in the ledger for the record, not used) /
+    to_verify. Only 'verified' counts as final.
+
+    Chain-linking: if the CSV has a 'basis' column with more than one
+    measurement basis (computing_power.csv: 'linpack_system' to 2007,
+    'fp32_peak_card' from 2007), each later basis is rescaled so that it
+    equals the earlier basis in the shared LINK YEAR. Only within-basis
+    price changes enter the index; the level gap between two different
+    measures is never counted as a price decline."""
     rows = []
     counts = {}
     with open(V4 / f'{name}.csv') as f:
         for r in csv.DictReader(f):
-            price_col = [k for k in r if k.startswith('usd_per')][0]
-            rows.append((int(r['year']), float(r[price_col])))
             s = r['status'].strip()
             counts[s] = counts.get(s, 0) + 1
-    rows.sort()
+            if s == 'excluded':
+                continue
+            price_col = [k for k in r if k.startswith('usd_per')][0]
+            rows.append((int(r['year']), float(r[price_col]), (r.get('basis') or '').strip()))
+    bases = list(dict.fromkeys(b for _, _, b in rows))  # order of first appearance
+    if len(bases) > 1:
+        factor = {bases[0]: 1.0}
+        for prev, cur in zip(bases, bases[1:]):
+            prev_years = {y: v for y, v, b in rows if b == prev}
+            cur_years = {y: v for y, v, b in rows if b == cur}
+            link = sorted(set(prev_years) & set(cur_years))
+            if not link:
+                raise SystemExit(f'{name}: no shared link year between bases {prev} and {cur}')
+            ly = link[-1]
+            factor[cur] = factor[prev] * prev_years[ly] / cur_years[ly]
+        linked = {}
+        for y, v, b in rows:
+            # in the link year the earlier basis is kept
+            if y in linked:
+                continue
+            linked[y] = v * factor[b]
+        rows = sorted(linked.items())
+        LINKS[name] = {'bases': bases, 'factors': factor}
+    else:
+        rows = sorted((y, v) for y, v, _ in rows)
     return rows, counts
+
+
+LINKS = {}
 
 
 def log_interp(anchors, years):

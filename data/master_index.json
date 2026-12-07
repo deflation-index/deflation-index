@@ -30,11 +30,18 @@
     "type": "float",
     "precision": 2,
     "unit": "percentage_points",
-    "nullable": true
+    "nullable": true,
+    "deprecated": "M2 index minus DI. Not the abundance gap; kept for backward compatibility. Use abundance_gap_ratio."
+   },
+   "abundance_gap_ratio": {
+    "type": "float",
+    "precision": 2,
+    "unit": "ratio",
+    "description": "The abundance gap: cpi_index / di_value (what $100 of 1990 consumer goods costs that year over what $100 of 1990 technology costs)"
    }
   }
  },
- "version": "4.0.2",
+ "version": "4.1.0",
  "generated": "2026-12-07",
  "method": "Weighted geometric mean of four single-metric sector series; di_value precision raised to 4 decimals for the v4 range",
  "provenance": "data/v4/draft_output.json; anchor ledger data/v4/*.csv; audit docs/methodology/AUDIT_2026-07_COMPUTING_SERIES.md",
@@ -47,7 +54,8 @@
    "m2_yoy_change": null,
    "cpi_index": 100.0,
    "cpi_yoy_change": null,
-   "gap_pp": 0.0
+   "gap_pp": 0.0,
+   "abundance_gap_ratio": 1.0
   },
   {
    "year": 1991,
@@ -57,7 +65,8 @@
    "m2_yoy_change": 3.72,
    "cpi_index": 104.21,
    "cpi_yoy_change": 4.21,
-   "gap_pp": 15.6
+   "gap_pp": 15.6,
+   "abundance_gap_ratio": 1.18
   },
   {
    "year": 1992,
@@ -67,7 +76,8 @@
    "m2_yoy_change": 1.87,
    "cpi_index": 107.35,
    "cpi_yoy_change": 3.01,
-   "gap_pp": 28.01
+   "gap_pp": 28.01,
+   "abundance_gap_ratio": 1.38
   },
   {
    "year": 1993,
@@ -77,7 +87,8 @@
    "m2_yoy_change": 1.03,
    "cpi_index": 110.56,
    "cpi_yoy_change": 2.99,
-   "gap_pp": 40.19
+   "gap_pp": 40.19,
+   "abundance_gap_ratio": 1.66
   },
   {
    "year": 1994,
@@ -87,7 +98,8 @@
    "m2_yoy_change": 1.27,
    "cpi_index": 113.39,
    "cpi_yoy_change": 2.56,
-   "gap_pp": 51.05
+   "gap_pp": 51.05,
+   "abundance_gap_ratio": 1.99
   },
   {
    "year": 1995,
@@ -97,7 +109,8 @@
    "m2_yoy_change": 2.07,
    "cpi_index": 116.6,
    "cpi_yoy_change": 2.83,
-   "gap_pp": 58.75
+   "gap_pp": 58.75,
+   "abundance_gap_ratio": 2.26
   },
   {
    "year": 1996,
@@ -107,7 +120,8 @@
    "m2_yoy_change": 4.88,
    "cpi_index": 120.05,
    "cpi_yoy_change": 2.95,
-   "gap_pp": 73.71
+   "gap_pp": 73.71,
+   "abundance_gap_ratio": 2.86
   },
   {
    "year": 1997,
@@ -117,7 +131,8 @@
    "m2_yoy_change": 5.27,
    "cpi_index": 122.8,
    "cpi_yoy_change": 2.29,
-   "gap_pp": 87.62
+   "gap_pp": 87.62,
+   "abundance_gap_ratio": 3.59
   },
   {
    "year": 1998,
@@ -127,7 +142,8 @@
    "m2_yoy_change": 7.16,
    "cpi_index": 124.71,
    "cpi_yoy_change": 1.56,
-   "gap_pp": 105.55
+   "gap_pp": 105.55,
+   "abundance_gap_ratio": 4.99
   },
   {
    "year": 1999,
@@ -137,7 +153,8 @@
    "m2_yoy_change": 7.41,
    "cpi_index": 127.47,
    "cpi_yoy_change": 2.21,
-   "gap_pp": 123.15
+   "gap_pp": 123.15,
+   "abundance_gap_ratio": 7.47
   },
   {
    "year": 2000,
@@ -147,257 +164,283 @@
    "m2_yoy_change": 6.06,
    "cpi_index": 131.75,
    "cpi_yoy_change": 3.36,
-   "gap_pp": 137.07
+   "gap_pp": 137.07,
+   "abundance_gap_ratio": 11.31
   },
   {
    "year": 2001,
-   "di_value": 8.3355,
-   "di_yoy_change": -28.47,
+   "di_value": 8.8015,
+   "di_yoy_change": -24.47,
    "m2_index": 161.66,
    "m2_yoy_change": 8.7,
    "cpi_index": 135.5,
    "cpi_yoy_change": 2.85,
-   "gap_pp": 153.32
+   "gap_pp": 152.86,
+   "abundance_gap_ratio": 15.4
   },
   {
    "year": 2002,
-   "di_value": 5.9622,
-   "di_yoy_change": -28.47,
+   "di_value": 6.6476,
+   "di_yoy_change": -24.47,
    "m2_index": 173.74,
    "m2_yoy_change": 7.47,
    "cpi_index": 137.64,
    "cpi_yoy_change": 1.58,
-   "gap_pp": 167.78
+   "gap_pp": 167.09,
+   "abundance_gap_ratio": 20.71
   },
   {
    "year": 2003,
-   "di_value": 4.4892,
-   "di_yoy_change": -24.7,
+   "di_value": 5.2852,
+   "di_yoy_change": -20.49,
    "m2_index": 185.84,
    "m2_yoy_change": 6.96,
    "cpi_index": 140.78,
    "cpi_yoy_change": 2.28,
-   "gap_pp": 181.35
+   "gap_pp": 180.55,
+   "abundance_gap_ratio": 26.64
   },
   {
    "year": 2004,
-   "di_value": 3.7178,
-   "di_yoy_change": -17.18,
+   "di_value": 4.202,
+   "di_yoy_change": -20.49,
    "m2_index": 194.71,
    "m2_yoy_change": 4.77,
    "cpi_index": 144.53,
    "cpi_yoy_change": 2.66,
-   "gap_pp": 190.99
+   "gap_pp": 190.51,
+   "abundance_gap_ratio": 34.4
   },
   {
    "year": 2005,
-   "di_value": 3.2863,
-   "di_yoy_change": -11.61,
+   "di_value": 3.5658,
+   "di_yoy_change": -15.14,
    "m2_index": 203.0,
    "m2_yoy_change": 4.26,
    "cpi_index": 149.43,
    "cpi_yoy_change": 3.39,
-   "gap_pp": 199.71
+   "gap_pp": 199.43,
+   "abundance_gap_ratio": 41.91
   },
   {
    "year": 2006,
-   "di_value": 2.9076,
-   "di_yoy_change": -11.52,
+   "di_value": 3.0287,
+   "di_yoy_change": -15.06,
    "m2_index": 213.67,
    "m2_yoy_change": 5.26,
    "cpi_index": 154.25,
    "cpi_yoy_change": 3.23,
-   "gap_pp": 210.76
+   "gap_pp": 210.64,
+   "abundance_gap_ratio": 50.93
   },
   {
    "year": 2007,
    "di_value": 2.3306,
-   "di_yoy_change": -19.84,
+   "di_yoy_change": -23.05,
    "m2_index": 226.81,
    "m2_yoy_change": 6.15,
    "cpi_index": 158.64,
    "cpi_yoy_change": 2.85,
-   "gap_pp": 224.48
+   "gap_pp": 224.48,
+   "abundance_gap_ratio": 68.07
   },
   {
    "year": 2008,
-   "di_value": 1.5931,
-   "di_yoy_change": -31.65,
+   "di_value": 1.7766,
+   "di_yoy_change": -23.77,
    "m2_index": 242.2,
    "m2_yoy_change": 6.79,
    "cpi_index": 164.73,
    "cpi_yoy_change": 3.84,
-   "gap_pp": 240.61
+   "gap_pp": 240.42,
+   "abundance_gap_ratio": 92.72
   },
   {
    "year": 2009,
-   "di_value": 1.1619,
-   "di_yoy_change": -27.06,
+   "di_value": 1.445,
+   "di_yoy_change": -18.66,
    "m2_index": 261.72,
    "m2_yoy_change": 8.06,
    "cpi_index": 164.14,
    "cpi_yoy_change": -0.36,
-   "gap_pp": 260.56
+   "gap_pp": 260.28,
+   "abundance_gap_ratio": 113.59
   },
   {
    "year": 2010,
-   "di_value": 0.8835,
-   "di_yoy_change": -23.96,
+   "di_value": 1.2254,
+   "di_yoy_change": -15.2,
    "m2_index": 268.31,
    "m2_yoy_change": 2.52,
    "cpi_index": 166.84,
    "cpi_yoy_change": 1.64,
-   "gap_pp": 267.43
+   "gap_pp": 267.08,
+   "abundance_gap_ratio": 136.15
   },
   {
    "year": 2011,
-   "di_value": 0.6211,
-   "di_yoy_change": -29.7,
+   "di_value": 0.9322,
+   "di_yoy_change": -23.92,
    "m2_index": 288.08,
    "m2_yoy_change": 7.37,
    "cpi_index": 172.1,
    "cpi_yoy_change": 3.16,
-   "gap_pp": 287.46
+   "gap_pp": 287.15,
+   "abundance_gap_ratio": 184.61
   },
   {
    "year": 2012,
-   "di_value": 0.4189,
-   "di_yoy_change": -32.57,
+   "di_value": 0.7092,
+   "di_yoy_change": -23.92,
    "m2_index": 312.64,
    "m2_yoy_change": 8.52,
    "cpi_index": 175.66,
    "cpi_yoy_change": 2.07,
-   "gap_pp": 312.22
+   "gap_pp": 311.93,
+   "abundance_gap_ratio": 247.68
   },
   {
    "year": 2013,
-   "di_value": 0.2786,
-   "di_yoy_change": -33.48,
+   "di_value": 0.5456,
+   "di_yoy_change": -23.08,
    "m2_index": 333.7,
    "m2_yoy_change": 6.74,
    "cpi_index": 178.24,
    "cpi_yoy_change": 1.46,
-   "gap_pp": 333.42
+   "gap_pp": 333.15,
+   "abundance_gap_ratio": 326.72
   },
   {
    "year": 2014,
-   "di_value": 0.2043,
-   "di_yoy_change": -26.69,
+   "di_value": 0.4109,
+   "di_yoy_change": -24.69,
    "m2_index": 354.24,
    "m2_yoy_change": 6.16,
    "cpi_index": 181.13,
    "cpi_yoy_change": 1.62,
-   "gap_pp": 354.04
+   "gap_pp": 353.83,
+   "abundance_gap_ratio": 440.85
   },
   {
    "year": 2015,
-   "di_value": 0.1497,
-   "di_yoy_change": -26.69,
+   "di_value": 0.3192,
+   "di_yoy_change": -22.31,
    "m2_index": 374.73,
    "m2_yoy_change": 5.78,
    "cpi_index": 181.34,
    "cpi_yoy_change": 0.12,
-   "gap_pp": 374.58
+   "gap_pp": 374.41,
+   "abundance_gap_ratio": 568.12
   },
   {
    "year": 2016,
-   "di_value": 0.1168,
-   "di_yoy_change": -22.03,
+   "di_value": 0.2647,
+   "di_yoy_change": -17.08,
    "m2_index": 400.11,
    "m2_yoy_change": 6.77,
    "cpi_index": 183.63,
    "cpi_yoy_change": 1.26,
-   "gap_pp": 399.99
+   "gap_pp": 399.85,
+   "abundance_gap_ratio": 693.79
   },
   {
    "year": 2017,
-   "di_value": 0.091,
-   "di_yoy_change": -22.03,
+   "di_value": 0.2292,
+   "di_yoy_change": -13.42,
    "m2_index": 422.74,
    "m2_yoy_change": 5.66,
    "cpi_index": 187.54,
    "cpi_yoy_change": 2.13,
-   "gap_pp": 422.65
+   "gap_pp": 422.51,
+   "abundance_gap_ratio": 818.39
   },
   {
    "year": 2018,
-   "di_value": 0.0785,
-   "di_yoy_change": -13.79,
+   "di_value": 0.1982,
+   "di_yoy_change": -13.5,
    "m2_index": 438.88,
    "m2_yoy_change": 3.82,
    "cpi_index": 192.12,
    "cpi_yoy_change": 2.44,
-   "gap_pp": 438.8
+   "gap_pp": 438.68,
+   "abundance_gap_ratio": 969.27
   },
   {
    "year": 2019,
-   "di_value": 0.0677,
-   "di_yoy_change": -13.79,
+   "di_value": 0.1552,
+   "di_yoy_change": -21.73,
    "m2_index": 461.29,
    "m2_yoy_change": 5.11,
    "cpi_index": 195.61,
    "cpi_yoy_change": 1.81,
-   "gap_pp": 461.22
+   "gap_pp": 461.13,
+   "abundance_gap_ratio": 1260.78
   },
   {
    "year": 2020,
-   "di_value": 0.0583,
-   "di_yoy_change": -13.79,
+   "di_value": 0.1214,
+   "di_yoy_change": -21.73,
    "m2_index": 549.21,
    "m2_yoy_change": 19.06,
    "cpi_index": 198.02,
    "cpi_yoy_change": 1.23,
-   "gap_pp": 549.15
+   "gap_pp": 549.09,
+   "abundance_gap_ratio": 1630.56
   },
   {
    "year": 2021,
-   "di_value": 0.0505,
-   "di_yoy_change": -13.34,
+   "di_value": 0.1087,
+   "di_yoy_change": -10.52,
    "m2_index": 637.64,
    "m2_yoy_change": 16.1,
    "cpi_index": 207.32,
    "cpi_yoy_change": 4.7,
-   "gap_pp": 637.59
+   "gap_pp": 637.53,
+   "abundance_gap_ratio": 1907.9
   },
   {
    "year": 2022,
-   "di_value": 0.0438,
-   "di_yoy_change": -13.34,
+   "di_value": 0.0972,
+   "di_yoy_change": -10.52,
    "m2_index": 669.99,
    "m2_yoy_change": 5.07,
    "cpi_index": 223.91,
    "cpi_yoy_change": 8.0,
-   "gap_pp": 669.95
+   "gap_pp": 669.89,
+   "abundance_gap_ratio": 2302.89
   },
   {
    "year": 2023,
-   "di_value": 0.0405,
-   "di_yoy_change": -7.49,
+   "di_value": 0.0914,
+   "di_yoy_change": -5.97,
    "m2_index": 647.1,
    "m2_yoy_change": -3.42,
    "cpi_index": 233.13,
    "cpi_yoy_change": 4.12,
-   "gap_pp": 647.06
+   "gap_pp": 647.01,
+   "abundance_gap_ratio": 2549.99
   },
   {
    "year": 2024,
-   "di_value": 0.0375,
-   "di_yoy_change": -7.57,
+   "di_value": 0.0857,
+   "di_yoy_change": -6.22,
    "m2_index": 655.11,
    "m2_yoy_change": 1.24,
    "cpi_index": 240.01,
    "cpi_yoy_change": 2.95,
-   "gap_pp": 655.07
+   "gap_pp": 655.02,
+   "abundance_gap_ratio": 2799.51
   },
   {
    "year": 2025,
-   "di_value": 0.0353,
-   "di_yoy_change": -5.63,
+   "di_value": 0.0821,
+   "di_yoy_change": -4.26,
    "m2_index": 680.8,
    "m2_yoy_change": 3.92,
    "cpi_index": 246.32,
    "cpi_yoy_change": 2.63,
-   "gap_pp": 680.76
+   "gap_pp": 680.72,
+   "abundance_gap_ratio": 3000.86
   }
  ],
  "corrections_2026_12_07": "CPI-U and M2 replaced with BLS CUUR0000SA0 and FRED M2SL annual averages (the previous series matched neither); battery 2010/2015 anchors converted from BNEF real-2018 $ to nominal; solar and memory nominal conversions use annual-average CPI. gap_pp = m2_index - di_value (index points). cpi_index added."
