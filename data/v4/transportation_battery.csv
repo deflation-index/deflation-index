@@ -1,6 +1,6 @@
 year,usd_per_kwh_nominal,status,source
-2010,1160,cross_checked,"BNEF lithium-ion battery price survey, 2010 volume-weighted average pack price (v3 site sourcing; verify against BNEF 2020 retrospective)"
-2015,384,cross_checked,BNEF survey 2015 — verify against BNEF release
+2010,1007.3,cross_checked,"BNEF volume-weighted average pack price 2010 = $1,160/kWh in REAL 2018 US$ (BNEF chart 'Battery pack price (real 2018 $/kWh)', L. Goldie-Scot, CEC docket 19-IEPR-04 TN 228033, 2 May 2019; efiling.energy.ca.gov, retr. 2026-12-07). Converted to nominal 2010 $: 1160 x CPI(2010)/CPI(2018) = 218.056/251.107 -> $1007.3/kWh. BNEF's own 2025 release puts 2010 at ~$1,474 in real 2025 $ (-93% real to $108). Audit 2026-12-07: the earlier $1,160 'nominal' value was a real-2018 figure. CPI = BLS CPI-U (CUUR0000SA0) annual averages, api.bls.gov, retr. 2026-12-07."
+2015,352.1,cross_checked,"BNEF pack price 2015 = $373/kWh in real 2018 US$ (same BNEF chart, CEC docket 19-IEPR-04 TN 228033). Nominal 2015 $: 373 x 237.017/251.107 -> $352.1/kWh. Audit 2026-12-07: replaces unverified $384. CPI = BLS CPI-U (CUUR0000SA0) annual averages, api.bls.gov, retr. 2026-12-07."
 2020,137,cross_checked,BNEF survey 2020: $137/kWh pack (widely cited; note the v3 workbook held $149 here)
 2023,139,cross_checked,BNEF survey 2023: $139/kWh pack (the value the v3 workbook mislabeled as 2024)
 2024,115,cross_checked,BNEF survey 2024: $115/kWh pack

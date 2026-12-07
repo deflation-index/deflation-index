@@ -1,4 +1,4 @@
-> **v4.1.0 (2026-12-06):** site release. The composite index in `data/master_index.json` is still the v4.0.1 series (measured through 2025, values unchanged). An AI price-of-capability companion series was added under `data/companion/` and is **not** part of the index. This page's code examples were corrected to match the v4 `master_index.json` shape (they previously used the retired v3 field names).
+> **v4.1.1 (2026-12-07):** data corrections. The composite index in `data/master_index.json` is now the v4.0.2 series (CPI-U and M2 re-pulled as BLS/FRED annual averages; battery 2010/2015 converted to nominal dollars; see the changelog). Rows now also carry `cpi_index` and `cpi_yoy_change`. An AI price-of-capability companion series was added under `data/companion/` and is **not** part of the index. This page's code examples were corrected to match the v4 `master_index.json` shape (they previously used the retired v3 field names).
 
 # Free JSON data files
 
@@ -14,14 +14,14 @@ Prefer the website URLs when you want `Content-Type: application/json` and `Acce
 
 | File | Website URL | Description |
 |------|-------------|-------------|
-| [`data/constants.json`](../../data/constants.json) | [deflationindex.com/data/constants.json](https://deflationindex.com/data/constants.json) | Site-release metadata and headline statistics, including the cumulative −99.97% figure. |
+| [`data/constants.json`](../../data/constants.json) | [deflationindex.com/data/constants.json](https://deflationindex.com/data/constants.json) | Site-release metadata and headline statistics, including the cumulative −99.96% figure. |
 | [`data/master_index.json`](../../data/master_index.json) | [deflationindex.com/data/master_index.json](https://deflationindex.com/data/master_index.json) | Annual v4.0 geometric index, 1990–2025, with M2 and the gap. |
 | [`data/sectors.json`](../../data/sectors.json) | [deflationindex.com/data/sectors.json](https://deflationindex.com/data/sectors.json) | **Superseded.** Preserves the v3 sector series. Current sector series live in [`data/v4/`](../../data/v4/sources_manifest.md) and `src/data.js`. |
 | [`data/companion/ai-price-of-capability/`](../../data/companion/ai-price-of-capability/) | [manifest.json](https://deflationindex.com/data/companion/ai-price-of-capability/manifest.json) | Companion series only (Epoch AI, CC BY 4.0). Not part of the composite. |
 | [`data/excel/`](../../data/excel/) | [e.g. master workbook](https://deflationindex.com/data/excel/master_deflation_index_v3.0.3.xlsx) | v3.0.3 workbooks with formulas exposed, kept for reference. |
 | [`data/api_legacy_v3.0/`](../../data/api_legacy_v3.0/) | [legacy master_index.json](https://deflationindex.com/data/api_legacy_v3.0/master_index.json) | Frozen v3.0 JSON, unchanged, for anyone who linked the old paths. Requests to `/data/api/*` redirect here. |
 
-The current *site* release is the `version` field at the top of `data/constants.json` (4.1.0). The composite index series is the `version` field of `data/master_index.json` (4.0.1). The changelog is [`docs/operations/CHANGELOG.md`](../operations/CHANGELOG.md).
+The current *site* release is the `version` field at the top of `data/constants.json` (4.1.1). The composite index series is the `version` field of `data/master_index.json` (4.0.2). The changelog is [`docs/operations/CHANGELOG.md`](../operations/CHANGELOG.md).
 
 ## Loading the data
 
@@ -32,7 +32,7 @@ base = "https://deflationindex.com/data"
 master = json.loads(urllib.request.urlopen(f"{base}/master_index.json").read())
 const = json.loads(urllib.request.urlopen(f"{base}/constants.json").read())
 
-print(const["deflation_index"]["cumulative_deflation_percent"])  # -99.97
+print(const["deflation_index"]["cumulative_deflation_percent"])  # -99.96
 print(master["data"][-1])  # 2025 row: {"year": 2025, "di_value": 0.0345, ...}
 ```
 
@@ -40,7 +40,7 @@ print(master["data"][-1])  # 2025 row: {"year": 2025, "di_value": 0.0345, ...}
 const base = "https://deflationindex.com/data";
 const master = await (await fetch(`${base}/master_index.json`)).json();
 const constants = await (await fetch(`${base}/constants.json`)).json();
-console.log(constants.deflation_index.cumulative_deflation_percent);  // -99.97
+console.log(constants.deflation_index.cumulative_deflation_percent);  // -99.96
 console.log(master.data.at(-1));  // 2025 row
 ```
 
@@ -49,7 +49,7 @@ library(jsonlite)
 base <- "https://deflationindex.com/data"
 master <- fromJSON(paste0(base, "/master_index.json"))
 constants <- fromJSON(paste0(base, "/constants.json"))
-constants$deflation_index$cumulative_deflation_percent  # -99.97
+constants$deflation_index$cumulative_deflation_percent  # -99.96
 tail(master$data, 1)  # 2025 row
 ```
 

@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ORIGIN = 'https://deflationindex.com';
-const VERSION = '4.1.0';
+const VERSION = '4.1.1';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------------------------------------------------------------------------
@@ -190,6 +190,7 @@ function footerHTML() {
 const HASH_ROUTER = `<script>(function(){var h=location.hash;if(h.indexOf('#/')!==0)return;var p=h.slice(2).split('/');var to=null;
 if(p[0]==='method')to='/method.html';else if(p[0]==='sectors')to=p[1]?'/sectors/'+p[1]+'.html':'/sectors/';
 else if(p[0]==='explore')to='/explore.html#/explore';
+else if(p[0]==='stories'){if(p[1]==='the-honest-index'||p[1]==='what-is-deflation-index')to='/method.html';else if(p[1]==='the-price-of-thought')to='/ai-price-of-capability.html';}
 if(to)location.replace(to);else history.replaceState(null,'',location.pathname);})();</script>`;
 
 function shell({ title, description, canonical, ogType = 'website', jsonld, body, wide = false, ogImage, active = '', bare = false, darkNav = false, extraHead = '' }) {
@@ -378,8 +379,8 @@ function homeModel(DI, ai) {
         src: 'Wholesale IP transit, $/Mbps per month · DrPeering (Norton), TeleGeography' },
       { id: 'energy', n: `${String(S.energy.drop).replace('-', '−')}%`, h: 'Solar power fell 84% after 2010, then stopped falling.',
         src: 'Utility-scale solar levelized cost, nominal $ · IRENA' },
-      { id: 'transportation', n: `${String(S.transportation.drop).replace('-', '−')}%`, h: 'Battery packs: $1,160 per kWh in 2010, $108 now.',
-        src: 'Lithium-ion pack price, volume-weighted · BloombergNEF' },
+      { id: 'transportation', n: `${String(S.transportation.drop).replace('-', '−')}%`, h: 'Battery packs: about $1,000 per kWh in 2010, $108 now.',
+        src: 'Lithium-ion pack price, volume-weighted, nominal $ · BloombergNEF' },
     ],
     gpqa,
   };
@@ -391,7 +392,7 @@ function buildHome(ctx) {
   const H = M.H;
   const cpiPct = Math.round(H.cpi_2025_cumulative_pct);
   const techPct = H.di_2025_cumulative_pct;            // e.g. -99.97
-  const cents = Math.round(M.techCents * 100);          // 3
+  const cents = (Math.round(M.techCents * 1000) / 10).toFixed(1); // 3.5
   const techW = Math.max(0.6, M.techCents / M.cpiDollars * 100);
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'Dataset', name: 'The Deflation Index',
@@ -438,7 +439,7 @@ function buildHome(ctx) {
         <div class="track"><div class="fill" style="width:${techW.toFixed(2)}%;background:var(--tech)"></div></div>
         <div class="note">Too small to see. That is the point.</div></div>
     </div>
-    <p class="src">2025 cost of what $100 bought in 1990, nominal dollars. Deflation Index v4.0 (${M.techCents.toFixed(3)} per 100); CPI-U, BLS (${M.cpiDollars.toFixed(1)} per 100).</p>
+    <p class="src">2025 cost of what $100 bought in 1990, nominal dollars. Deflation Index v4.0 (${M.techCents.toFixed(3)} per 100); CPI-U annual average, BLS (${M.cpiDollars.toFixed(1)} per 100).</p>
   </div>
 </section>
 

@@ -976,7 +976,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       color: T.ink
     }
-  }, "CPI (reference):"), " the Consumer Price Index for All Urban Consumers, from the Bureau of Labor Statistics (CPIAUCSL), indexed to 1990 = 100. Drawn alongside the index so a nominal-dollar series has its context: it answers \"compared to what?\" before you have to ask."), React.createElement("p", {
+  }, "CPI (reference):"), " the Consumer Price Index for All Urban Consumers, from the Bureau of Labor Statistics (series CUUR0000SA0, annual averages), indexed to 1990 = 100. Drawn alongside the index so a nominal-dollar series has its context: it answers \"compared to what?\" before you have to ask."), React.createElement("p", {
     style: para
   }, React.createElement("strong", {
     style: {
@@ -1102,7 +1102,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
       padding: 0,
       margin: 0
     }
-  }, [['Compute', 'Cost-of-computing record (period primaries)', 'https://en.wikipedia.org/wiki/Floating_point_operations_per_second'], ['Storage', 'Komorowski / Backblaze cost-per-GB', 'https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/'], ['Memory', 'McCallum series via Our World in Data', 'https://ourworldindata.org/grapher/historical-cost-of-computer-memory-and-storage'], ['Communications', 'DrPeering + TeleGeography — IP transit', 'https://resources.telegeography.com/ip-transit-pricing-data'], ['Energy', 'IRENA — Renewable Power Generation Costs', 'https://www.irena.org/Publications'], ['Transportation', 'BloombergNEF — Li-ion Battery Price Survey', 'https://about.bnef.com/blog/category/transportation/'], ['M2', 'Federal Reserve via FRED (M2SL)', 'https://fred.stlouisfed.org/series/M2SL'], ['CPI', 'U.S. Bureau of Labor Statistics (CPIAUCSL)', 'https://fred.stlouisfed.org/series/CPIAUCSL']].map(([k, v, url]) => React.createElement("li", {
+  }, [['Compute', 'Cost-of-computing record (period primaries)', 'https://en.wikipedia.org/wiki/Floating_point_operations_per_second'], ['Storage', 'Komorowski / Backblaze cost-per-GB', 'https://www.backblaze.com/blog/hard-drive-cost-per-gigabyte/'], ['Memory', 'McCallum series via Our World in Data', 'https://ourworldindata.org/grapher/historical-cost-of-computer-memory-and-storage'], ['Communications', 'DrPeering + TeleGeography — IP transit', 'https://resources.telegeography.com/ip-transit-pricing-data'], ['Energy', 'IRENA — Renewable Power Generation Costs', 'https://www.irena.org/Publications'], ['Transportation', 'BloombergNEF — Li-ion Battery Price Survey', 'https://about.bnef.com/blog/category/transportation/'], ['M2', 'Federal Reserve via FRED (M2SL)', 'https://fred.stlouisfed.org/series/M2SL'], ['CPI', 'U.S. Bureau of Labor Statistics, CPI-U annual averages (CUUR0000SA0)', 'https://data.bls.gov/timeseries/CUUR0000SA0']].map(([k, v, url]) => React.createElement("li", {
     key: k,
     className: "di-cols-1to-fixL",
     style: {

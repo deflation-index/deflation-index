@@ -302,7 +302,7 @@ function HeroBattery({
     fontFamily: T.mono,
     fontSize: "11",
     fill: T.inkMute
-  }, "2010 \xB7 $1,160"), React.createElement("path", {
+  }, "2010 \xB7 ~$1,000"), React.createElement("path", {
     d: "M 160 300 L 160 330",
     stroke: T.accent2,
     strokeWidth: "2",

@@ -378,7 +378,7 @@ as a sensitivity in data/v4/draft_output.json.`}</pre>
             <strong style={{color:T.ink}}>Deflation Index (DI):</strong> the weighted geometric mean above — the measurement this site exists for. A value of 0.03 in 2025 means the basket costs three-hundredths of one percent of its 1990 price — a roughly 3,300-fold decline.
           </p>
           <p style={para}>
-            <strong style={{color:T.ink}}>CPI (reference):</strong> the Consumer Price Index for All Urban Consumers, from the Bureau of Labor Statistics (CPIAUCSL), indexed to 1990 = 100. Drawn alongside the index so a nominal-dollar series has its context: it answers "compared to what?" before you have to ask.
+            <strong style={{color:T.ink}}>CPI (reference):</strong> the Consumer Price Index for All Urban Consumers, from the Bureau of Labor Statistics (series CUUR0000SA0, annual averages), indexed to 1990 = 100. Drawn alongside the index so a nominal-dollar series has its context: it answers "compared to what?" before you have to ask.
           </p>
           <p style={para}>
             <strong style={{color:T.ink}}>M2:</strong> the broad money supply (FRED, M2SL) is published in our data and available in <a href="#/explore" style={{color:T.accent}}>Explore</a> for anyone who wants the monetary comparison. It is kept out of the headline.
@@ -422,7 +422,7 @@ as a sensitivity in data/v4/draft_output.json.`}</pre>
               ['Energy','IRENA — Renewable Power Generation Costs','https://www.irena.org/Publications'],
               ['Transportation','BloombergNEF — Li-ion Battery Price Survey','https://about.bnef.com/blog/category/transportation/'],
               ['M2','Federal Reserve via FRED (M2SL)','https://fred.stlouisfed.org/series/M2SL'],
-              ['CPI','U.S. Bureau of Labor Statistics (CPIAUCSL)','https://fred.stlouisfed.org/series/CPIAUCSL'],
+              ['CPI','U.S. Bureau of Labor Statistics, CPI-U annual averages (CUUR0000SA0)','https://data.bls.gov/timeseries/CUUR0000SA0'],
             ].map(([k,v,url])=>(
               <li key={k} className="di-cols-1to-fixL" style={{padding:'.85rem 0', borderBottom:`1px solid ${T.line}`, gap:'.4rem', alignItems:'baseline'}}>
                 <span style={{fontFamily:T.font, fontWeight:500}}>{k}</span>
