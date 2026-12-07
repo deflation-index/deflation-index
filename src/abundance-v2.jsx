@@ -228,7 +228,9 @@ window.AbundanceV2SubstackUrl = SUBSTACK_URL;
 // ============================================================
 function NavV2({ route, nav, T, mobile=false }) {
   const [page] = route.split('/');
-  const L = [['home','Home'],['sectors','Sectors'],['explore','Explore'],['stories','Stories'],['method','Method']];
+  const L = [['/','Home'],['/#ai','AI'],['/sectors/','Sectors'],['explore','Explore'],['/method.html',"How it's built"]];
+  const go = (k) => (e) => { if (k.startsWith('/')) return; e.preventDefault(); nav(k); };
+  const href = (k) => k.startsWith('/') ? k : '#/' + k;
   if (mobile) {
     // Bottom tab bar — visibility controlled by CSS (.di-show-mobile).
     return (
@@ -239,7 +241,7 @@ function NavV2({ route, nav, T, mobile=false }) {
         justifyContent:'space-around',
       }}>
         {L.map(([k,lbl])=>(
-          <a key={k} href={'#/'+k} onClick={(e)=>{e.preventDefault();nav(k);}} className="di-tap" style={{
+          <a key={k} href={href(k)} onClick={go(k)} className="di-tap" style={{
             border:'none', background:'transparent', color:page===k?T.accent:T.inkMute,
             textDecoration:'none',
             fontFamily:T.sans, fontSize:'.7rem', fontWeight:600,
@@ -260,14 +262,14 @@ function NavV2({ route, nav, T, mobile=false }) {
   return (
     <nav style={{position:'sticky', top:0, zIndex:50, background:'rgba(255,255,255,0.92)', backdropFilter:'blur(12px) saturate(160%)', borderBottom:`1px solid ${T.line}`}}>
       <div style={{maxWidth:1200, margin:'0 auto', padding:'.85rem 1.25rem', display:'flex', justifyContent:'space-between', alignItems:'center', gap:'1rem'}}>
-        <a href="#/home" onClick={(e)=>{e.preventDefault();nav('home');}} style={{display:'flex', alignItems:'center', gap:'.55rem', textDecoration:'none', color:T.ink, fontFamily:T.font, fontWeight:500, fontSize:'clamp(1rem, 3.5vw, 1.18rem)', minWidth:0}}>
-          <img src="assets/logo/di_logo_no_border.svg" alt="" style={{height:32, width:32, display:'block', borderRadius:6, flexShrink:0}}/>
+        <a href="/" style={{display:'flex', alignItems:'center', gap:'.55rem', textDecoration:'none', color:T.ink, fontFamily:T.font, fontWeight:500, fontSize:'clamp(1rem, 3.5vw, 1.18rem)', minWidth:0}}>
+          <img src="/assets/logo/di_logo_no_border.svg" alt="" style={{height:32, width:32, display:'block', borderRadius:6, flexShrink:0}}/>
           <span style={{whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis'}}>The Deflation Index</span>
         </a>
         <div className="di-hide-mobile" style={{alignItems:'center', gap:'.4rem'}}>
           <div style={{display:'flex', gap:'.3rem', background:T.bgAlt, padding:4, borderRadius:999}}>
             {L.map(([k,lbl]) => (
-              <a key={k} href={'#/'+k} onClick={(e)=>{e.preventDefault();nav(k);}}
+              <a key={k} href={href(k)} onClick={go(k)}
                  style={{textDecoration:'none', fontFamily:T.sans, fontSize:'.85rem', padding:'.45rem .85rem', borderRadius:999, background:page===k?T.ink:'transparent', color:page===k?T.bg:T.inkSoft, fontWeight:500}}>{lbl}</a>
             ))}
           </div>
@@ -364,219 +366,6 @@ function ThenNowV2({ entry, T, onClick }) {
   );
 }
 
-// ============================================================
-// HOMEPAGE
-// ============================================================
-function HomeV2({ nav, T }) {
-  const H = DI2.headline;
-  const isMobile = window.AbundanceV2UseIsMobile ? window.AbundanceV2UseIsMobile() : false;
-  // 2025 measured set (v4.0-rc) — single source of truth is data.js headline.
-  const diPct    = Math.abs(H.di_2025_cumulative_pct);   // 99.97
-  const diAnnual = Math.abs(H.di_annual_pct);            // 20.37
-  const cpiPct   = Math.round(H.cpi_2025_cumulative_pct);// 150 (quiet reference)
-  // Rendered, not animated: the number is the argument, not a transition.
-  const diVal    = diPct.toFixed(2) + '%';
-  const annVal   = diAnnual.toFixed(1) + '%';
-
-  return (
-    <div style={{background:T.bg, color:T.ink, fontFamily:T.sans}}>
-      {/* HERO */}
-      <section style={{background:`linear-gradient(180deg, ${T.bgAlt} 0%, ${T.bg} 100%)`, padding:'5rem 0 3rem', position:'relative', overflow:'hidden'}}>
-        {/* Decorative curve */}
-        <svg viewBox="0 0 1440 200" preserveAspectRatio="none" style={{position:'absolute', bottom:-1, left:0, width:'100%', height:120, pointerEvents:'none'}}>
-          <path d="M 0,200 C 360,150 720,100 1440,140 L 1440,200 Z" fill={T.bg}/>
-        </svg>
-        <div style={{maxWidth:1100, margin:'0 auto', padding:'0 1.5rem', position:'relative', zIndex:1}}>
-          <Reveal>
-            <div style={{marginBottom:'1.5rem'}}>
-              <Dateline T={T} parts={['v4.0', 'Complete through 2025', 'No further updates planned']}/>
-            </div>
-          </Reveal>
-          <Reveal>
-            <h1 style={{fontFamily:T.font, fontWeight:400, fontSize:'clamp(2rem,5.8vw,4.8rem)', lineHeight:1.05, letterSpacing:'-.025em', margin:'0 0 1.6rem'}}>
-              Where the <span style={{fontStyle:'italic', color:T.accent, fontWeight:500}}>abundance</span> went
-            </h1>
-          </Reveal>
-          <Reveal>
-            <p style={{fontSize:'1.25rem', lineHeight:1.55, color:T.inkSoft, maxWidth:'58ch', marginBottom:'2rem'}}>
-              Technology inputs fell <strong style={{color:T.ink}}>{diPct.toFixed(2)}%</strong> per unit of capability, 1990–2025 — what a dollar buys in compute, bandwidth, kilowatt-hours, stored energy. Not the cost of living: the prices people actually pay rose <strong style={{color:T.ink}}>{cpiPct}%</strong>.
-            </p>
-          </Reveal>
-          <Reveal>
-            <div style={{display:'flex', gap:'.7rem', flexWrap:'wrap'}}>
-              <a href="#/explore" onClick={(e)=>{e.preventDefault();nav('explore');}} className="di-tap-pill" style={{display:'inline-flex', alignItems:'center', textDecoration:'none', padding:'1rem 1.6rem', background:T.ink, color:T.bg, border:'none', borderRadius:999, fontWeight:500, fontFamily:T.sans, fontSize:'.95rem', cursor:'pointer'}}>Explore the data →</a>
-              <a href="#/method" onClick={(e)=>{e.preventDefault();nav('method');}} className="di-tap-pill" style={{display:'inline-flex', alignItems:'center', textDecoration:'none', padding:'1rem 1.6rem', background:'transparent', color:T.ink, border:`1.5px solid ${T.ink}`, borderRadius:999, fontWeight:500, fontFamily:T.sans, fontSize:'.95rem', cursor:'pointer'}}>How it's built</a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* HERO MOTIFS — rotating */}
-      <section style={{maxWidth:1100, margin:'0 auto', padding:'4rem 1.5rem 2rem'}}>
-        <Reveal>
-          <div style={{marginBottom:'2.5rem'}}>
-            <h2 style={{fontFamily:T.font, fontSize:'clamp(1.6rem,3vw,2.2rem)', fontWeight:400, letterSpacing:'-.015em', margin:0, maxWidth:'34ch'}}>Each sector is one sourced metric, measured from the year the data starts</h2>
-          </div>
-        </Reveal>
-        <div className="di-cols-1to4" style={{gap:'1.2rem'}}>
-          {DI2.sectors.map((s,i)=>{
-            const Hero = HEROES[s.id];
-            return (
-              <Reveal key={s.id}>
-                <a href={'#/sectors/'+s.id} onClick={(e)=>{e.preventDefault();nav('sectors/'+s.id);}} style={{
-                  display:'block', width:'100%', textAlign:'left',
-                  textDecoration:'none', color:'inherit',
-                  background:T.bg, border:`2px solid ${T.line}`, borderRadius:18,
-                  padding:'.8rem .8rem 1.4rem', cursor:'pointer',
-                  transition:'border-color .25s',
-                }}
-                onMouseEnter={e=>{e.currentTarget.style.borderColor=T.accent;}}
-                onMouseLeave={e=>{e.currentTarget.style.borderColor=T.line;}}>
-                  <div style={{aspectRatio:'1/1', display:'grid', placeItems:'center'}}>
-                    <Hero T={T}/>
-                  </div>
-                  <div style={{padding:'0 .6rem'}}>
-                    <div style={{fontFamily:T.font, fontSize:'1.25rem', fontWeight:500, marginBottom:'.2rem'}}>{s.name}</div>
-                    <div style={{fontFamily:T.mono, fontSize:'.72rem', color:T.inkMute, letterSpacing:'.06em'}}>{s.metric} · {fmt2(s.drop,false)} since {s.dataStart||1990}</div>
-                  </div>
-                </a>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* THE ONE NUMBER — three views of the same measurement */}
-      <section style={{background:T.bgDeep, color:T.bg, padding:'5rem 0', marginTop:'4rem', position:'relative', overflow:'hidden'}}>
-        <div style={{maxWidth:1100, margin:'0 auto', padding:'0 1.5rem'}}>
-          <Reveal>
-            <div style={{marginBottom:'2rem'}}>
-              <div style={{fontFamily:T.mono, fontSize:'.72rem', letterSpacing:'.12em', textTransform:'uppercase', color:'rgba(255,255,255,0.55)'}}>Cost per unit of capability, 1990 = 100</div>
-            </div>
-          </Reveal>
-          <div className="di-cols-1to3" style={{gap:'2rem'}}>
-            {[
-              {label:'Cumulative', sym:'−', color:T.accent2, anim:diVal, sub:'since 1990 · v4 geometric, measured'},
-              {label:'Annual rate', sym:'−', color:T.accent, anim:annVal, sub:'per year, compounding, every year'},
-              {label:'Index level', sym:'', color:'#FFFFFF', anim:'100 → 0.034', sub:'1990 = 100 · 2025 measured'},
-            ].map((s,i)=>(
-              <div key={i} style={{textAlign:'left', borderTop:`2px solid ${s.color}`, paddingTop:'1.2rem'}}>
-                <div style={{fontFamily:T.mono, fontSize:'.7rem', letterSpacing:'.1em', textTransform:'uppercase', color:'rgba(255,255,255,0.55)', marginBottom:'.6rem'}}>{s.label}</div>
-                <div style={{fontFamily:T.font, fontSize:'clamp(2.4rem,4.5vw,3.6rem)', lineHeight:.95, color:s.color, fontWeight:500, letterSpacing:'-.02em'}}>
-                  {s.sym}{s.anim}
-                </div>
-                <div style={{fontSize:'.85rem', color:'rgba(255,255,255,0.55)', marginTop:'.5rem'}}>{s.sub}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* THE THREE LINES */}
-      <section style={{maxWidth:1100, margin:'0 auto', padding:'4rem 1.5rem 2rem'}}>
-        <Reveal>
-          <div style={{display:'flex', justifyContent:'space-between', alignItems:'flex-end', marginBottom:'1.4rem', flexWrap:'wrap', gap:'1rem'}}>
-            <div>
-              <h2 style={{fontFamily:T.font, fontSize:'clamp(1.7rem,3.2vw,2.3rem)', fontWeight:400, letterSpacing:'-.015em', margin:0}}>The index against CPI, 1990–2025</h2>
-            </div>
-            <a href="#/explore" onClick={(e)=>{e.preventDefault();nav('explore');}} style={{textDecoration:'none', background:T.bgAlt, border:`1px solid ${T.line}`, padding:'.6rem 1.1rem', borderRadius:999, fontFamily:T.sans, fontWeight:500, color:T.ink, cursor:'pointer'}}>Open in Explore →</a>
-          </div>
-        </Reveal>
-        <Reveal>
-          <div style={{background:T.bg, border:`2px solid ${T.line}`, borderRadius:20, padding: isMobile ? '1.1rem' : '1.8rem'}}>
-            <DIChart theme={T} height={isMobile ? 300 : 420}
-              seriesOverride={[
-                {key:'di',  label:'Deflation Index', color:T.di,  data:DI2.di},
-                {key:'cpi', label:'CPI (reference)', color:T.cpi, data:DI2.cpi, dashed:true},
-              ]}
-              ariaLabel="Line chart, 1990 to 2025, indexed to 100 in 1990: the Deflation Index falls 99.97% to 0.03; CPI, drawn as a reference, rises to 250."
-              annotations={[{year:1998, label:'transit measured'}, {year:2010, label:'solar + batteries'}, {year:2025, label:'v4.0'}]}/>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* THEN → NOW DOLLAR TEST */}
-      <section style={{maxWidth:1100, margin:'0 auto', padding:'4rem 1.5rem'}}>
-        <Reveal>
-          <div style={{marginBottom:'2.5rem'}}>
-            <h2 style={{fontFamily:T.font, fontSize:'clamp(2rem,4vw,2.8rem)', fontWeight:400, letterSpacing:'-.015em', margin:'0 0 .6rem'}}>What $100 bought in 1990, and what it buys now</h2>
-            <p style={{color:T.inkSoft, fontSize:'1.05rem', maxWidth:'52ch'}}>Same money, same unit of capability — each sector measured from the first year the number holds up. The multiplier is what technology bought you.</p>
-          </div>
-        </Reveal>
-        <div className="di-cols-1to2" style={{gap:'1.1rem'}}>
-          {DI2.dollarTest.map((it,i)=>(
-            <Reveal key={it.id}>
-              <ThenNowV2 entry={it} T={T} onClick={()=>nav('explore')}/>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* TIMELINE */}
-      <section style={{maxWidth:780, margin:'0 auto', padding:'4rem 1.5rem'}}>
-        <Reveal>
-          <div style={{textAlign:'center', marginBottom:'2.5rem'}}>
-            <h2 style={{fontFamily:T.font, fontSize:'clamp(2rem,4vw,2.8rem)', fontWeight:400, letterSpacing:'-.015em', margin:0}}>How we got here</h2>
-          </div>
-        </Reveal>
-        <div style={{position:'relative'}}>
-          <div className="di-timeline-line" style={{position:'absolute', top:8, bottom:8, width:2, background:T.line}}/>
-          {DI2.timeline.map((t, i) => (
-            <Reveal key={i}>
-              <div className="di-timeline-row" style={{marginBottom:'2rem', alignItems:'flex-start'}}>
-                <div style={{fontFamily:T.font, fontSize:'clamp(1.4rem, 4vw, 1.7rem)', fontWeight:500, color:T.accent, lineHeight:.95, position:'relative', textAlign:'right'}}>
-                  {t.year}
-                  <div style={{position:'absolute', right:'calc(-50% + 6px)', top:8, width:14, height:14, borderRadius:'50%', background:T.bg, border:`3px solid ${T.accent}`}}/>
-                </div>
-                <div style={{paddingLeft:'.6rem'}}>
-                  <div style={{fontFamily:T.font, fontSize:'1.25rem', fontWeight:500, marginBottom:'.4rem'}}>{t.title}</div>
-                  <p style={{color:T.inkSoft, lineHeight:1.6, margin:0}}>{t.text}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* STORIES */}
-      <section style={{background:T.bgAlt, padding:'4rem 0'}}>
-        <div style={{maxWidth:1100, margin:'0 auto', padding:'0 1.5rem'}}>
-          <Reveal>
-            <div style={{display:'flex', justifyContent:'space-between', alignItems:'flex-end', marginBottom:'2rem', flexWrap:'wrap'}}>
-              <div>
-                <h2 style={{fontFamily:T.font, fontSize:'clamp(2rem,4vw,2.8rem)', fontWeight:400, letterSpacing:'-.015em', margin:0}}>Three longer pieces</h2>
-              </div>
-              <a href="#/stories" onClick={(e)=>{e.preventDefault();nav('stories');}} style={{textDecoration:'none', background:'transparent', border:`1px solid ${T.ink}`, padding:'.6rem 1.1rem', borderRadius:999, fontFamily:T.sans, fontWeight:500, color:T.ink, cursor:'pointer'}}>All stories →</a>
-            </div>
-          </Reveal>
-          <div className="di-cols-1to2" style={{gap:'1rem'}}>
-            {DI2.stories.map((st,i)=>(
-              <Reveal key={st.slug}>
-                <a href={'#/stories/'+st.slug} onClick={(e)=>{e.preventDefault(); nav('stories/'+st.slug);}}
-                   style={{display:'block', background:T.bg, border:`1px solid ${T.line}`, borderRadius:14, padding:'1.6rem', cursor:'pointer', textDecoration:'none', color:'inherit'}}>
-                  <div style={{fontFamily:T.mono, fontSize:'.7rem', letterSpacing:'.08em', textTransform:'uppercase', color:T.accent, marginBottom:'.5rem'}}>{st.kicker} · {st.readMins} min</div>
-                  <div style={{fontFamily:T.font, fontSize:'1.4rem', fontWeight:500, letterSpacing:'-.005em', lineHeight:1.2, marginBottom:'.5rem'}}>{st.title}</div>
-                  <p style={{color:T.inkSoft, fontSize:'.95rem', margin:0, lineHeight:1.55}}>{st.dek}</p>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section style={{padding:'4rem 1.5rem'}}>
-        <div style={{maxWidth:560, margin:'0 auto', textAlign:'center'}}>
-          <h2 style={{fontFamily:T.font, fontSize:'2rem', fontWeight:400, letterSpacing:'-.015em', margin:'0 0 .7rem'}}>Nothing planned. Sign up anyway.</h2>
-          <p style={{color:T.inkSoft, fontSize:'1rem', marginBottom:'1.4rem'}}>The index is complete through 2025. If the work ever resumes, subscribers hear it first. No weekly anything, no upsell.</p>
-          <NewsletterForm T={T}/>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-window.AbundanceV2Home = HomeV2;
 window.AbundanceV2Theme = makeTheme;
 window.AbundanceV2Nav = NavV2;
 window.AbundanceV2Dateline = Dateline;

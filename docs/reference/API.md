@@ -1,71 +1,80 @@
-> **v4.0.0 (2026-07-13):** `data/master_index.json` is regenerated on the v4.0 geometric index (1990–2025, 4-decimal precision); `data/sectors.json` carries a superseded note and preserves v3 sector data. The v4 anchor ledger lives in [`data/v4/`](../../data/v4/sources_manifest.md).
+> **v4.1.0 (2026-12-06):** site release. The composite index in `data/master_index.json` is still the v4.0.1 series (measured through 2025, values unchanged). An AI price-of-capability companion series was added under `data/companion/` and is **not** part of the index. This page's code examples were corrected to match the v4 `master_index.json` shape (they previously used the retired v3 field names).
 
-# Programmatic Data Access
+# Free JSON data files
 
-**Last updated:** July 2026
+**Last updated:** December 2026
 
-The Deflation Index does not currently expose a hosted HTTP API. All data is published as static files in this repository, refreshed on the same cadence as the site itself. For the vast majority of academic, journalism, and dashboard use cases, those files are sufficient — they're version-controlled, attributable, and free to consume directly.
+These are static files, not a live HTTP API. There are no API keys, no uptime or rate-limit guarantees, and no versioned `/api` host. The same files ship in this repository and are served, with the site, from [deflationindex.com/data/](https://deflationindex.com/data/constants.json) (Cloudflare Pages). They update when the index does — at most a few times a year, when the source series publish.
 
 This page is the canonical reference for what's available, what shape it's in, and how to cite it.
 
 ## Files you can read directly
 
-| File | Format | Description |
-|------|--------|-------------|
-| [`data/constants.json`](../../data/constants.json) | JSON | Single source of truth: headline statistics, source URLs, retrieval dates, the 2025 measured block. |
-| [`data/master_index.json`](../../data/master_index.json) | JSON | Computed weighted geometric Deflation Index 1990–2025, M2 index, year-over-year deltas, gap. Annual granularity. |
-| [`data/sectors.json`](../../data/sectors.json) | JSON | Per-sector series (computing, communications, energy, transportation) with metadata, weights, and source citations. |
-| [`data/excel/master_deflation_index_v3.0.3.xlsx`](../../data/excel/master_deflation_index_v3.0.3.xlsx) | Excel | Multi-factor weighted index workbook with all formulas exposed. |
-| [`data/excel/master_deflation_index_v3.0.3_EQUAL.xlsx`](../../data/excel/master_deflation_index_v3.0.3_EQUAL.xlsx) | Excel | Equal-weighted baseline workbook. |
-| [`data/excel/{sector}_deflation_index_v1.0.xlsx`](../../data/excel/) | Excel | Per-sector workbooks (computing, communications, energy, transportation). |
-| [`data/api_legacy_v3.0/`](../../data/api_legacy_v3.0/) | JSON | Frozen v3.0 JSON API contract preserved for compatibility with anyone who linked the old paths. |
+Prefer the website URLs when you want `Content-Type: application/json` and `Access-Control-Allow-Origin: *`. The GitHub copies are the same files; `raw.githubusercontent.com` also allows CORS but serves them as `text/plain`.
 
-The schemas are stable across patch releases. Breaking shape changes only happen at major version boundaries (v3 → v4).
+| File | Website URL | Description |
+|------|-------------|-------------|
+| [`data/constants.json`](../../data/constants.json) | [deflationindex.com/data/constants.json](https://deflationindex.com/data/constants.json) | Site-release metadata and headline statistics, including the cumulative −99.97% figure. |
+| [`data/master_index.json`](../../data/master_index.json) | [deflationindex.com/data/master_index.json](https://deflationindex.com/data/master_index.json) | Annual v4.0 geometric index, 1990–2025, with M2 and the gap. |
+| [`data/sectors.json`](../../data/sectors.json) | [deflationindex.com/data/sectors.json](https://deflationindex.com/data/sectors.json) | **Superseded.** Preserves the v3 sector series. Current sector series live in [`data/v4/`](../../data/v4/sources_manifest.md) and `src/data.js`. |
+| [`data/companion/ai-price-of-capability/`](../../data/companion/ai-price-of-capability/) | [manifest.json](https://deflationindex.com/data/companion/ai-price-of-capability/manifest.json) | Companion series only (Epoch AI, CC BY 4.0). Not part of the composite. |
+| [`data/excel/`](../../data/excel/) | [e.g. master workbook](https://deflationindex.com/data/excel/master_deflation_index_v3.0.3.xlsx) | v3.0.3 workbooks with formulas exposed, kept for reference. |
+| [`data/api_legacy_v3.0/`](../../data/api_legacy_v3.0/) | [legacy master_index.json](https://deflationindex.com/data/api_legacy_v3.0/master_index.json) | Frozen v3.0 JSON, unchanged, for anyone who linked the old paths. Requests to `/data/api/*` redirect here. |
+
+The current *site* release is the `version` field at the top of `data/constants.json` (4.1.0). The composite index series is the `version` field of `data/master_index.json` (4.0.1). The changelog is [`docs/operations/CHANGELOG.md`](../operations/CHANGELOG.md).
 
 ## Loading the data
 
 ```python
 import json, urllib.request
 
-base = "https://raw.githubusercontent.com/deflation-index/deflation-index/main/data"
+base = "https://deflationindex.com/data"
 master = json.loads(urllib.request.urlopen(f"{base}/master_index.json").read())
+const = json.loads(urllib.request.urlopen(f"{base}/constants.json").read())
 
-print(master["summary"]["cumulative_deflation_pct"])   # -99.97
-print(master["annual_data"][-1])                       # 2025 row
+print(const["deflation_index"]["cumulative_deflation_percent"])  # -99.97
+print(master["data"][-1])  # 2025 row: {"year": 2025, "di_value": 0.0345, ...}
 ```
 
 ```javascript
-const r = await fetch(
-  "https://raw.githubusercontent.com/deflation-index/deflation-index/main/data/master_index.json"
-);
-const master = await r.json();
-console.log(master.summary.cumulative_deflation_pct);  // -99.97
+const base = "https://deflationindex.com/data";
+const master = await (await fetch(`${base}/master_index.json`)).json();
+const constants = await (await fetch(`${base}/constants.json`)).json();
+console.log(constants.deflation_index.cumulative_deflation_percent);  // -99.97
+console.log(master.data.at(-1));  // 2025 row
 ```
 
 ```r
 library(jsonlite)
-master <- fromJSON(
-  "https://raw.githubusercontent.com/deflation-index/deflation-index/main/data/master_index.json"
-)
-master$summary$cumulative_deflation_pct  # -99.97
+base <- "https://deflationindex.com/data"
+master <- fromJSON(paste0(base, "/master_index.json"))
+constants <- fromJSON(paste0(base, "/constants.json"))
+constants$deflation_index$cumulative_deflation_percent  # -99.97
+tail(master$data, 1)  # 2025 row
 ```
 
-For Excel-based workflows, download the workbooks directly from the `data/excel/` directory and read with `openpyxl`, `pandas.read_excel`, or any standard library.
+Equivalent files on GitHub:
+
+`https://raw.githubusercontent.com/deflation-index/deflation-index/main/data/master_index.json`
+
+For Excel-based workflows, download the workbooks from `data/excel/` and read with `openpyxl`, `pandas.read_excel`, or any standard library.
 
 ## Versioning and stability
 
-The index follows semantic versioning. Patch releases (e.g. v3.1.0 → v3.1.1) update headline values and add measured data points without changing the schemas. Minor releases (v3.1 → v3.2) may add fields, never remove them. Major releases (v3 → v4) are reserved for changes that break consumers — for example, a recalculated weighted index with new sectors.
+The index follows semantic versioning. Patch and site releases may update copy or add companion files without changing the composite. Minor releases may add fields, not remove them. Major releases (v3 → v4) are reserved for changes that break consumers.
 
-The current release is documented at the top of `data/constants.json` and in [`docs/operations/CHANGELOG.md`](../operations/CHANGELOG.md). The legacy v3.0 JSON files live at `data/api_legacy_v3.0/` and will not change.
+The v4 `master_index.json` shape is a year-by-year `data` array (`year`, `di_value`, `di_yoy_change`, `m2_index`, `m2_yoy_change`, `gap_pp`). It does **not** have the v3 `summary` / `annual_data` fields; those remain only in `data/api_legacy_v3.0/`.
+
+The legacy v3.0 JSON files at `data/api_legacy_v3.0/` will not change.
 
 ## License and attribution
 
-Data, methodology, and documentation are released under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You can copy, redistribute, transform, and build upon the data for any purpose, including commercially, provided you attribute the source.
+Data, methodology, and documentation are released under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You can copy, redistribute, transform, and build upon the data for any purpose, including commercially, provided you attribute the source. The companion AI series is also CC BY 4.0; credit Epoch AI (Emberson and Roodman) as well when you use it.
 
 A suitable academic citation:
 
 ```
-Deflation Index LLC. (2026). The Deflation Index: Measuring Technological
+The Deflation Index. (2026). The Deflation Index: Measuring Technological
 Progress (1990–2025) [Data set]. https://github.com/deflation-index/deflation-index
 ```
 
@@ -77,12 +86,12 @@ The repository's [LICENSE](../../LICENSE) file contains the full text and explai
 
 ## What's not on offer
 
-- A live, authenticated HTTP API with rate limits or pricing tiers. Not currently planned.
-- Real-time streaming. The data refreshes annually; all four sectors are measured through 2025.
+- A live, authenticated HTTP API with rate limits, keys, or pricing tiers. Not currently planned.
+- Real-time streaming. The data refreshes when the source series publish a new year; all four sectors of the composite are measured through 2025.
 - White-label or embed-ready widgets. Build your own from the JSON files; we'd love to see what you make.
 
-## If you have a use case the static files don't cover
+## If the files don't cover your use case
 
-Open an issue on GitHub describing what you'd want and what you're trying to do. Concrete requests with a worked example are most useful — that's how we decide whether a richer access pattern is worth building.
+Open an issue on GitHub describing what you'd want and what you're trying to do. Concrete requests with a worked example are most useful.
 
 For general questions: `info@deflationindex.com`.

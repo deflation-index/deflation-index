@@ -1,0 +1,45 @@
+{
+  "series": "AI price of capability (companion series)",
+  "status": "Companion series. NOT part of the 1990-based Deflation Index composite; it does not enter data/master_index.json or any headline figure.",
+  "source": {
+    "title": "The plunging price of thought",
+    "authors": [
+      "Luke Emberson",
+      "David Roodman"
+    ],
+    "publisher": "Epoch AI",
+    "published": "2026-09-22",
+    "updated": "2026-09-23",
+    "paper_url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+    "data_repository": "https://github.com/droodman/inference-cost",
+    "pinned_commit": "9163c17ee7217b9f09ac51bcc71ed64c18c04bc8",
+    "files": {
+      "figure2_cost_records.csv": "https://raw.githubusercontent.com/droodman/inference-cost/9163c17ee7217b9f09ac51bcc71ed64c18c04bc8/output/slides/Figure%202.csv",
+      "figure1_tech_comparison.csv": "https://raw.githubusercontent.com/droodman/inference-cost/9163c17ee7217b9f09ac51bcc71ed64c18c04bc8/output/slides/Figure%201.csv",
+      "staircase_check.csv": "https://raw.githubusercontent.com/droodman/inference-cost/9163c17ee7217b9f09ac51bcc71ed64c18c04bc8/output/tables/staircase_check.csv"
+    }
+  },
+  "retrieved": "2026-12-06",
+  "licence": {
+    "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "basis": "Epoch AI publication page and epoch.ai/data: \"Epoch AI’s work is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons Attribution license.\" The GitHub repository has no LICENSE file (checked 2026-12-06).",
+    "changes_made": "Columns renamed and reordered; Figure 1 re-encoded from Windows-1252 to UTF-8; first-vs-latest summaries and implied yearly rates derived. No values altered."
+  },
+  "attribution": "Luke Emberson and David Roodman (2026), \"The plunging price of thought\", Epoch AI. CC BY 4.0. Data: github.com/droodman/inference-cost",
+  "units": {
+    "cost_usd_per_question": "Average US dollars per benchmark question for the cheapest model to reach the performance level, as published by Epoch AI.",
+    "performance_level": "Share of the way from chance to a perfect score (Epoch AI’s definition; on four-way multiple choice, 0.75 means a raw score of 81.25%)."
+  },
+  "caveats_from_source": [
+    "Benchmark scores can overstate real-world usefulness (\"benchmaxxing\").",
+    "Frontier costs assume a user who always switches to the cheapest capable model.",
+    "Data are incomplete and noisy; about three years of history.",
+    "The \"price of thought\" is a more ambiguous concept than the price of electricity."
+  ],
+  "checksums_sha256": {
+    "raw/figure2_cost_records.csv": "00d51d32b0ef9a8b9a2909061357f692319056fb33d4c9ddb18bc767b00aca8b",
+    "raw/figure1_tech_comparison.csv": "74781708f25944586569bf8cd1fe930ccd17ff4946d5cff6b79d41e45da65afc",
+    "raw/staircase_check.csv": "c152f6c2e378d421b1e33f3162369af24264f5d99914724454ac1d168a4816c4"
+  }
+}

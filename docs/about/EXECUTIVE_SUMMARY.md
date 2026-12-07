@@ -219,7 +219,7 @@ Consumer prices (CPI) rose only 150%.
 ```bibtex
 @dataset{deflation_index_2026,
   title={The Deflation Index: Measuring Technological Progress (1990-2025)},
-  author={Deflation Index LLC},
+  author={{The Deflation Index}},
   year={2026},
   version={4.0.0},
   publisher={GitHub},

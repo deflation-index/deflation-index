@@ -1,0 +1,7 @@
+technology,date_range,unit,avg_decline_per_quarter,fastest_3yr_decline_per_quarter,equivalent_per_year
+Electricity,1892–1973,$/watt-hour,1.2%,,1.05x/year
+Lithium batteries,1991–2024,$/watt-hour,3.6%,7.6%,1.16x/year
+Illumination,1800–2023,£/lumen-hour,0.9%,0.0%,1.04x/year
+Compute,1940–2001,$/calculation,9.9%,,1.51x/year
+DNA sequencing,2001–22,$/human genome,14.2%,37.9%,1.84x/year
+LLM inference,2023–26,"$, given benchmark score",47.0%,47.0%,12.67x/year

@@ -502,5 +502,5 @@ data/sources/
 ---
 
 **Document prepared for**: Deflation Index v3.0.2
-**Maintainer**: Deflation Index LLC
+**Maintainer**: The Deflation Index (maintained independently; originally prepared by Deflation Index LLC, a Wyoming LLC dissolved 11 September 2026)
 **Contact**: [deflationindex.com](https://deflationindex.com)

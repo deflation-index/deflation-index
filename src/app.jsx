@@ -18,9 +18,9 @@ function useIsMobile(maxPx = 768) {
 window.AbundanceV2UseIsMobile = useIsMobile;
 
 function useRoute() {
-  const [route, setRoute] = useState(() => (window.location.hash.replace('#/','')) || 'home');
+  const [route, setRoute] = useState(() => (window.location.hash.replace('#/','')) || 'explore');
   useEffect(() => {
-    const onHash = () => setRoute(window.location.hash.replace('#/','') || 'home');
+    const onHash = () => setRoute(window.location.hash.replace('#/','') || 'explore');
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
@@ -77,12 +77,9 @@ function App() {
   // Per-route document.title — keeps history, tabs, bookmarks and analytics honest.
   useEffect(() => {
     const SITE = 'The Deflation Index';
-    const pageTitles = { sectors:'Sectors', explore:'Explore the data', stories:'Stories', method:"How it's built" };
-    let t = SITE + ' — where the abundance went';
-    if (page === 'stories' && sub) {
-      const st = (window.DI.stories || []).find(s => s.slug === sub);
-      if (st) t = st.title + ' — ' + SITE;
-    } else if (page === 'sectors' && sub) {
+    const pageTitles = { sectors:'Sectors', explore:'Explore the data', method:"How it's built" };
+    let t = 'Explore the data — ' + SITE;
+    if (page === 'sectors' && sub) {
       const s = (window.DI.sectors || []).find(x => x.id === sub);
       if (s) t = s.name + ' — ' + SITE;
     } else if (pageTitles[page]) {
@@ -92,14 +89,11 @@ function App() {
   }, [page, sub]);
 
   let content;
-  if (page === 'home') content = <window.AbundanceV2Home nav={nav} T={T}/>;
-  else if (page === 'sectors' && sub) content = <window.AbundanceV2Sector id={sub} T={T} nav={nav}/>;
+  if (page === 'sectors' && sub) content = <window.AbundanceV2Sector id={sub} T={T} nav={nav}/>;
   else if (page === 'sectors') content = <window.AbundanceV2Sectors T={T} nav={nav}/>;
   else if (page === 'explore') content = <window.AbundanceV2Explore T={T}/>;
-  else if (page === 'stories' && sub) content = <window.AbundanceV2Story slug={sub} T={T} nav={nav}/>;
-  else if (page === 'stories') content = <window.AbundanceV2Stories T={T} nav={nav}/>;
   else if (page === 'method') content = <window.AbundanceV2Method T={T}/>;
-  else content = <window.AbundanceV2Home nav={nav} T={T}/>;
+  else content = <window.AbundanceV2Explore T={T}/>;
 
   // Two sources of "mobile-ness":
   //   - viewportMobile reflects the actual screen width (matchMedia)
@@ -121,15 +115,15 @@ function App() {
         <div className="di-footer-grid" style={{maxWidth:1100, margin:'0 auto', gap:'2rem'}}>
           <div>
             <div style={{display:'flex', alignItems:'center', gap:'.55rem', marginBottom:'.7rem'}}>
-              <img src="assets/logo/di_logo_no_border.svg" alt="" style={{height:32, width:32, display:'block', borderRadius:5, background:'#FFFFFF'}}/>
+              <img src="/assets/logo/di_logo_no_border.svg" alt="" style={{height:32, width:32, display:'block', borderRadius:5, background:'#FFFFFF'}}/>
               <span style={{fontFamily:T.font, fontSize:'1.2rem'}}>The Deflation Index</span>
             </div>
             <p style={{color:'rgba(255,255,255,0.6)', fontSize:'.92rem', maxWidth:'42ch', margin:0, lineHeight:1.6}}>An open record of how technology made things radically cheaper, and where the abundance went.</p>
             <p style={{fontFamily:T.mono, fontSize:'.72rem', color:'rgba(255,255,255,0.5)', letterSpacing:'.08em', textTransform:'uppercase', margin:'.7rem 0 0'}}>Cost per unit of capability</p>
           </div>
           {[
-            {h:'Site', l:[['home','Home'],['sectors','Sectors'],['explore','Explore'],['stories','Stories'],['method','Method']]},
-            {h:'Data', l:[['method','Sources & method'],['https://github.com/deflation-index/deflation-index','Data & code (GitHub)'],['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md','Changelog']]},
+            {h:'Site', l:[['/','Home'],['/sectors/','Sectors'],['explore','Explore'],['/method.html',"How it's built"]]},
+            {h:'Data', l:[['/ai-price-of-capability.html','AI price of capability (companion)'],['https://github.com/deflation-index/deflation-index','Data & code (GitHub)'],['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md','Changelog']]},
             {h:'Updates', l:[['https://deflationindex.substack.com','Newsletter'],['https://deflationindex.substack.com/feed','RSS'],['mailto:info@deflationindex.com','info@deflationindex.com']]},
           ].map((col,i)=>(
             <div key={i}>
@@ -137,11 +131,12 @@ function App() {
               <ul style={{listStyle:'none', padding:0, margin:0, display:'flex', flexDirection:'column', gap:'.5rem'}}>
                 {col.l.map(([k,v])=>{
                   const ext = k.startsWith('http') || k.startsWith('mailto:');
+                  const page = k.startsWith('/');
                   return (
                     <li key={v}>
-                      <a href={ext ? k : '#/'+k}
+                      <a href={ext || page ? k : '#/'+k}
                          target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}
-                         onClick={(e)=>{if(!ext){e.preventDefault();nav(k);}}}
+                         onClick={(e)=>{if(!ext && !page){e.preventDefault();nav(k);}}}
                          style={{color:'rgba(255,255,255,0.85)', textDecoration:'none', fontSize:'.92rem'}}>{v}</a>
                     </li>
                   );
@@ -151,8 +146,8 @@ function App() {
           ))}
         </div>
         <div style={{maxWidth:1100, margin:'2.5rem auto 0', paddingTop:'1.4rem', borderTop:'1px solid rgba(255,255,255,0.1)', display:'flex', justifyContent:'space-between', fontFamily:T.mono, fontSize:'.72rem', color:'rgba(255,255,255,0.5)', letterSpacing:'.06em'}}>
-          <span>v4.0.1 · COMPLETE THROUGH 2025</span>
-          <span>no further updates planned · data through dec 2025</span>
+          <span>v4.1.0 · DATA THROUGH 2025</span>
+          <span>updated dec 2026 · maintained independently</span>
         </div>
       </footer>
 
@@ -207,7 +202,7 @@ function App() {
             <div>
               <label style={{fontFamily:T.mono, fontSize:'.66rem', color:T.inkMute, textTransform:'uppercase', letterSpacing:'.1em', marginBottom:'.45rem', display:'block'}}>Jump to</label>
               <div style={{display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:4, padding:3, borderRadius:10, background:T.bgAlt}}>
-                {[['home','Home'],['sectors','Sectors'],['explore','Explore'],['stories','Stories'],['method','Method']].map(([k,v])=>(
+                {[['sectors','Sectors'],['explore','Explore'],['method','Method']].map(([k,v])=>(
                   <button key={k} onClick={()=>nav(k)} style={{
                     background: route.split('/')[0]===k ? T.ink : 'transparent',
                     color: route.split('/')[0]===k ? T.bg : T.ink,

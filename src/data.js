@@ -1,4 +1,4 @@
-// Deflation Index data — v4.0.0 (generated from data/v4/draft_output.json)
+// Deflation Index data — index series v4.0 (generated from data/v4/draft_output.json); site release v4.1.0
 // Available on window.DI
 
 window.DI = (function(){
@@ -111,7 +111,7 @@ window.DI = (function(){
     {year:2010, title:'Measurement broadens', text:'IRENA starts tracking solar ($0.28/kWh in 2010 dollars). BloombergNEF runs its first battery survey ($1,160/kWh pack). Two more sectors become measurable.'},
     {year:2020, title:'The stress test', text:'Pandemic supply shocks hit every sector at once. Battery packs stall near $137 for three years; solar\'s decline flattens. The curve bends — then resumes: packs fall to $115 by 2024.'},
     {year:2025, title:'Where the line ends up', text:'Thirty-five years on, the index reads 0.03: the technology basket costs a three-thousandth of its 1990 price — roughly 20% cheaper every year, for thirty-five years straight. No other measured price series has done this.'},
-    {year:2026, title:'The curve meets resistance', text:'For the first time in the record, parts of the curve turn up: AI demand pushes memory and storage prices higher, and solar\'s decline has flattened. Batteries keep falling — packs under $100/kWh. Whether technology deflation continues is now a live question. This record is complete through 2025; the question is left open, and the data to pursue it is public.'}
+    {year:2026, title:'The curve meets resistance', text:'For the first time in the record, parts of the curve turn up: AI demand pushes memory and storage prices higher, and solar\'s decline has flattened. Batteries keep falling — packs under $100/kWh. Whether technology deflation continues is now a live question. The index is measured through 2025; the 2026 point is added when its source series publish. Meanwhile AI inference became the fastest cost curve yet measured: about 13× cheaper per year for the same benchmark score (Epoch AI), tracked here as a companion series.'}
   ];
 
   // The $100 test — what a constant $100 bought then vs now (then = each series' first measured year)
@@ -126,15 +126,6 @@ window.DI = (function(){
       thenText:'86 watt-hours — phone battery', nowText:'930 watt-hours — power tool or small e-bike' },
   ];
 
-  // Stories — short explainer shelf (three essays, deliberately)
-  const stories = [
-    {slug:'what-is-deflation-index', kicker:'Explainer', title:'What the Deflation Index actually measures.',
-     dek:'Three lines on a chart. The technology input layer, measured — and nothing it can\'t defend.', readMins:4},
-    {slug:'the-abundance-gap', kicker:'Concept', title:'The Abundance Gap: tech savings, minus inflation.',
-     dek:'Technology fell 99.97%. Money rose 576%. Prices rose 150%. What happened to the difference?', readMins:6},
-    {slug:'the-honest-index', kicker:'Methodology', title:'We audited our own index. The headline was too small.',
-     dek:'Three flaws, all pointing the same way. What v4.0 changed, and why we said so before it shipped.', readMins:6},
-  ];
 
-  return { years, di, m2, cpi, sectors, headline, early2025, timeline, dollarTest, stories, dataEndMeasured, dataEndEarly };
+  return { years, di, m2, cpi, sectors, headline, early2025, timeline, dollarTest, dataEndMeasured, dataEndEarly };
 })();

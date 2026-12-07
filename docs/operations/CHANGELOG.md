@@ -5,10 +5,80 @@ All notable changes to the Deflation Index will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.0] - 2026-12-06 — the record reopens
+
+The August 2026 freeze is lifted. The project is maintained independently, with no company behind it.
+**Index values are unchanged**: the composite is still the v4.0 method, measured through 2025, and
+`data/master_index.json` is byte-for-byte the 4.0.1 series. The 2026 point will be added when its source
+series publish.
+
+### Added - COMPANION SERIES (not part of the index)
+
+- **AI price of capability.** The cheapest cost per question to reach a fixed benchmark score (25% and
+  75% performance on GPQA Diamond, FrontierMath tiers 1–3, AIME and Chess Puzzles), from Luke Emberson and
+  David Roodman, ["The plunging price of thought"](https://epoch.ai/publications/the-plunging-price-of-thought),
+  Epoch AI, 22 September 2026 (updated 23 September 2026). Licensed CC BY 4.0; credited wherever shown.
+- `data/companion/ai-price-of-capability/`: raw upstream files (byte-for-byte, pinned commit
+  `9163c17` of github.com/droodman/inference-cost, retrieved 2026-12-06), processed CSVs, `manifest.json`
+  (source URL, retrieval date, licence, attribution, units, caveats, SHA-256) and a README.
+- `scripts/build_ai_companion.py` rebuilds the processed files (`--fetch` re-downloads at the pinned commit).
+- New static page `/ai-price-of-capability.html`: step chart, record tables, per-benchmark rates, Epoch's
+  cross-technology comparison, and the source's caveats. Static SVG, no runtime data loading, no new
+  third-party requests. Explicitly **not** part of the 1990-based composite, its weights, or its headline.
+
+### Changed - REDESIGN
+
+- **New home page.** One static scroll of big charts with one-line takeaways: the abundance gap (index vs
+  CPI-U, 1990–2025), what $100 of 1990 technology vs everyday spending costs now, the AI companion chart,
+  and the four sector charts against consumer prices. Every number is computed at build time from
+  `src/data.js` or the Epoch AI CSVs. No React, no runtime data loading, no third-party requests on the
+  home page; the font (Space Grotesk, SIL OFL) is self-hosted.
+- **Method, data, API and changelog one click deeper** ("How it's built"). Sector, method and AI pages
+  share the new design; long tables and caveats sit in expandable sections.
+- **Charts readable on phones**: each chart renders in a wide and a narrow version, with titles and
+  descriptions for screen readers.
+- **Share images**: 1200×630 chart cards in `share/` serve as Open Graph images and chart downloads.
+- **Interactive charts moved to `/explore.html`.** Old `/#/...` links on the home page are routed to the
+  matching static page.
+
+### Removed - ESSAYS
+
+- All essays and the stories shelf are retired: `stories/*.html` and `data/stories/*.md` are deleted (they
+  remain in git history). `_redirects` sends each old URL to the closest chart (AI essay → AI page;
+  measurement and audit essays → method; abundance-gap essay and the stories index → home), so inbound
+  links do not 404 on Cloudflare Pages. Removed from navigation, home and `sitemap.xml`.
+
+### Changed - SITE
+
+- Freeze copy removed: the hero and static-fallback datelines now read *v4.1 · Data through 2025 · Updated
+  December 2026*; the footer, meta and JSON-LD descriptions, the newsletter call-to-action, the 2026
+  timeline entry, the Method page's ledger note, and the `_headers` comments no longer say "no further
+  updates planned" or "complete through 2025 / frozen".
+- JSON-LD dataset version 4.1.0; `data/constants.json` version 4.1.0 (statistics unchanged).
+- The Method pages (interactive and static) link the companion series; `sitemap.xml` lists the new pages.
+- Also shipped here for the record: the 12 September 2026 design pass (inner pages, alignment, self-hosted
+  vendor scripts) and cache-header fix, merged after 4.0.2 without a changelog entry.
+
+### Changed - DATA ACCESS COPY
+
+- Site no longer labels the data files an "API". The home and footer links now read "Free JSON data files" and point at `docs/reference/API.md`.
+- That doc was updated (December 2026): examples now match the v4 `master_index.json` shape (they had still used the v3 `summary` / `annual_data` fields); it lists the website `/data/` URLs, CORS, the companion series, and the `/data/api/*` → `/data/api_legacy_v3.0/*` redirect.
+- Home call-to-action "Yearly update by email" is now "Get updates by email", still linking to the existing free Substack (`deflationindex.substack.com`). No frequency is promised; sending any issue still needs approval.
+
+### Changed - DOCS
+
+- README, `CONTRIBUTING.md`, and the weighting doc's review line: archive/read-only language replaced;
+  contributions welcome again.
+- Entity wording corrected (see the 4.0.2 erratum below). Suggested citations in `docs/reference/API.md` and
+  the executive summary now credit "The Deflation Index"; the sources doc names the current maintainer.
+  Methodology-doc footers that record 2026 authorship by Deflation Index LLC are left as historical record.
+
 ## [4.0.2] - 2026-08-24 — administrative
 
-Rights-holder update. Deflation Index LLC (Florida) was dissolved; the project continues as an
-unincorporated open archive. No data, method, or content change — the index version is unchanged at
+Rights-holder update. Deflation Index LLC, a Wyoming limited liability company, was dissolved (the
+Wyoming Secretary of State filed the dissolution on 11 September 2026). *Erratum, 4.1.0: this entry
+originally said "Florida"; the LLC was a Wyoming LLC.* The site is maintained independently, with no
+company behind it. No data, method, or content change — the index version is unchanged at
 **v4.0.1**, and `data/constants.json`, `data/master_index.json`, the JSON-LD dataset declaration, and
 the site footer all continue to report 4.0.1 by design.
 
@@ -22,9 +92,9 @@ the site footer all continue to report 4.0.1 by design.
 - Citation blocks and methodology-doc footers still read "Deflation Index LLC" and are left as-is
   deliberately: they record who published the work in 2026, which remains accurate.
 
-## [4.0.1] - 2026-08-24 — final release
+## [4.0.1] - 2026-08-24 — freeze (lifted in 4.1.0)
 
-The freeze. The index is complete through 2025 and no further updates are planned. The site stays live, the repo is archived read-only, and everything needed to verify, extend, or argue with the work is public. Copy and disclosure changes only — no data or method change; the headline stands.
+At the time, this release froze the index at 2025 and marked the repository read-only. That freeze was lifted in 4.1.0 (December 2026); the index values below are unchanged. Copy and disclosure changes only — no data or method change; the headline stands.
 
 ### Added - METHOD
 
@@ -32,10 +102,10 @@ The freeze. The index is complete through 2025 and no further updates are planne
 
 ### Changed - SITE
 
-- **Completion dateline** under the hero, in the footer, and in the static SEO fallback: *Complete through 2025 · no further updates planned*.
+- **Completion dateline** under the hero, in the footer, and in the static SEO fallback (replaced in 4.1.0).
 - **Denominator made inseparable from the headline.** Every surface carrying −99.97% now carries its denominator: "Technology inputs fell 99.97% per unit of capability, 1990–2025." Hero subhead, dark stat band ("cost per unit of capability"), static SEO fallback, OG/Twitter/meta descriptions, method page opener (interactive + static), README.
 - **JSON-LD dataset fixed**: version bumped to 4.0.1; the stale distribution link to the archived v3.0.3 Excel workbook removed (the JSON distributions are the v4 dataset). The v3 workbooks remain in `data/excel/` as historical artifacts.
-- Footer gains a contact line (info@deflationindex.com). Forward-looking copy retired: the timeline's "we'll report the answer either way," the method page's "continuous maintenance," and the newsletter dek now reflect the freeze.
+- Footer gains a contact line (info@deflationindex.com). Forward-looking copy retired: the timeline's "we'll report the answer either way," the method page's "continuous maintenance," and the newsletter dek reflected the freeze (reversed in 4.1.0).
 
 ## [4.0.0] - 2026-07-13
 

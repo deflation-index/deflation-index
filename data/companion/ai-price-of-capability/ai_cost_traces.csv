@@ -1,0 +1,8 @@
+benchmark_id,benchmark,performance_level,n_records,first_date,first_model,first_cost_usd,latest_date,latest_model,latest_cost_usd,months_between,fold_decline
+aime,AIME (OTIS Mock),0.25,5,2024-09-12,o1-mini (medium),0.015504,2025-08-05,gpt-oss-20b (low),0.000232,10.7,66.8
+aime,AIME (OTIS Mock),0.75,5,2025-01-31,o3-mini (high),0.056971,2026-07-27,Qwen3.7 Flash,0.000694,17.8,82.1
+chess,Chess Puzzles,0.25,3,2025-01-31,o3 (low),0.070869,2026-03-03,Gemini 3.1 Flash-Lite (low),0.000726,13.0,97.6
+fm13,"FrontierMath, tiers 1–3",0.25,9,2025-01-31,o3 (medium),0.553446,2026-07-09,GPT-5.6 Luna,0.001468,17.2,377.0
+fm13,"FrontierMath, tiers 1–3",0.75,2,2026-03-05,GPT-5.4 (xhigh),2.1524,2026-07-09,GPT-5.6 Luna (max),0.218951,4.1,9.8
+gpqa,GPQA Diamond,0.25,8,2023-11-06,GPT-4 Turbo (Nov 2023),0.019652,2025-08-05,gpt-oss-20b (low),8.5e-05,21.0,231.2
+gpqa,GPQA Diamond,0.75,8,2025-01-31,o3 (high),0.298906,2026-07-09,GPT-5.6 Luna (low),0.000412,17.2,725.5
