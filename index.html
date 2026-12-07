@@ -177,6 +177,11 @@ details.more > summary::-webkit-details-marker { display:none; }
 details.more > summary::after { content:'+'; font-size:1.3rem; line-height:1; color:var(--muted); }
 details.more[open] > summary::after { content:'–'; }
 details.more > .body { padding:0 1.2rem 1rem; }
+.di-prose p.take { font-weight:600; color:var(--ink); margin:0 0 .9rem; }
+.di-prose ul.limits { list-style:none; padding-left:0; margin:0; }
+.di-prose ul.limits > li { margin:0 0 .8rem; }
+.di-prose ul.limits details.more { margin:0; }
+.di-prose details.more > .body > p:last-child { margin-bottom:0; }
 .cardlist { list-style:none; margin:1.6rem 0; padding:0; display:grid; gap:1rem; }
 @media (min-width:700px) { .cardlist { grid-template-columns:1fr 1fr; } }
 .cardlist a { display:block; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.3rem 1.4rem; text-decoration:none; color:inherit; height:100%; }
