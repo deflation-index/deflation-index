@@ -18,12 +18,12 @@ function Reveal({ children, as='div', style={} }) {
 // THEME — Abundance, with palette variants
 // ============================================================
 const palettes = {
-  paper: {  // BRAND — committed editorial print: pure white, deep ink, gold + steel-blue accents
-    bg:'#FFFFFF', bgAlt:'#F4F4F1', bgDeep:'#1A1A1A',
-    ink:'#1A1A1A', inkSoft:'#4A4A4A', inkMute:'#9A9A98',
-    line:'#E8E8E5',
-    accent:'#B88A2B', accent2:'#2F5F7A', accentSoft:'#F0E2BD',
-    di:'#2F5F7A', m2:'#B88A2B', cpi:'#6A6A68',
+  paper: {  // Same system as the static site (scripts/site_kit.cjs palette C).
+    bg:'#FBFAF7', bgAlt:'#FFFFFF', bgDeep:'#111316',
+    ink:'#111316', inkSoft:'#55585F', inkMute:'#55585F',
+    line:'#E3E1DB',
+    accent:'#0B6E4F', accent2:'#B4380C', accentSoft:'#E8F6F0',
+    di:'#0B6E4F', m2:'#55585F', cpi:'#B4380C',
   },
 };
 
@@ -31,9 +31,9 @@ function makeTheme(paletteId) {
   const p = palettes[paletteId] || palettes.paper;
   return {
     ...p,
-    font:"'Spectral', Georgia, serif",
-    sans:"'Space Grotesk', system-ui, sans-serif",
-    mono:"'Space Mono', ui-monospace, monospace",
+    font:"'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    sans:"'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    mono:"ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, monospace",
     grid:'rgba(26,26,26,0.06)',
     tooltipBg:'#FFFFFF',
   };

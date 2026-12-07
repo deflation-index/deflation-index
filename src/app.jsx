@@ -103,53 +103,8 @@ function App() {
   const isMobile = tw.device === 'mobile' || viewportMobile;
 
   return (
-    <div style={{background:T.bg, minHeight:'100vh'}}>
-      {/* Top nav (always rendered; the pill row hides via .di-hide-mobile on phones) */}
-      <window.AbundanceV2Nav route={route} nav={nav} T={T}/>
+    <div style={{background:T.bg, minHeight:'60vh'}}>
       {content}
-      {/* Bottom tab nav (always rendered; hides via .di-show-mobile on desktop) */}
-      <window.AbundanceV2Nav route={route} nav={nav} T={T} mobile={true}/>
-
-      {/* Footer — extra bottom padding on mobile keeps content above the bottom tab bar */}
-      <footer style={{background:T.bgDeep, color:T.bg, padding:`3rem 1.5rem ${isMobile ? '7rem' : '4rem'}`, marginTop:0}}>
-        <div className="di-footer-grid" style={{maxWidth:1100, margin:'0 auto', gap:'2rem'}}>
-          <div>
-            <div style={{display:'flex', alignItems:'center', gap:'.55rem', marginBottom:'.7rem'}}>
-              <img src="/assets/logo/di_logo_no_border.svg" alt="" style={{height:32, width:32, display:'block', borderRadius:5, background:'#FFFFFF'}}/>
-              <span style={{fontFamily:T.font, fontSize:'1.2rem'}}>The Deflation Index</span>
-            </div>
-            <p style={{color:'rgba(255,255,255,0.6)', fontSize:'.92rem', maxWidth:'42ch', margin:0, lineHeight:1.6}}>An open record of how technology made things radically cheaper, and where the abundance went.</p>
-            <p style={{fontFamily:T.mono, fontSize:'.72rem', color:'rgba(255,255,255,0.5)', letterSpacing:'.08em', textTransform:'uppercase', margin:'.7rem 0 0'}}>Cost per unit of capability</p>
-          </div>
-          {[
-            {h:'Site', l:[['/','Home'],['/sectors/','Sectors'],['explore','Explore'],['/method.html',"How it's built"]]},
-            {h:'Data', l:[['/ai-price-of-capability.html','AI price of capability (companion)'],['https://github.com/deflation-index/deflation-index','Data & code (GitHub)'],['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md','Changelog']]},
-            {h:'Updates', l:[['https://deflationindex.substack.com','Newsletter'],['https://deflationindex.substack.com/feed','RSS'],['mailto:info@deflationindex.com','info@deflationindex.com']]},
-          ].map((col,i)=>(
-            <div key={i}>
-              <div style={{fontFamily:T.mono, fontSize:'.7rem', letterSpacing:'.12em', textTransform:'uppercase', color:T.accent, marginBottom:'.8rem'}}>{col.h}</div>
-              <ul style={{listStyle:'none', padding:0, margin:0, display:'flex', flexDirection:'column', gap:'.5rem'}}>
-                {col.l.map(([k,v])=>{
-                  const ext = k.startsWith('http') || k.startsWith('mailto:');
-                  const page = k.startsWith('/');
-                  return (
-                    <li key={v}>
-                      <a href={ext || page ? k : '#/'+k}
-                         target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}
-                         onClick={(e)=>{if(!ext && !page){e.preventDefault();nav(k);}}}
-                         style={{color:'rgba(255,255,255,0.85)', textDecoration:'none', fontSize:'.92rem'}}>{v}</a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div style={{maxWidth:1100, margin:'2.5rem auto 0', paddingTop:'1.4rem', borderTop:'1px solid rgba(255,255,255,0.1)', display:'flex', justifyContent:'space-between', fontFamily:T.mono, fontSize:'.72rem', color:'rgba(255,255,255,0.5)', letterSpacing:'.06em'}}>
-          <span>{'v' + (window.DI_SITE_VERSION || '4.1.2') + ' · Data through 2025'}</span>
-          <span>updated dec 2026 · maintained independently</span>
-        </div>
-      </footer>
 
       {/* Tweaks */}
       {editMode && (
