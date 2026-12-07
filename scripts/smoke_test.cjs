@@ -180,7 +180,7 @@ setTimeout(async () => {
 
   const routes = {
     '#/method': 'DI(t)',
-    '#/sectors': 'Sectors',
+    '#/sectors': 'The four series behind the index',
     '#/sectors/computing': null,
     '#/sectors/communications': null,
     '#/sectors/energy': null,
