@@ -56,8 +56,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline:3px solid
 .hero .eyebrow { color:${C.dMuted}; }
 .hero h1 { font-size:clamp(2.5rem, 7.4vw, 5.6rem); line-height:.98; letter-spacing:-.035em; font-weight:700; margin:0 0 1.2rem; max-width:13ch; }
 .hero h1 .t { color:${C.dTech}; } .hero h1 .p { color:${C.dPrice}; }
-.hero .lede { font-size:clamp(1.08rem, 2.2vw, 1.35rem); color:#D5D3CD; max-width:46ch; margin:0 0 2rem; }
-.big2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:640px; margin:0 0 1.6rem; }
+.hero .lede { font-size:clamp(1.08rem, 2.2vw, 1.35rem); color:#D5D3CD; max-width:none; margin:0 0 1.5rem; }
+.big2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:640px; margin:0 0 .9rem; }
 .big2 .n { font-size:clamp(2.4rem, 7vw, 4rem); font-weight:700; letter-spacing:-.03em; line-height:1; }
 .big2 .l { font-size:.92rem; color:${C.dMuted}; margin-top:.35rem; }
 .hero .chart { margin-top:.5rem; }
@@ -425,13 +425,13 @@ function buildHome(ctx) {
   <div class="in">
     <p class="eyebrow">The Deflation Index · 1990–2025</p>
     <h1 id="h1">Technology keeps getting <span class="t">cheaper</span>. Living <span class="p">doesn't</span>.</h1>
-    <p class="lede">Since 1990, the cost of technology's building blocks fell ${Math.abs(techPct)}% while consumer prices rose ${cpiPct}%. $100 of 1990 consumer goods now costs $${Math.round(M.cpiDollars)}; $100 of 1990 technology costs ${cents}¢. That ratio, about ${M.gapXs}×, is the abundance gap.</p>
+    <p class="lede">Since 1990, technology's building blocks have become almost free, while living costs have more than doubled.</p>
     <div class="big2">
       <div><div class="n" style="color:${C.dTech}">${String(techPct).replace('-', '−')}%</div><div class="l">Technology cost per unit of capability</div></div>
       <div><div class="n" style="color:${C.dPrice}">+${cpiPct}%</div><div class="l">Consumer prices (CPI-U)</div></div>
     </div>
     ${pair(gapChart(DI, { size: 'wide' }), gapChart(DI, { size: 'narrow' }))}
-    <p class="src">1990 = 100. Deflation Index v${VERSION}: computing, bandwidth, solar, batteries (weighted geometric mean). CPI-U: U.S. Bureau of Labor Statistics. <a href="/method.html">How it's built</a></p>
+    <p class="src">1990 = 100. Deflation Index v${VERSION}: computing, bandwidth, solar, batteries (weighted geometric mean). CPI-U: U.S. Bureau of Labor Statistics. <a href="/method.html">How it's built</a> · <a href="/method.html#abundance-gap">How we measure the gap →</a></p>
     <div class="share"><a href="/share/gap.png" download>Download this chart (PNG)</a><a href="#gap">Link to this chart</a></div>
   </div>
 </section>

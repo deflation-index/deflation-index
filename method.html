@@ -71,8 +71,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline:3px solid
 .hero .eyebrow { color:#A7AAB2; }
 .hero h1 { font-size:clamp(2.5rem, 7.4vw, 5.6rem); line-height:.98; letter-spacing:-.035em; font-weight:700; margin:0 0 1.2rem; max-width:13ch; }
 .hero h1 .t { color:#45D69A; } .hero h1 .p { color:#FF7A45; }
-.hero .lede { font-size:clamp(1.08rem, 2.2vw, 1.35rem); color:#D5D3CD; max-width:46ch; margin:0 0 2rem; }
-.big2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:640px; margin:0 0 1.6rem; }
+.hero .lede { font-size:clamp(1.08rem, 2.2vw, 1.35rem); color:#D5D3CD; max-width:none; margin:0 0 1.5rem; }
+.big2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:640px; margin:0 0 .9rem; }
 .big2 .n { font-size:clamp(2.4rem, 7vw, 4rem); font-weight:700; letter-spacing:-.03em; line-height:1; }
 .big2 .l { font-size:.92rem; color:#A7AAB2; margin-top:.35rem; }
 .hero .chart { margin-top:.5rem; }
@@ -205,7 +205,7 @@ details.more > .body { padding:0 1.2rem 1rem; }
     </table>
     <div class="di-prose">
       <p>The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting">the weighting doc</a>: removing the factor entirely leaves the composite at −99.93% (published: −99.92%). Averaging arithmetically instead of geometrically gives −93.4%; both are in the data.</p>
-      <h2>The abundance gap</h2>
+      <h2 id="abundance-gap" style="scroll-margin-top:6rem">The abundance gap</h2>
       <p>One number: what $100 of 1990 consumer goods costs today divided by what $100 of 1990 technology costs today. In 2025 that is $246.32 (CPI-U) against 8.2¢ (the Deflation Index), about 3,000×. It is published per year as <code>abundance_gap_ratio</code> in <a href="/data/master_index.json">master_index.json</a>; older percentage-point versions in the JSON are marked deprecated.</p>
       <h2>The line, and its reference</h2>
       <p>The index is drawn against <strong>CPI-U</strong> (BLS series CUUR0000SA0, annual averages), indexed to 1990 = 100, so a nominal-dollar series has its context. Through 2025: technology -99.92%, CPI +146%. <strong>M2</strong> (FRED, M2SL) is published in the data for anyone who wants the monetary comparison and kept out of the headline.</p>
