@@ -10,9 +10,9 @@ Key terms and definitions used in the Deflation Index project.
 ## A
 
 ### Abundance Gap
-The cumulative difference between technological deflation, monetary expansion, and consumer price inflation. Represents productivity gains that did not reach consumers. Currently ~526 percentage points (1990–2025), on the v4.0 geometric index.
+What $100 of 1990 consumer goods costs today divided by what $100 of 1990 technology costs today. In 2025: $246.32 (CPI-U) vs 8.2¢ (Deflation Index 0.0821), about 3,000×. This is the only gap definition the site uses.
 
-**Formula**: |DI Cumulative| + M2 Cumulative - CPI Cumulative
+**Formula**: CPI index (1990 = 100) / Deflation Index (1990 = 100). Earlier percentage-point versions (|DI| + M2 − CPI, and M2 − DI as `gap_pp`) are deprecated and kept in the JSON only for backward compatibility.
 
 ---
 
@@ -29,7 +29,7 @@ The Bureau of Labor Statistics measure of average change in prices paid by urban
 **Source**: BLS CPI-U, series CUUR0000SA0, annual averages (not the seasonally adjusted FRED CPIAUCSL series).
 
 ### Cumulative Deflation
-The total percentage decline in the Deflation Index from the 1990 baseline to the current year. Currently −99.96% (meaning technology made things about 99.96% cheaper), on the v4.0.2 geometric index (1990–2025).
+The total percentage decline in the Deflation Index from the 1990 baseline to the current year. Currently −99.92% (meaning technology made things about 99.92% cheaper), on the v4.0.2 geometric index (1990–2025).
 
 ---
 

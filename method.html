@@ -183,7 +183,7 @@ details.more > .body { padding:0 1.2rem 1rem; }
 </div></header>
 <main id="main" class="wrap-wide">
   <article>
-    <div class="kickrow"><span class="kicker">Method · v4.1.2</span><span class="mins"><a href="/explore.html#/method">Interactive version</a></span></div>
+    <div class="kickrow"><span class="kicker">Method · v4.2.0</span><span class="mins"><a href="/explore.html#/method">Interactive version</a></span></div>
     <h1>How it's built.</h1>
     <p class="dek">The Deflation Index measures cost per unit of capability: what a dollar buys in compute, bandwidth, kilowatt-hours, and stored energy. It is not a cost-of-living measure. The distance between the two is the subject. Mechanically: a weighted geometric mean of four technology-cost series, indexed to 1990 = 100, with CPI as the reference line.</p>
     <div class="di-prose">
@@ -192,25 +192,27 @@ details.more > .body { padding:0 1.2rem 1rem; }
       <h2>The four series</h2>
     </div>
     <table class="di">
-      <caption>Sectors, weights, and sources (v4.1.2)</caption>
+      <caption>Sectors, weights, and sources (v4.2.0)</caption>
       <thead><tr><th>Sector</th><th>Metric</th><th>Weight</th><th>Starts</th><th>Sources</th></tr></thead>
       <tbody>
-      <tr><td><a href="/sectors/computing.html">Computing</a></td><td>compute · storage · memory</td><td>29.41%</td><td>1990</td><td>Cost-of-computing record, Komorowski / Backblaze, McCallum</td></tr>
+      <tr><td><a href="/sectors/computing.html">Computing</a></td><td>compute · storage · memory</td><td>29.41%</td><td>1990</td><td>Cost-of-computing record (to 2007), NVIDIA GeForce launch specs (2007–2025), Komorowski / Backblaze, McCallum</td></tr>
       <tr><td><a href="/sectors/communications.html">Communications</a></td><td>$/Mbps·mo transit</td><td>23.53%</td><td>1998</td><td>DrPeering (Norton), TeleGeography</td></tr>
       <tr><td><a href="/sectors/energy.html">Energy</a></td><td>$/kWh solar LCOE</td><td>29.41%</td><td>2010</td><td>IRENA</td></tr>
       <tr><td><a href="/sectors/transportation.html">Transportation</a></td><td>$/kWh Li-ion pack</td><td>17.65%</td><td>2010</td><td>BloombergNEF, IEA</td></tr>
       </tbody>
     </table>
     <div class="di-prose">
-      <p>The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting">the weighting doc</a>: removing the factor entirely leaves the composite at −99.974% (published: −99.965%). Averaging arithmetically instead of geometrically gives −93.4%; both are in the data.</p>
+      <p>The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting">the weighting doc</a>: removing the factor entirely leaves the composite at −99.93% (published: −99.92%). Averaging arithmetically instead of geometrically gives −93.4%; both are in the data.</p>
+      <h2>The abundance gap</h2>
+      <p>One number: what $100 of 1990 consumer goods costs today divided by what $100 of 1990 technology costs today. In 2025 that is $246.32 (CPI-U) against 8.2¢ (the Deflation Index), about 3,000×. It is published per year as <code>abundance_gap_ratio</code> in <a href="/data/master_index.json">master_index.json</a>; older percentage-point versions in the JSON are marked deprecated.</p>
       <h2>The line, and its reference</h2>
-      <p>The index is drawn against <strong>CPI-U</strong> (BLS series CUUR0000SA0, annual averages), indexed to 1990 = 100, so a nominal-dollar series has its context. Through 2025: technology -99.96%, CPI +146%. <strong>M2</strong> (FRED, M2SL) is published in the data for anyone who wants the monetary comparison and kept out of the headline.</p>
+      <p>The index is drawn against <strong>CPI-U</strong> (BLS series CUUR0000SA0, annual averages), indexed to 1990 = 100, so a nominal-dollar series has its context. Through 2025: technology -99.92%, CPI +146%. <strong>M2</strong> (FRED, M2SL) is published in the data for anyone who wants the monetary comparison and kept out of the headline.</p>
       <h2>The v4.0 correction</h2>
       <p>In 2026 we audited our own index and found the headline was too small: arithmetic averaging muted the fastest series, some early anchors were back-extrapolations rather than measurements, and some labels didn't match their series. v4.0 rebuilt the index on three rules — every series is the single metric its label claims, every datapoint traces to a published source, every series starts when defensible measurement starts. The audit memo is in <a href="https://github.com/deflation-index/deflation-index/tree/main/docs/methodology">the repository</a>, next to the data it criticizes.</p>
       <h2>Known limits</h2>
       <ul>
         <li><strong>Annual values are interpolated.</strong> Each series is measured at anchor years (6 to 13 per series) and log-linearly interpolated between them. The anchors and their sources are in <a href="https://github.com/deflation-index/deflation-index/tree/main/data/v4">data/v4</a>.</li>
-        <li><strong>Computing mixes bases.</strong> Processing cost uses the lowest published $/GFLOPS record of each period: supercomputer and cluster Linpack results before 2011, consumer GPU peak single-precision specs after. The 1990 anchor is interpolated between 1984 and 1997. Treat the computing multiple as an order of magnitude, not a precise figure.</li>
+        <li id="limits-computing"><strong>Computing is chain-linked, not one measure end to end.</strong> No free, consistent price-performance series covers 1990–2025. Processing cost uses the record-low Linpack cost of complete systems up to 2007 (1990 is interpolated between 1984 and 1997), then the launch price per peak single-precision (FP32) GFLOPS of NVIDIA's mid-range GeForce card (8800 GT in 2007 to RTX 5070 in 2025). The two are joined in a single year, 2007, so only changes within each measure count: about 20,000× from 1990 to 2007 and 33× from 2007 to 2025. The computing sector comes out about 530,000× cheaper; reasonable alternatives (a different 2007 card, AMD's RX 9070 XT for 2025, top-tier x80 cards, Epoch AI's average GPU trend, AI Impacts' frontier range) give 310,000× to 1.4 million×, and a headline between −99.90% and −99.94%. Launch prices are list prices, not street prices (RTX 5070 cards sold above $549 for much of 2025); most come from Wikipedia's NVIDIA GPU list, each checked against an NVIDIA release or launch review. Any error in the 2007 join carries into every later year. Details and sources: <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/COMPUTING_CHAIN_LINK.md">the computing note</a>.</li>
         <li><strong>Bandwidth splices two sources.</strong> DrPeering's informal US survey (1998–2010) and TeleGeography's lowest 10 GigE price in the most competitive markets (2022–2025).</li>
         <li><strong>Nominal dollars throughout.</strong> Where a source publishes real (inflation-adjusted) prices, as IRENA and BloombergNEF do, we convert to nominal with CPI-U annual averages. In real terms, IRENA reports solar −89% and BloombergNEF reports battery packs −93% since 2010.</li>
       </ul>
@@ -226,7 +228,7 @@ details.more > .body { padding:0 1.2rem 1rem; }
   <div class="fb">The Deflation Index</div>
   <div>What a dollar buys in technology, 1990–2025. Not a cost-of-living measure.</div>
   <ul><li><a href="/method.html">How it's built</a></li><li><a href="/sectors/">Sectors</a></li><li><a href="/ai-price-of-capability.html">AI price of capability</a></li><li><a href="/explore.html">Explore the data</a></li><li><a href="https://github.com/deflation-index/deflation-index/tree/main/data">Data downloads</a></li><li><a href="https://github.com/deflation-index/deflation-index/blob/main/docs/reference/API.md">Free JSON data files</a></li><li><a href="https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/deflation-index/deflation-index">Source (GitHub)</a></li><li><a href="https://deflationindex.substack.com">Newsletter</a></li><li><a href="mailto:info@deflationindex.com">info@deflationindex.com</a></li></ul>
-  <div class="small">v4.1.2 · Data through 2025 · Maintained independently · Data and docs CC BY 4.0, code MIT</div>
+  <div class="small">v4.2.0 · Data through 2025 · Maintained independently · Data and docs CC BY 4.0, code MIT</div>
 </div></footer>
 
 </body>

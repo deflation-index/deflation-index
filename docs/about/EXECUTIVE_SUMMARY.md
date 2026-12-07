@@ -1,11 +1,11 @@
-> **Updated 7 December 2026 (site v4.1.2, composite series v4.0.2).** Headline figures below match `data/constants.json`. Some older sector colour in the body may still predate v4; the method page and `data/v4/` are authoritative.
+> **Updated 7 December 2026 (site v4.2.0, composite series v4.1.0).** Headline figures below match `data/constants.json`. Some older sector colour in the body may still predate v4; the method page and `data/v4/` are authoritative.
 
 > **Updated for v4.0.0 (2026-07-13).** Headline figures below use the audited v4 geometric index. Sector-level details predating v4 are superseded by [`data/v4/sources_manifest.md`](../../data/v4/sources_manifest.md).
 
 # Executive Summary: The Deflation Index
 ## Measuring Technological Progress and the Missing Abundance (1990–2025)
 
-**Version**: site 4.1.2, composite series 4.0.2
+**Version**: site 4.2.0, composite series 4.1.0
 **Date**: January 2026
 **Status**: Publication-Ready | FRED-Verified | Zero Formula Errors
 
@@ -23,7 +23,7 @@
 
 ### Technology Deflation (Deflation Index)
 - **Annual Average**: -20.4% deflation per year (v4 geometric)
-- **Cumulative**: -99.96% total deflation over 35 years (1990–2025)
+- **Cumulative**: -99.92% total deflation over 35 years (1990–2025)
 - **Meaning**: What cost $100 in 1990 costs about 3 cents in 2025
 
 ### M2 Money Supply Expansion (FRED M2SL)
@@ -52,7 +52,7 @@
 
 **The Gap = Redistribution of Productivity Gains**
 
-Technology made its input layer 99.96% cheaper. Money expansion added 580.8% of pressure.
+Technology made its input layer 99.92% cheaper. Money expansion added 580.8% of pressure.
 
 Consumer prices (CPI-U, annual average) rose 146%.
 

@@ -5,6 +5,34 @@ All notable changes to the Deflation Index will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.2.0] - 2026-12-07 — computing rebuilt on one chain-linked measure
+
+Composite series **v4.1.0**. **Headline changes:** composite 2025 = 0.0821 (−99.92%; was 0.0353, −99.96%).
+$100 of 1990 technology now costs 8.2¢ (was 3.5¢), against $246 for CPI-U (unchanged), a ratio of about 3,000×
+(was about 7,000×). The abundance gap now has one definition, this ratio. Annual rate −18.4%/yr (was −20.3%/yr). Computing sector about 530,000× cheaper since 1990
+(range across reasonable alternatives 310,000–1.4 million; was shown as "hundreds of thousands to millions").
+
+### Fixed - DATA
+- **Computing processing series no longer splices two measures.** Linpack record costs of complete systems
+  (to 2007) are chain-linked in 2007 to the launch price per peak FP32 GFLOPS of NVIDIA's mid-range GeForce card
+  (8800 GT 2007 → RTX 5070 2025). Only within-measure changes count. Every launch price was checked against an
+  NVIDIA release or launch review (GTX 770: launch $399, not Wikipedia's later $329). The old 2011–2025 rows
+  (mixed full-system and card-only records) and the 2003 KASY0 row (32-bit HPL) stay in `computing_power.csv`
+  as `excluded`. See `docs/methodology/COMPUTING_CHAIN_LINK.md`.
+
+### Changed
+- **One abundance-gap definition**: CPI-U index / Deflation Index (what $100 of 1990 consumer goods costs
+  today over what $100 of 1990 technology costs). New `abundance_gap_ratio` in `master_index.json` (per year) and
+  `constants.json` (`gap_analysis.abundance_gap_ratio`). The percentage-point versions (`gap_pp`,
+  `abundance_gap.cumulative_pp`, `di_m2_gap`) are kept but marked deprecated. Home page, gap share card, method
+  page and /explore use only the ratio.
+
+### Added
+- `scripts/propagate_index.py` writes the built index into `src/data.js`, `data/constants.json` and
+  `data/master_index.json` in one step.
+- New stale patterns for the v4.1.x headline (−99.96%, 3.5¢, 0.0353, 2,800-fold, the interim computing wording,
+  −99.99999%).
+
 ## [4.1.2] - 2026-12-07 — cache-busting and copy consistency
 
 No change to the v4.0.2 composite series. This release makes sure a visitor

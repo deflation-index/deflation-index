@@ -33,4 +33,17 @@ module.exports = [
   { name: 'batteries −91% in 15 yrs', re: /[-−]91%\s*in\s*15/ },
   { name: 'Method kicker v4.0 as current', re: /Method\s*·\s*v4\.0(?!\.\d)/ },
   { name: 'table caption (v4.0) as current', re: /sources \(v4\.0\)/ },
+  // v4.2.0 (computing chain-linked): the v4.1.x headline must not survive as current copy.
+  { name: 'old headline −99.96%', re: /99\.96(?!\d)/ },
+  { name: 'old 3.5¢ / 3.5 cents', re: /(?<![\d.])3\.5\s?(?:¢|cents)/i },
+  { name: 'old index 0.0353', re: /0\.0353(?!\d)/ },
+  { name: 'old ~2,800-fold', re: /2,800-fold/i },
+  { name: 'interim hundreds-of-thousands wording', re: /hundreds of thousands to millions/i },
+  { name: 'old computing −99.99999%', re: /99\.99999(?!\d)/ },
+  { name: 'old computing 10⁵–10⁶×', re: /10⁵–10⁶/ },
+  // One abundance-gap definition (cpi/di ratio, about 3,000×): older gap framings must not survive.
+  { name: 'old gap ~2,800-fold', re: /2,?800[- ]?(?:fold|×|x\b|times)/i },
+  { name: 'old gap ~7,000×', re: /(?<![\d,])7,?000\s?(?:×|x\b|-fold|times)/i },
+  { name: 'old gap 6,978×', re: /6,?97\d\s?(?:×|x\b|times)/i },
+  { name: 'tech 1,200-fold as gap', re: /1,?200-fold/i },
 ];

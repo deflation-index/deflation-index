@@ -29,6 +29,7 @@ const DI = dw.DI;
 const H = DI.headline;
 check('gap arithmetic internally consistent (data-level)',
   Math.abs((Math.abs(H.di_2025_cumulative_pct) + H.m2_2025_cumulative_pct - H.cpi_2025_cumulative_pct) - H.abundance_gap_2025_pp) < 1);
+check('abundance gap ratio = cpi/di (2025)', Math.abs(H.abundance_gap_ratio_2025 - DI.cpi[DI.cpi.length - 1] / DI.di[DI.di.length - 1]) < 1);
 check('no stories left in data', !('stories' in DI));
 
 // ---------- static home ----------
@@ -112,7 +113,7 @@ check('explore.html does not load unhashed /src/data.js or /dist/*.js', !/src="(
 check('site_version matches package.json and constants',
   require('../package.json').version === versions.site &&
   JSON.parse(read('data/constants.json')).version === versions.site);
-check('site_version is 4.1.2', versions.site === '4.1.2' && versions.series === '4.0.2');
+check('site_version is 4.2.0', versions.site === '4.2.0' && versions.series === '4.1.0');
 check('essay file is not in the tree', !exists('docs/about/WHY_TECHNOLOGY_MATTERS.md'));
 check('_headers: hashed /b/ is immutable', /\/b\/\*\s*\n\s*Cache-Control: public, max-age=31536000, immutable/.test(read('_headers')));
 check('_headers: /src and /dist must revalidate',
@@ -123,9 +124,9 @@ check('method kicker and caption use the current site version',
   read('method.html').includes('Method · v' + versions.site) &&
   read('method.html').includes('sources (v' + versions.site + ')') &&
   !/Method · v4\.0(?!\.\d)/.test(read('method.html')));
-check('formatPercent: composite is −99.96%, not −100%', DI.formatPercent(-99.96, false) === '\u221299.96%');
+check('formatPercent: composite is −99.92%, not −100%', DI.formatPercent(-99.92, false) === '\u221299.92%');
 check('formatPercent: computing drop does not round to −100%',
-  DI.formatPercent(-99.99999, false) !== '\u2212100%' && !/[-−]100%/.test(DI.formatPercent(-99.99999, false)));
+  DI.formatPercent(-99.99981, false) !== '\u2212100%' && !/[-−]100%/.test(DI.formatPercent(-99.99981, false)));
 check('formatPercent: communications is not −100%',
   !/[-−]100%/.test(DI.formatPercent(-99.994, false)));
 check('formatPercent: batteries are −89.3%', DI.formatPercent(-89.3, false) === '\u221289.3%');

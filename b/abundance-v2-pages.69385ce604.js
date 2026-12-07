@@ -837,7 +837,7 @@ function ExploreV2({
       maxWidth: '18ch',
       lineHeight: 1.35
     }
-  }, "hundreds of thousands to millions of times, depending on how it is measured") : React.createElement("div", {
+  }, "about 530,000\xD7 on one chain-linked measure (range 310,000\u20131.4 million; see Known limits)") : React.createElement("div", {
     style: {
       fontSize: '2rem',
       color: T.accent
@@ -943,7 +943,7 @@ where:
   Iᵢ(t) = sector index, 100 at its first measured year;
           held at 100 before measurement begins
 
-Sector weights (composite series v4.0.2):          Series starts:
+Sector weights (composite series v4.1.0):          Series starts:
   Computing       0.2941          1990
   Communications  0.2353          1998
   Energy          0.2941          2010
@@ -964,7 +964,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       color: T.accent
     }
-  }, "the weighting doc"), ": removing the factor entirely leaves the composite at \u221299.974% (published: \u221299.96%).")), React.createElement(RevealP, null, React.createElement("h2", {
+  }, "the weighting doc"), ": removing the factor entirely leaves the composite at \u221299.93% (published: \u221299.92%).")), React.createElement(RevealP, null, React.createElement("h2", {
     style: sectionTitle
   }, "The line, and its reference"), React.createElement("p", {
     style: para
@@ -972,7 +972,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       color: T.ink
     }
-  }, "Deflation Index (DI):"), " the weighted geometric mean above \u2014 the measurement this site exists for. A value of 0.0353 in 2025 (1990=100) means the basket costs about 3.5 cents on a 1990 hundred-dollar bill \u2014 a roughly 2,800-fold decline."), React.createElement("p", {
+  }, "Deflation Index (DI):"), " the weighted geometric mean above \u2014 the measurement this site exists for. A value of 0.082 in 2025 (1990=100) means the basket costs about 8.2 cents on a 1990 hundred-dollar bill. The same $100 of 1990 consumer goods costs $246: that ratio, about 3,000\xD7, is the abundance gap."), React.createElement("p", {
     style: para
   }, React.createElement("strong", {
     style: {
@@ -1008,7 +1008,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: sectionTitle
   }, "What the v4 series means"), React.createElement(DatelineP, {
     T: T,
-    parts: ['composite v4.0.2', 'site v' + (window.DI_SITE_VERSION || '4.1.2'), '2025 measured']
+    parts: ['composite v4.1.0', 'site v' + (window.DI_SITE_VERSION || '4.2.0'), '2025 measured']
   }), React.createElement("p", {
     style: {
       ...para,

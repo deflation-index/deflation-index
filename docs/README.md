@@ -74,7 +74,7 @@ Version history, contribution, and release documentation.
 | Metric | Value | Source |
 |--------|-------|--------|
 | DI Annual Rate | -20.4% | v4.0 geometric |
-| DI Cumulative | -99.96% | v4.0.2 geometric |
+| DI Cumulative | -99.92% | v4.1.0 geometric (computing chain-linked) |
 | M2 Annual Rate | +5.66% | FRED M2SL |
 | M2 Cumulative | +580.8% | FRED M2SL annual averages |
 | DI-M2 Gap | 26.0pp | Calculated |
@@ -146,10 +146,10 @@ We provide two weighting methodologies to demonstrate robustness:
 
 | Aggregation | 2025 DI | Cumulative | Annual |
 |-------------|---------|------------|--------|
-| **Weighted geometric (Primary)** | 0.035 | -99.96% | -20.3% |
+| **Weighted geometric (Primary)** | 0.082 | -99.92% | -18.4% |
 | Weighted arithmetic (Sensitivity) | 6.31 | -93.7% | -7.6% |
 
-**Key Finding**: Both aggregation methods show deep technological deflation. The v4.0.2 primary (geometric) is -99.96% cumulative; a weighted-arithmetic sensitivity lands at -93.4%. The arithmetic variant is published in [`data/v4/draft_output.json`](../data/v4/draft_output.json); the retired v3 weighting comparison is preserved in [VARIANTS.md](methodology/VARIANTS.md).
+**Key Finding**: Both aggregation methods show deep technological deflation. The v4.1.0 primary (geometric) is -99.92% cumulative; a weighted-arithmetic sensitivity lands at -93.4%. The arithmetic variant is published in [`data/v4/draft_output.json`](../data/v4/draft_output.json); the retired v3 weighting comparison is preserved in [VARIANTS.md](methodology/VARIANTS.md).
 
 ---
 
