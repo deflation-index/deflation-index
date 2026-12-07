@@ -18,7 +18,7 @@
 #           Edge TTL  - Use cache-control header if present, bypass if not
 #           Browser TTL - Respect origin
 # Rationale: the index changes at most a few times a year (annual data
-# updates, occasional essays), so it should be cached like near-static content.
+# updates), so it should be cached like near-static content.
 #
 # Note: Pages enforces its own max-age ceiling on static assets (observed:
 # 14400s), so the long TTLs below are an upper bound, not a guarantee.
@@ -60,8 +60,16 @@
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /sectors/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-/stories/*
+/explore.html
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/ai-price-of-capability.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+# Share images (chart PNGs for social cards) and their source cards.
+/share/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/share/cards/*
+  X-Robots-Tag: noindex
 
 # Security headers for everything. Deliberately no Cache-Control here —
 # see the note at the top of this file.

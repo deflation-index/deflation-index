@@ -26,11 +26,27 @@ series publish.
   cross-technology comparison, and the source's caveats. Static SVG, no runtime data loading, no new
   third-party requests. Explicitly **not** part of the 1990-based composite, its weights, or its headline.
 
-### Added - ESSAY
+### Changed - REDESIGN
 
-- "The price of thought is falling 13× a year. The price of living isn't." (`data/stories/the-price-of-thought.md`,
-  static page `/stories/the-price-of-thought.html`). Ties the index to the AI cost curve; every figure is
-  linked to a dated source.
+- **New home page.** One static scroll of big charts with one-line takeaways: the abundance gap (index vs
+  CPI-U, 1990–2025), what $100 of 1990 technology vs everyday spending costs now, the AI companion chart,
+  and the four sector charts against consumer prices. Every number is computed at build time from
+  `src/data.js` or the Epoch AI CSVs. No React, no runtime data loading, no third-party requests on the
+  home page; the font (Space Grotesk, SIL OFL) is self-hosted.
+- **Method, data, API and changelog one click deeper** ("How it's built"). Sector, method and AI pages
+  share the new design; long tables and caveats sit in expandable sections.
+- **Charts readable on phones**: each chart renders in a wide and a narrow version, with titles and
+  descriptions for screen readers.
+- **Share images**: 1200×630 chart cards in `share/` serve as Open Graph images and chart downloads.
+- **Interactive charts moved to `/explore.html`.** Old `/#/...` links on the home page are routed to the
+  matching static page.
+
+### Removed - ESSAYS
+
+- All essays and the stories shelf are retired: `stories/*.html` and `data/stories/*.md` are deleted (they
+  remain in git history). `_redirects` sends each old URL to the closest chart (AI essay → AI page;
+  measurement and audit essays → method; abundance-gap essay and the stories index → home), so inbound
+  links do not 404 on Cloudflare Pages. Removed from navigation, home and `sitemap.xml`.
 
 ### Changed - SITE
 
@@ -39,9 +55,7 @@ series publish.
   timeline entry, the Method page's ledger note, and the `_headers` comments no longer say "no further
   updates planned" or "complete through 2025 / frozen".
 - JSON-LD dataset version 4.1.0; `data/constants.json` version 4.1.0 (statistics unchanged).
-- Stories shelf and the Method pages (interactive and static) link the companion series; the home page gains
-  a companion-series card; static pages' footers link it; `sitemap.xml` lists the two new pages.
-- Static story pages carry fixed `datePublished`/`dateModified` values per story instead of the build date.
+- The Method pages (interactive and static) link the companion series; `sitemap.xml` lists the new pages.
 - Also shipped here for the record: the 12 September 2026 design pass (inner pages, alignment, self-hosted
   vendor scripts) and cache-header fix, merged after 4.0.2 without a changelog entry.
 

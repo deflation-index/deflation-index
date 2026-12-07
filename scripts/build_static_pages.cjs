@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 /**
- * Build the static, crawlable HTML pages for the site.
+ * Build every static page of the site.
  *
- * Why this exists: the site is a hash-routed SPA, and URL fragments are
- * invisible to search engines and social-card scrapers. These pages give
- * the essays, the four sectors, and the methodology real URLs with their
- * own <title>, meta description, canonical, Open Graph card, and JSON-LD.
+ * The home page, sector pages, method page and AI companion page are plain
+ * HTML with server-rendered SVG charts: crawlable, fast, no runtime data
+ * loading. The interactive React app lives at /explore.html.
  *
  * Single source of truth: everything numeric comes from src/data.js
- * (window.DI); essay bodies come from data/stories/<slug>.md. If data.js
+ * (window.DI) and the processed Epoch AI CSVs in data/companion/. If either
  * changes, `npm run build` regenerates every page in sync.
  *
  * Output (committed, same policy as dist/):
- *   stories/<slug>.html          — the three essays
+ *   index.html                   — home: the abundance gap in charts (scripts/site_kit.cjs)
+ *   share/cards/<id>.html        — 1200×630 share cards; PNGs via scripts/render_share_cards.sh
  *   sectors/index.html           — sector index
  *   sectors/<id>.html            — per-sector page: chart, table, sources
  *   method.html                  — formula, weights, sources, audit note
@@ -22,7 +22,6 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { marked } = require('marked');
 
 const ROOT = path.join(__dirname, '..');
 const ORIGIN = 'https://deflationindex.com';
@@ -55,122 +54,10 @@ const SECTOR_TITLES = {
 // ---------------------------------------------------------------------------
 // Shared page chrome — paper palette + type, mirrored from src/abundance-v2.jsx
 // ---------------------------------------------------------------------------
-const CSS = `
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  html, body { margin:0; padding:0; background:#FFFFFF; color:#1A1A1A; font-family:'Space Grotesk', system-ui, sans-serif; }
-  a { color:#B88A2B; }
-  .wrap { max-width:680px; margin:0 auto; padding:2.5rem 1.5rem 5rem; }
-  .wrap-wide { max-width:820px; margin:0 auto; padding:2.5rem 1.5rem 5rem; }
-  nav.site { border-bottom:1px solid #E8E8E5; }
-  nav.site .inner { max-width:1200px; margin:0 auto; padding:.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-  nav.site a.brand { display:flex; align-items:center; gap:.55rem; text-decoration:none; color:#1A1A1A; font-family:'Spectral', Georgia, serif; font-weight:500; font-size:1.18rem; }
-  nav.site img { height:32px; width:32px; border-radius:6px; display:block; }
-  nav.site a.back { text-decoration:none; font-size:.85rem; color:#4A4A4A; }
-  .kickrow { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin:2rem 0 .8rem; }
-  .kicker { font-family:'Space Mono', ui-monospace, monospace; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:#B88A2B; }
-  .mins { font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; color:#9A9A98; }
-  h1 { font-family:'Spectral', Georgia, serif; font-size:clamp(2rem,4.5vw,3rem); font-weight:400; letter-spacing:-.02em; margin:0 0 .8rem; line-height:1.15; }
-  h2 { font-family:'Spectral', Georgia, serif; font-size:1.55rem; font-weight:500; letter-spacing:-.01em; margin:2.4rem 0 .8rem; }
-  .dek { color:#4A4A4A; font-size:1.15rem; max-width:58ch; margin:0 0 2.4rem; line-height:1.55; }
-  .di-prose { color:#4A4A4A; font-size:1.06rem; line-height:1.75; }
-  .di-prose p { margin:0 0 1.15rem; }
-  .di-prose strong { color:#1A1A1A; font-weight:600; }
-  .di-prose h2 { font-family:'Spectral', Georgia, serif; color:#1A1A1A; font-size:1.55rem; font-weight:500; letter-spacing:-.01em; margin:2.4rem 0 .8rem; }
-  .di-prose h3 { font-family:'Spectral', Georgia, serif; color:#1A1A1A; font-size:1.2rem; font-weight:500; margin:2rem 0 .6rem; }
-  .di-prose ul, .di-prose ol { margin:0 0 1.2rem; padding-left:1.4rem; }
-  .di-prose li { margin:.35rem 0; }
-  .di-prose a { color:#B88A2B; text-decoration:underline; text-underline-offset:2px; }
-  .di-prose hr { border:0; border-top:1px solid #E8E8E5; margin:2rem 0; }
-  .di-prose blockquote { border-left:3px solid #B88A2B; margin:1.4rem 0; padding:.2rem 0 .2rem 1.2rem; color:#4A4A4A; font-style:italic; }
-  .di-prose code { font-family:'Space Mono', ui-monospace, monospace; font-size:.9em; background:#F4F4F1; padding:.1rem .35rem; border-radius:4px; }
-  .stats { display:flex; flex-wrap:wrap; gap:2rem; margin:1.6rem 0 2rem; }
-  .stats .stat .n { font-family:'Spectral', Georgia, serif; font-size:2rem; font-weight:500; color:#2F5F7A; }
-  .stats .stat .l { font-family:'Space Mono', ui-monospace, monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:#9A9A98; margin-top:.2rem; }
-  figure { margin:2rem 0; }
-  figure svg { display:block; width:100%; height:auto; border:2px solid #E8E8E5; border-radius:14px; }
-  figcaption { font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; color:#9A9A98; margin-top:.6rem; }
-  table.di { border-collapse:collapse; width:100%; margin:1.4rem 0 2rem; font-size:.92rem; }
-  table.di caption { text-align:left; font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:#9A9A98; margin-bottom:.6rem; }
-  table.di th { text-align:right; font-family:'Space Mono', ui-monospace, monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:#4A4A4A; border-bottom:2px solid #E8E8E5; padding:.45rem .6rem; }
-  table.di th:first-child, table.di td:first-child { text-align:left; }
-  table.di td { text-align:right; font-family:'Space Mono', ui-monospace, monospace; font-size:.8rem; color:#4A4A4A; border-bottom:1px solid #F4F4F1; padding:.4rem .6rem; }
-  .cardlist { list-style:none; margin:2rem 0; padding:0; display:grid; gap:1rem; }
-  .cardlist a { display:block; border:2px solid #E8E8E5; border-radius:14px; padding:1.4rem 1.6rem; text-decoration:none; color:inherit; }
-  .cardlist a:hover { border-color:#B88A2B; }
-  .cardlist .name { font-family:'Spectral', Georgia, serif; font-size:1.5rem; font-weight:500; }
-  .cardlist .drop { font-family:'Spectral', Georgia, serif; font-size:1.3rem; color:#2F5F7A; margin-top:.2rem; }
-  .cardlist .meta { font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; color:#9A9A98; margin-top:.35rem; }
-  footer.essays { border-top:1px solid #E8E8E5; margin-top:3.5rem; padding-top:1.6rem; }
-  footer.essays .label { font-family:'Space Mono', ui-monospace, monospace; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:#9A9A98; margin-bottom:.8rem; }
-  footer.essays ul { list-style:none; margin:0 0 1.4rem; padding:0; display:flex; flex-direction:column; gap:.5rem; }
-  footer.essays a { text-underline-offset:2px; }
-  footer.essays .meta { font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; color:#9A9A98; }
-  a:focus-visible { outline:2px solid #B88A2B; outline-offset:2px; border-radius:4px; }
-`;
-
-function shell({ title, description, canonical, ogType = 'website', jsonld, body, wide = false }) {
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${canonical}">
-<meta property="og:type" content="${ogType}">
-<meta property="og:url" content="${canonical}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${OG_IMG}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${OG_IMG}">
-<script type="application/ld+json">
-${JSON.stringify(jsonld, null, 2)}
-</script>
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/di_logo_32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
-<style>${CSS}</style>
-</head>
-<body>
-<nav class="site">
-  <div class="inner">
-    <a class="brand" href="/"><img src="/assets/logo/di_logo_no_border.svg" alt="">The Deflation Index</a>
-    <a class="back" href="/">Interactive site →</a>
-  </div>
-</nav>
-<main class="${wide ? 'wrap-wide' : 'wrap'}">
-${body}
-</main>
-</body>
-</html>
-`;
-}
-
-function siteFooter(extra = []) {
-  const essays = DI.stories.map(s => `      <li><a href="/stories/${s.slug}.html">${esc(s.title)}</a></li>`);
-  const links = [
-    ...extra,
-    ...essays,
-    '      <li><a href="/ai-price-of-capability.html">AI price of capability (companion series)</a></li>',
-    '      <li><a href="/#/explore">Explore the data</a></li>',
-    '      <li><a href="https://github.com/deflation-index/deflation-index">Data, methodology &amp; code (GitHub)</a></li>',
-  ];
-  return `  <footer class="essays">
-    <div class="label">More from the Deflation Index</div>
-    <ul>
-${links.join('\n')}
-    </ul>
-    <div class="meta">CC BY 4.0 · Free. Open. Argue with it.</div>
-  </footer>`;
-}
+const KIT = require('./site_kit.cjs');
+const { shell } = KIT;
+// The shared site footer is rendered by shell(); siteFooter() is kept as a no-op hook.
+function siteFooter() { return ''; }
 
 // ---------------------------------------------------------------------------
 // Static SVG chart: sector series vs CPI, 1990=100, log scale
@@ -244,38 +131,6 @@ ${rows}
 // ---------------------------------------------------------------------------
 // Builders
 // ---------------------------------------------------------------------------
-function buildStories() {
-  const OUT = path.join(ROOT, 'stories');
-  fs.mkdirSync(OUT, { recursive: true });
-  for (const story of DI.stories) {
-    const mdPath = path.join(ROOT, 'data/stories', story.slug + '.md');
-    if (!fs.existsSync(mdPath)) { console.error(`SKIP ${story.slug}: missing ${mdPath}`); process.exitCode = 1; continue; }
-    const bodyHtml = marked.parse(fs.readFileSync(mdPath, 'utf8'));
-    const url = `${ORIGIN}/stories/${story.slug}.html`;
-    const jsonld = {
-      '@context': 'https://schema.org', '@type': 'Article',
-      headline: story.title, description: story.dek, url, mainEntityOfPage: url,
-      image: OG_IMG, datePublished: story.published || '2026-07-13', dateModified: story.modified || TODAY,
-      author: { '@type': 'Organization', name: 'The Deflation Index', url: ORIGIN },
-      publisher: { '@type': 'Organization', name: 'The Deflation Index', url: ORIGIN },
-      isPartOf: { '@type': 'WebSite', name: 'The Deflation Index', url: ORIGIN },
-      license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
-    };
-    const body = `  <article>
-    <div class="kickrow"><span class="kicker">${esc(story.kicker)}</span><span class="mins">${story.readMins} min read</span></div>
-    <h1>${esc(story.title)}</h1>
-    <p class="dek">${esc(story.dek)}</p>
-    <div class="di-prose">
-${bodyHtml}
-    </div>
-  </article>
-${siteFooter([`      <li><a href="/sectors/">The four sectors</a></li>`, `      <li><a href="/method.html">How the index is built</a></li>`])}`;
-    fs.writeFileSync(path.join(OUT, story.slug + '.html'),
-      shell({ title: `${story.title} — The Deflation Index`, description: story.dek, canonical: url, ogType: 'article', jsonld, body }));
-    console.log(`built stories/${story.slug}.html`);
-  }
-}
-
 function buildSector(s) {
   const start = s.dataStart || 1990;
   const url = `${ORIGIN}/sectors/${s.id}.html`;
@@ -296,7 +151,7 @@ function buildSector(s) {
     distribution: csvs,
   };
   const body = `  <article>
-    <div class="kickrow"><span class="kicker">Sector · ${(s.weight * 100).toFixed(1)}% of the index</span><span class="mins"><a href="/#/sectors/${s.id}" style="text-decoration:none;color:inherit">interactive version →</a></span></div>
+    <div class="kickrow"><span class="kicker">Sector · ${(s.weight * 100).toFixed(1)}% of the index</span><span class="mins"><a href="/explore.html#/sectors/${s.id}">Interactive version</a></span></div>
     <h1>${esc(s.name)}.</h1>
     <p class="dek">${esc(s.metricLong)}.</p>
     <div class="stats">
@@ -310,11 +165,12 @@ function buildSector(s) {
       <p>${esc(s.narrative)}</p>
     </div>
     <figure>
-      ${sectorChartSVG(s)}
-      <figcaption>${esc(s.name)} (${esc(s.metric)}) vs CPI-U · 1990 = 100 · log scale · v4.0</figcaption>
+      ${KIT.pair(KIT.sectorChart(DI, s, { size: 'wide' }), KIT.sectorChart(DI, s, { size: 'narrow' }))}
+      <figcaption>Green: ${esc(s.name.toLowerCase())} cost (${esc(s.metric)}). Dashed: consumer prices (CPI-U). ${start} = 100.</figcaption>
     </figure>
-    <h2>The series, year by year</h2>
+    <details class="more"><summary>The series, year by year</summary><div class="body tablewrap">
 ${sectorTable(s)}
+    </div></details>
     <h2>Sources</h2>
     <div class="di-prose">
       <p>${s.sources.map(esc).join(' · ')}. Every datapoint's provenance and verification status is public in the <a href="https://github.com/deflation-index/deflation-index/tree/main/data/v4">anchor ledger on GitHub</a>.</p>
@@ -325,7 +181,7 @@ ${siteFooter([
     `      <li><a href="/method.html">How the index is built</a></li>`,
   ])}`;
   fs.writeFileSync(path.join(ROOT, 'sectors', s.id + '.html'),
-    shell({ title: `${title} — The Deflation Index`, description, canonical: url, jsonld, body, wide: true }));
+    shell({ title: `${title} — The Deflation Index`, description, canonical: url, jsonld, body, wide: true, active: 'sectors', ogImage: `${ORIGIN}/share/${s.id}.png` }));
   console.log(`built sectors/${s.id}.html`);
 }
 
@@ -343,16 +199,16 @@ function buildSectorsIndex() {
       <div class="meta">${esc(s.metric)} · ${(s.weight * 100).toFixed(1)}% of the index</div>
     </a></li>`).join('\n');
   const body = `  <article>
-    <div class="kickrow"><span class="kicker">Sectors</span><span class="mins"><a href="/#/sectors" style="text-decoration:none;color:inherit">interactive version →</a></span></div>
+    <div class="kickrow"><span class="kicker">Sectors</span><span class="mins"><a href="/explore.html#/sectors">Interactive version</a></span></div>
     <h1>Four sectors. One curve each.</h1>
-    <p class="dek">The Deflation Index averages four technology-cost series, each a single sourced metric starting when measurement starts. Each tells its own story.</p>
+    <p class="dek">The index averages four technology costs. Each starts when reliable measurement starts.</p>
     <ul class="cardlist">
 ${cards}
     </ul>
   </article>
 ${siteFooter([`      <li><a href="/method.html">How the index is built</a></li>`])}`;
   fs.writeFileSync(path.join(ROOT, 'sectors', 'index.html'),
-    shell({ title: 'The four sectors — The Deflation Index', description: 'Computing, communications, energy, transportation: the four technology-cost series behind the Deflation Index.', canonical: url, jsonld, body }));
+    shell({ title: 'The four sectors — The Deflation Index', description: 'Computing, communications, energy, transportation: the four technology-cost series behind the Deflation Index.', canonical: url, jsonld, body, active: 'sectors' }));
   console.log('built sectors/index.html');
 }
 
@@ -369,7 +225,7 @@ function buildMethod() {
     `      <tr><td><a href="/sectors/${s.id}.html">${esc(s.name)}</a></td><td>${esc(s.metric)}</td><td>${(s.weight * 100).toFixed(2)}%</td><td>${s.dataStart || 1990}</td><td>${s.sources.map(esc).join(', ')}</td></tr>`
   ).join('\n');
   const body = `  <article>
-    <div class="kickrow"><span class="kicker">Method · v4.0</span><span class="mins"><a href="/#/method" style="text-decoration:none;color:inherit">full method, interactive →</a></span></div>
+    <div class="kickrow"><span class="kicker">Method · v4.0</span><span class="mins"><a href="/explore.html#/method">Interactive version</a></span></div>
     <h1>How it's built.</h1>
     <p class="dek">The Deflation Index measures cost per unit of capability: what a dollar buys in compute, bandwidth, kilowatt-hours, and stored energy. It is not a cost-of-living measure. The distance between the two is the subject. Mechanically: a weighted geometric mean of four technology-cost series, indexed to 1990 = 100, with CPI as the reference line.</p>
     <div class="di-prose">
@@ -387,18 +243,18 @@ ${weightRows}
     <div class="di-prose">
       <p>The weights balance GDP contribution, enabling effect, and deflationary force — and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in <a href="https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting">the weighting doc</a>: removing the factor entirely leaves the composite at −99.98% (published: −99.97%).</p>
       <h2>The line, and its reference</h2>
-      <p>The index is drawn against <strong>CPI-U</strong> (BLS, CPIAUCSL), indexed to 1990 = 100, so a nominal-dollar series has its context. Through 2025: technology ${H.di_2025_cumulative_pct}%, CPI +${Math.round(H.cpi_2025_cumulative_pct)}%. <strong>M2</strong> (FRED, M2SL) is published in the data for anyone who wants the monetary comparison — <a href="/stories/the-abundance-gap.html">the argument that comparison suggests is an essay</a>, kept separate from the measurement.</p>
+      <p>The index is drawn against <strong>CPI-U</strong> (BLS, CPIAUCSL), indexed to 1990 = 100, so a nominal-dollar series has its context. Through 2025: technology ${H.di_2025_cumulative_pct}%, CPI +${Math.round(H.cpi_2025_cumulative_pct)}%. <strong>M2</strong> (FRED, M2SL) is published in the data for anyone who wants the monetary comparison and kept out of the headline.</p>
       <h2>The v4.0 correction</h2>
-      <p>In 2026 we audited our own index and found the headline was too small: arithmetic averaging muted the fastest series, some early anchors were back-extrapolations rather than measurements, and some labels didn't match their series. v4.0 rebuilt the index on three rules — every series is the single metric its label claims, every datapoint traces to a published source, every series starts when defensible measurement starts. <a href="/stories/the-honest-index.html">The full account is here</a>; the audit memo is in <a href="https://github.com/deflation-index/deflation-index/tree/main/docs/methodology">the repository</a>, next to the data it criticizes.</p>
+      <p>In 2026 we audited our own index and found the headline was too small: arithmetic averaging muted the fastest series, some early anchors were back-extrapolations rather than measurements, and some labels didn't match their series. v4.0 rebuilt the index on three rules — every series is the single metric its label claims, every datapoint traces to a published source, every series starts when defensible measurement starts. The audit memo is in <a href="https://github.com/deflation-index/deflation-index/tree/main/docs/methodology">the repository</a>, next to the data it criticizes.</p>
       <h2>Beside the index: AI</h2>
       <p>The cost of reaching a fixed AI benchmark score is charted as a <a href="/ai-price-of-capability.html">companion series</a> from Epoch AI's open data (CC BY 4.0). It is <strong>not</strong> part of the composite: the series is about three years long, and it prices a test score rather than a physical unit of capability.</p>
       <h2>What it isn't</h2>
-      <p>Not a counter-CPI, not a cost-of-living measure, not investment advice. It measures the technology input layer — raw units of capability — and deliberately excludes housing, healthcare, education, and everything else you actually spend most of your money on. <a href="/stories/what-is-deflation-index.html">What it actually measures</a> covers the distinction.</p>
+      <p>Not a counter-CPI, not a cost-of-living measure, not investment advice. It measures the technology input layer — raw units of capability — and deliberately excludes housing, healthcare, education, and everything else you actually spend most of your money on.</p>
     </div>
   </article>
 ${siteFooter([`      <li><a href="/sectors/">The four sectors</a></li>`])}`;
   fs.writeFileSync(path.join(ROOT, 'method.html'),
-    shell({ title: "How the Deflation Index is built: formula, weights, sources — The Deflation Index", description: 'A weighted geometric mean of four technology-cost series, 1990–2025, indexed to 1990=100 with CPI as reference. Formula, weights, sources, and the v4.0 audit.', canonical: url, jsonld, body, wide: true }));
+    shell({ title: "How the Deflation Index is built: formula, weights, sources — The Deflation Index", description: 'A weighted geometric mean of four technology-cost series, 1990–2025, indexed to 1990=100 with CPI as reference. Formula, weights, sources, and the v4.0 audit.', canonical: url, jsonld, body, wide: true, active: 'method' }));
   console.log('built method.html');
 }
 
@@ -424,7 +280,7 @@ function readCSV(rel) {
 }
 
 const AI_DIR = 'data/companion/ai-price-of-capability';
-const AI_COLORS = { gpqa: '#2F5F7A', fm13: '#B88A2B', aime: '#6A6A68', chess: '#8A5A44' };
+const AI_COLORS = { gpqa: '#0B6E4F', fm13: '#B4380C', aime: '#3E5C9A', chess: '#6B5B2E' };
 
 function fmtUSD(v) {
   if (v >= 1) return '$' + v.toFixed(2);
@@ -512,28 +368,24 @@ function buildCompanionAI() {
   const rateRows = rates.filter(r => PRIMARY.includes(r.benchmark)).map(r => `      <tr><td>${esc(r.benchmark)}</td><td>${r.decline_pct_per_quarter}%</td><td>${r.implied_fold_per_year}×</td></tr>`).join('\n');
   const techRows = tech.map(r => `      <tr><td>${esc(r.technology)}</td><td>${esc(r.date_range)}</td><td>${esc(r.unit)}</td><td>${esc(r.avg_decline_per_quarter)}</td><td>${esc(r.equivalent_per_year.replace('/year', ''))}</td></tr>`).join('\n');
   const body = `  <article>
-    <div class="kickrow"><span class="kicker">Companion series · not part of the index</span><span class="mins">data: Epoch AI · CC BY 4.0</span></div>
-    <h1>The price of thought.</h1>
-    <p class="dek">What it costs to get an AI model to a fixed benchmark score, and how fast that cost is falling. A companion to the Deflation Index, kept outside it.</p>
+    <div class="kickrow"><span class="kicker">Companion series · not part of the index</span><span class="mins">Data: Epoch AI · CC BY 4.0</span></div>
+    <h1>AI gets about 13× cheaper every year.</h1>
+    <p class="dek">The cost of reaching the same AI test score has fallen about 47% per quarter since 2023.</p>
     <div class="stats">
-      <div class="stat"><div class="n">−47%</div><div class="l">per quarter, since 2023</div></div>
+      <div class="stat"><div class="n">−47%</div><div class="l">per quarter since 2023</div></div>
       <div class="stat"><div class="n">≈13×</div><div class="l">cheaper per year</div></div>
-      <div class="stat"><div class="n">${Math.round(+gpqa75.fold_decline)}×</div><div class="l">GPQA Diamond 75%, ${Math.round(+gpqa75.months_between)} months</div></div>
-    </div>
-    <div class="di-prose">
-      <p><strong>Not part of the composite.</strong> The Deflation Index is four input-layer series indexed to 1990 = 100. This series is not one of them, and it does not move the index, its weights, or its headline. It sits beside the index for three reasons. It is about three years long. It prices a <em>test score</em>, not a physical unit like a GFLOP or a kilowatt-hour. And its source calls its own estimates approximate.</p>
-      <p>The measurement is Epoch AI's: <a href="${manifest.source.paper_url}">“The plunging price of thought”</a> by Luke Emberson and David Roodman (published 22 September 2026, updated 23 September 2026). Their estimate: since 2023, the cost of a given level of AI performance has fallen about 47% per quarter, roughly 13× per year. We republish their open data under CC BY 4.0, unchanged except for formatting.</p>
+      <div class="stat"><div class="n">725×</div><div class="l">GPQA Diamond, same score, under 18 months</div></div>
     </div>
     <figure>
       ${aiChartSVG(records)}
-      <figcaption>Cheapest cost per question to reach 25% (dashed) and 75% (solid) performance · log scale · each dot is a new record · Source: Emberson &amp; Roodman (2026), Epoch AI, CC BY 4.0</figcaption>
+      <figcaption>Cheapest cost per question to reach 25% (dashed) and 75% (solid) performance, log scale. Each dot is a new low. Source: Emberson &amp; Roodman, <a href="${manifest.source.paper_url}">“The plunging price of thought”</a>, Epoch AI, 22 Sep 2026, CC BY 4.0.</figcaption>
     </figure>
-    <div class="di-prose">
-      <h2>How to read it</h2>
-      <p>Each line follows one benchmark at one performance level. A dot appears when a model reaches that level more cheaply than any model before it; the line steps down and holds until the next record. Performance level is Epoch AI's definition: the share of the way from chance to a perfect score. On a four-way multiple-choice test, 75% means a raw score of 81.25%. Costs are average US dollars per question, as Epoch AI published them; we do not adjust them.</p>
-      <p>Example: on GPQA Diamond (PhD-level science questions), o3 reached the 75% level on ${fmtDate(gpqa75.first_date)} at about ${fmtUSD(+gpqa75.first_cost_usd)} per question. On ${fmtDate(gpqa75.latest_date)}, ${esc(gpqa75.latest_model)} matched it for ${fmtUSD(+gpqa75.latest_cost_usd)}. Epoch AI calls that “a 725-fold drop in the price of thought in under 18 months.”</p>
-    </div>
-    <h2>First record vs latest record</h2>
+    <div class="note-box"><strong>Not part of the index.</strong> It is about three years long and prices a test score, not a physical unit like a kilowatt-hour, so it sits beside the 1990-based index and does not move it.</div>
+    <details class="more"><summary>How to read the chart</summary><div class="body di-prose">
+      <p>Each line follows one benchmark at one performance level. A dot appears when a model reaches that level more cheaply than any model before it. Performance level is Epoch AI's definition: the share of the way from chance to a perfect score (on four-way multiple choice, 75% means a raw score of 81.25%). Costs are average US dollars per question as published, not inflation-adjusted.</p>
+      <p>Example: on GPQA Diamond (PhD-level science), o3 reached 75% on ${fmtDate(gpqa75.first_date)} at about ${fmtUSD(+gpqa75.first_cost_usd)} per question. On ${fmtDate(gpqa75.latest_date)}, ${esc(gpqa75.latest_model)} matched it for ${fmtUSD(+gpqa75.latest_cost_usd)}. Epoch AI calls that “a 725-fold drop in the price of thought in under 18 months.”</p>
+    </div></details>
+    <details class="more"><summary>First record vs latest, by benchmark</summary><div class="body tablewrap">
     <table class="di">
       <caption>Cost per question at a fixed performance level · Epoch AI Figure 2 data</caption>
       <thead><tr><th>Benchmark</th><th>Level</th><th>First record</th><th>Cost</th><th>Latest record</th><th>Cost</th><th>Drop</th></tr></thead>
@@ -541,48 +393,51 @@ function buildCompanionAI() {
 ${traceRows}
       </tbody>
     </table>
-    <div class="di-prose"><p>Drops are first record ÷ latest record over different spans, so they are not comparable rates. For rates, see the next table.</p></div>
-    <h2>How fast, benchmark by benchmark</h2>
+    <p class="src">Drops cover different spans, so they are not comparable rates.</p>
+    </div></details>
+    <details class="more"><summary>Decline rate per benchmark</summary><div class="body tablewrap">
     <table class="di">
-      <caption>Model-free decline rate read off the record staircase · Epoch AI's five primary benchmarks</caption>
+      <caption>Model-free rate read off the record staircase · Epoch AI's five primary benchmarks</caption>
       <thead><tr><th>Benchmark</th><th>Per quarter</th><th>Implied per year</th></tr></thead>
       <tbody>
 ${rateRows}
       </tbody>
     </table>
-    <div class="di-prose"><p>These are Epoch AI's model-free check. Their headline 47% per quarter comes from fitted models across the same five benchmarks, so it differs slightly from any single row. The yearly multiple is our arithmetic: (1 ÷ (1 − quarterly rate))⁴.</p></div>
-    <h2>Against other technologies</h2>
+    <p class="src">Epoch AI's headline 47% per quarter comes from fitted models across these five benchmarks. Yearly multiple = (1 ÷ (1 − quarterly rate))⁴.</p>
+    </div></details>
+    <details class="more"><summary>Against other technologies</summary><div class="body tablewrap">
     <table class="di">
-      <caption>Average price decline, compounded per quarter, after inflation adjustment · Epoch AI Figure 1</caption>
+      <caption>Average price decline per quarter, inflation-adjusted · Epoch AI Figure 1</caption>
       <thead><tr><th>Technology</th><th>Period</th><th>Unit</th><th>Per quarter</th><th>Per year</th></tr></thead>
       <tbody>
 ${techRows}
       </tbody>
     </table>
-    <div class="di-prose">
-      <h2>Caveats, from the source</h2>
+    </div></details>
+    <details class="more"><summary>Caveats from the source</summary><div class="body di-prose">
       <ul>
-        <li><strong>Benchmarks are not work.</strong> Models may be trained for known tests (“benchmaxxing”), so benchmark gains can run ahead of real-world usefulness.</li>
-        <li><strong>Nobody pays the frontier price.</strong> The curve follows the single cheapest capable model; real users switch models less often and save less.</li>
-        <li><strong>Short and noisy.</strong> About three years of data, not every model on every benchmark.</li>
+        <li><strong>Benchmarks are not work.</strong> Models may be tuned for known tests, so scores can run ahead of real-world usefulness.</li>
+        <li><strong>Nobody pays the frontier price.</strong> The curve follows the single cheapest capable model.</li>
+        <li><strong>Short and noisy.</strong> About three years of data; not every model on every benchmark.</li>
         <li><strong>An ambiguous price.</strong> In Epoch AI's words, the “price of thought” is more ambiguous than the price of electricity.</li>
       </ul>
-      <p>The essay <a href="/stories/the-price-of-thought.html">“The price of thought is falling 13× a year. The price of living isn't.”</a> puts this curve next to the index and consumer prices.</p>
-      <h2>Data, licence, attribution</h2>
-      <p>Source: Luke Emberson and David Roodman (2026), <a href="${manifest.source.paper_url}">“The plunging price of thought”</a>, Epoch AI. Data from <a href="${manifest.source.data_repository}">github.com/droodman/inference-cost</a> at commit <code>${manifest.source.pinned_commit.slice(0, 7)}</code>, retrieved ${fmtDate(manifest.retrieved)}. Licence: <a href="${manifest.licence.url}">CC BY 4.0</a>. Epoch AI states its work is “free to use, distribute, and reproduce provided the source and authors are credited.” Changes: columns renamed, one file re-encoded to UTF-8, summaries derived; no source values altered.</p>
-      <p>Raw upstream files, processed CSVs and a manifest with checksums are in <a href="${RAW}">the repository</a>. This page is static and loads no data at runtime.</p>
-    </div>
-  </article>
-${siteFooter([`      <li><a href="/method.html">How the index is built</a></li>`, `      <li><a href="/sectors/">The four sectors</a></li>`])}`;
+    </div></details>
+    <details class="more"><summary>Data, licence, attribution</summary><div class="body di-prose">
+      <p>Luke Emberson and David Roodman (2026), <a href="${manifest.source.paper_url}">“The plunging price of thought”</a>, Epoch AI. Data: <a href="${manifest.source.data_repository}">github.com/droodman/inference-cost</a>, commit <code>${manifest.source.pinned_commit.slice(0, 7)}</code>, retrieved ${fmtDate(manifest.retrieved)}. Licence: <a href="${manifest.licence.url}">CC BY 4.0</a>. Changes: columns renamed, one file re-encoded to UTF-8, summaries derived; no source values altered.</p>
+      <p>Raw files, processed CSVs and a manifest with checksums: <a href="${RAW}">in the repository</a>.</p>
+    </div></details>
+  </article>`;
   fs.writeFileSync(path.join(ROOT, 'ai-price-of-capability.html'),
-    shell({ title: 'AI price of capability: the cost of a fixed benchmark score — The Deflation Index', description, canonical: url, jsonld, body, wide: true }));
+    shell({ title: 'AI price of capability: about 13× cheaper every year — The Deflation Index', description, canonical: url, jsonld, body, wide: true, active: 'ai', ogImage: `${ORIGIN}/share/ai.png` }));
   console.log('built ai-price-of-capability.html');
 }
 
 // ---------------------------------------------------------------------------
 fs.mkdirSync(path.join(ROOT, 'sectors'), { recursive: true });
+const AI_CTX = { records: readCSV(`${AI_DIR}/ai_cost_records.csv`), traces: readCSV(`${AI_DIR}/ai_cost_traces.csv`) };
+KIT.buildHome({ DI, ai: AI_CTX, ROOT });
+KIT.buildShareCards({ DI, ai: AI_CTX, ROOT });
 buildCompanionAI();
-buildStories();
 DI.sectors.forEach(buildSector);
 buildSectorsIndex();
 buildMethod();

@@ -17,32 +17,45 @@ python3 -m http.server 8000
 
 Any static server works (`npx serve`, `caddy file-server`, GitHub Pages, Netlify, Cloudflare Pages, etc.).
 
-The JSX in `src/` is precompiled into `dist/` (plain JS, committed to the repo), so deployment needs no build. **If you edit any `.jsx` file**, rebuild and commit `dist/`:
+The site is static. `npm run build` writes every page:
+
+- `index.html`, `method.html`, `ai-price-of-capability.html`, `sectors/*.html`: plain HTML with server-rendered SVG charts, built by `scripts/build_static_pages.cjs` and `scripts/site_kit.cjs` from `src/data.js` and `data/companion/`. No runtime data loading, no third-party requests (the font is self-hosted in `assets/fonts/`, SIL OFL).
+- `explore.html`: the interactive React app (JSX in `src/`, precompiled into `dist/`).
+- `share/cards/*.html`: 1200×630 chart cards. Render them to `share/*.png` (social cards and chart downloads) with `bash scripts/render_share_cards.sh` (needs a local Chrome; PNGs are committed).
+
+Output is committed, so deployment needs no build step.
 
 ```bash
 npm install        # once
-npm run build      # or: npm run watch
+npm run build      # then: npm test
 ```
 
 ## Structure
 
 ```
-index.html                    Entry point (static SEO fallback + script loading)
+index.html                    Home: the abundance gap in charts (generated)
+explore.html                  Interactive charts (React app shell)
+method.html, sectors/, ai-price-of-capability.html   Generated static pages
+share/                        Chart PNGs for social cards + their 1200×630 source cards
+_redirects                    Cloudflare Pages redirects (retired essay URLs → charts)
+scripts/
+  build_static_pages.cjs      Builds all static pages
+  site_kit.cjs                Design system, page shell, SVG charts, home page, share cards
+  build_ai_companion.py       Epoch AI companion data pipeline
 src/
   data.js                     Window-attached DI data (extracted from data/*.json)
-  DIChart.jsx                 Reusable chart engine (multi-series, zoom, log/linear)
-  abundance-v2.jsx            Home + shared shell (Reveal, theme, newsletter, nav)
-  abundance-v2-pages.jsx      Sectors / Sector / Explore / Stories / Method
-  app.jsx                     Router + app shell + footer
-dist/                         Compiled JS served in production (npm run build)
+  DIChart.jsx                 Interactive chart engine (explore.html)
+  abundance-v2.jsx            Theme, nav, shared pieces (explore.html)
+  abundance-v2-pages.jsx      Sectors / Sector / Explore / Method (explore.html)
+  app.jsx                     Router + app shell + footer (explore.html)
+dist/                         Compiled JS for explore.html (npm run build)
 data/
   constants.json              Single source of truth for series, weights, sources
   master_index.json           Computed geometric index, 1990-2025 (v4.0)
   sectors.json                v3 sector series (superseded; see data/v4/)
   v4/                         Anchor ledger: per-datapoint provenance + verification status
   companion/                  Companion series, NOT part of the index (AI price of capability, Epoch AI)
-assets/logo/                  Favicons + lockup
-favicon.ico
+assets/logo/, assets/fonts/   Logos, favicons, self-hosted font
 ```
 
 ## Data

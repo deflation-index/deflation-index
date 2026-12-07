@@ -15,9 +15,9 @@ function useIsMobile(maxPx = 768) {
 }
 window.AbundanceV2UseIsMobile = useIsMobile;
 function useRoute() {
-  const [route, setRoute] = useState(() => window.location.hash.replace('#/', '') || 'home');
+  const [route, setRoute] = useState(() => window.location.hash.replace('#/', '') || 'explore');
   useEffect(() => {
-    const onHash = () => setRoute(window.location.hash.replace('#/', '') || 'home');
+    const onHash = () => setRoute(window.location.hash.replace('#/', '') || 'explore');
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
@@ -91,14 +91,10 @@ function App() {
     const pageTitles = {
       sectors: 'Sectors',
       explore: 'Explore the data',
-      stories: 'Stories',
       method: "How it's built"
     };
-    let t = SITE + ' — where the abundance went';
-    if (page === 'stories' && sub) {
-      const st = (window.DI.stories || []).find(s => s.slug === sub);
-      if (st) t = st.title + ' — ' + SITE;
-    } else if (page === 'sectors' && sub) {
+    let t = 'Explore the data — ' + SITE;
+    if (page === 'sectors' && sub) {
       const s = (window.DI.sectors || []).find(x => x.id === sub);
       if (s) t = s.name + ' — ' + SITE;
     } else if (pageTitles[page]) {
@@ -107,10 +103,7 @@ function App() {
     document.title = t;
   }, [page, sub]);
   let content;
-  if (page === 'home') content = React.createElement(window.AbundanceV2Home, {
-    nav: nav,
-    T: T
-  });else if (page === 'sectors' && sub) content = React.createElement(window.AbundanceV2Sector, {
+  if (page === 'sectors' && sub) content = React.createElement(window.AbundanceV2Sector, {
     id: sub,
     T: T,
     nav: nav
@@ -119,17 +112,9 @@ function App() {
     nav: nav
   });else if (page === 'explore') content = React.createElement(window.AbundanceV2Explore, {
     T: T
-  });else if (page === 'stories' && sub) content = React.createElement(window.AbundanceV2Story, {
-    slug: sub,
-    T: T,
-    nav: nav
-  });else if (page === 'stories') content = React.createElement(window.AbundanceV2Stories, {
-    T: T,
-    nav: nav
   });else if (page === 'method') content = React.createElement(window.AbundanceV2Method, {
     T: T
-  });else content = React.createElement(window.AbundanceV2Home, {
-    nav: nav,
+  });else content = React.createElement(window.AbundanceV2Explore, {
     T: T
   });
   const viewportMobile = useIsMobile(768);
@@ -170,7 +155,7 @@ function App() {
       marginBottom: '.7rem'
     }
   }, React.createElement("img", {
-    src: "assets/logo/di_logo_no_border.svg",
+    src: "/assets/logo/di_logo_no_border.svg",
     alt: "",
     style: {
       height: 32,
@@ -203,10 +188,10 @@ function App() {
     }
   }, "Cost per unit of capability")), [{
     h: 'Site',
-    l: [['home', 'Home'], ['sectors', 'Sectors'], ['explore', 'Explore'], ['stories', 'Stories'], ['method', 'Method']]
+    l: [['/', 'Home'], ['/sectors/', 'Sectors'], ['explore', 'Explore'], ['/method.html', "How it's built"]]
   }, {
     h: 'Data',
-    l: [['method', 'Sources & method'], ['/ai-price-of-capability.html', 'AI price of capability (companion)'], ['https://github.com/deflation-index/deflation-index', 'Data & code (GitHub)'], ['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md', 'Changelog']]
+    l: [['/ai-price-of-capability.html', 'AI price of capability (companion)'], ['https://github.com/deflation-index/deflation-index', 'Data & code (GitHub)'], ['https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md', 'Changelog']]
   }, {
     h: 'Updates',
     l: [['https://deflationindex.substack.com', 'Newsletter'], ['https://deflationindex.substack.com/feed', 'RSS'], ['mailto:info@deflationindex.com', 'info@deflationindex.com']]
@@ -424,7 +409,7 @@ function App() {
       borderRadius: 10,
       background: T.bgAlt
     }
-  }, [['home', 'Home'], ['sectors', 'Sectors'], ['explore', 'Explore'], ['stories', 'Stories'], ['method', 'Method']].map(([k, v]) => React.createElement("button", {
+  }, [['sectors', 'Sectors'], ['explore', 'Explore'], ['method', 'Method']].map(([k, v]) => React.createElement("button", {
     key: k,
     onClick: () => nav(k),
     style: {

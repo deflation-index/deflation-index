@@ -1,0 +1,16 @@
+# Essays were retired in v4.1.0 (December 2026). Old links go to the closest chart.
+# Cloudflare Pages format: <from> <to> <status>. Both with and without .html,
+# because Pages serves pretty URLs.
+/stories/the-price-of-thought.html      /ai-price-of-capability  301
+/stories/the-price-of-thought           /ai-price-of-capability  301
+/stories/the-abundance-gap.html         /                        301
+/stories/the-abundance-gap              /                        301
+/stories/what-is-deflation-index.html   /method                  301
+/stories/what-is-deflation-index        /method                  301
+/stories/the-honest-index.html          /method                  301
+/stories/the-honest-index               /method                  301
+/stories/index.html                     /                        301
+/stories/                               /                        301
+/stories                                /                        301
+/stories/*                              /                        301
+/data/stories/*                         /                        301

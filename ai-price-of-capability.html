@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI price of capability: the cost of a fixed benchmark score — The Deflation Index</title>
+<title>AI price of capability: about 13× cheaper every year — The Deflation Index</title>
 <meta name="description" content="The cost of reaching a fixed AI benchmark score fell about 47% per quarter since 2023 (Epoch AI). A companion series to the Deflation Index, from open CC BY 4.0 data. Not part of the 1990-based composite.">
 <link rel="canonical" href="https://deflationindex.com/ai-price-of-capability.html">
+<meta name="theme-color" content="#111316">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="The Deflation Index">
 <meta property="og:url" content="https://deflationindex.com/ai-price-of-capability.html">
-<meta property="og:title" content="AI price of capability: the cost of a fixed benchmark score — The Deflation Index">
+<meta property="og:title" content="AI price of capability: about 13× cheaper every year — The Deflation Index">
 <meta property="og:description" content="The cost of reaching a fixed AI benchmark score fell about 47% per quarter since 2023 (Epoch AI). A companion series to the Deflation Index, from open CC BY 4.0 data. Not part of the 1990-based composite.">
-<meta property="og:image" content="https://deflationindex.com/assets/logo/marks/di_og_card.png">
+<meta property="og:image" content="https://deflationindex.com/share/ai.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI price of capability: the cost of a fixed benchmark score — The Deflation Index">
+<meta name="twitter:title" content="AI price of capability: about 13× cheaper every year — The Deflation Index">
 <meta name="twitter:description" content="The cost of reaching a fixed AI benchmark score fell about 47% per quarter since 2023 (Epoch AI). A companion series to the Deflation Index, from open CC BY 4.0 data. Not part of the 1990-based composite.">
-<meta name="twitter:image" content="https://deflationindex.com/assets/logo/marks/di_og_card.png">
+<meta name="twitter:image" content="https://deflationindex.com/share/ai.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,83 +71,161 @@
 </script>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/di_logo_32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="/assets/logo/di_logo_64.png">
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  html, body { margin:0; padding:0; background:#FFFFFF; color:#1A1A1A; font-family:'Space Grotesk', system-ui, sans-serif; }
-  a { color:#B88A2B; }
-  .wrap { max-width:680px; margin:0 auto; padding:2.5rem 1.5rem 5rem; }
-  .wrap-wide { max-width:820px; margin:0 auto; padding:2.5rem 1.5rem 5rem; }
-  nav.site { border-bottom:1px solid #E8E8E5; }
-  nav.site .inner { max-width:1200px; margin:0 auto; padding:.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-  nav.site a.brand { display:flex; align-items:center; gap:.55rem; text-decoration:none; color:#1A1A1A; font-family:'Spectral', Georgia, serif; font-weight:500; font-size:1.18rem; }
-  nav.site img { height:32px; width:32px; border-radius:6px; display:block; }
-  nav.site a.back { text-decoration:none; font-size:.85rem; color:#4A4A4A; }
-  .kickrow { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin:2rem 0 .8rem; }
-  .kicker { font-family:'Space Mono', ui-monospace, monospace; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:#B88A2B; }
-  .mins { font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; color:#9A9A98; }
-  h1 { font-family:'Spectral', Georgia, serif; font-size:clamp(2rem,4.5vw,3rem); font-weight:400; letter-spacing:-.02em; margin:0 0 .8rem; line-height:1.15; }
-  h2 { font-family:'Spectral', Georgia, serif; font-size:1.55rem; font-weight:500; letter-spacing:-.01em; margin:2.4rem 0 .8rem; }
-  .dek { color:#4A4A4A; font-size:1.15rem; max-width:58ch; margin:0 0 2.4rem; line-height:1.55; }
-  .di-prose { color:#4A4A4A; font-size:1.06rem; line-height:1.75; }
-  .di-prose p { margin:0 0 1.15rem; }
-  .di-prose strong { color:#1A1A1A; font-weight:600; }
-  .di-prose h2 { font-family:'Spectral', Georgia, serif; color:#1A1A1A; font-size:1.55rem; font-weight:500; letter-spacing:-.01em; margin:2.4rem 0 .8rem; }
-  .di-prose h3 { font-family:'Spectral', Georgia, serif; color:#1A1A1A; font-size:1.2rem; font-weight:500; margin:2rem 0 .6rem; }
-  .di-prose ul, .di-prose ol { margin:0 0 1.2rem; padding-left:1.4rem; }
-  .di-prose li { margin:.35rem 0; }
-  .di-prose a { color:#B88A2B; text-decoration:underline; text-underline-offset:2px; }
-  .di-prose hr { border:0; border-top:1px solid #E8E8E5; margin:2rem 0; }
-  .di-prose blockquote { border-left:3px solid #B88A2B; margin:1.4rem 0; padding:.2rem 0 .2rem 1.2rem; color:#4A4A4A; font-style:italic; }
-  .di-prose code { font-family:'Space Mono', ui-monospace, monospace; font-size:.9em; background:#F4F4F1; padding:.1rem .35rem; border-radius:4px; }
-  .stats { display:flex; flex-wrap:wrap; gap:2rem; margin:1.6rem 0 2rem; }
-  .stats .stat .n { font-family:'Spectral', Georgia, serif; font-size:2rem; font-weight:500; color:#2F5F7A; }
-  .stats .stat .l { font-family:'Space Mono', ui-monospace, monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:#9A9A98; margin-top:.2rem; }
-  figure { margin:2rem 0; }
-  figure svg { display:block; width:100%; height:auto; border:2px solid #E8E8E5; border-radius:14px; }
-  figcaption { font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; color:#9A9A98; margin-top:.6rem; }
-  table.di { border-collapse:collapse; width:100%; margin:1.4rem 0 2rem; font-size:.92rem; }
-  table.di caption { text-align:left; font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:#9A9A98; margin-bottom:.6rem; }
-  table.di th { text-align:right; font-family:'Space Mono', ui-monospace, monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:#4A4A4A; border-bottom:2px solid #E8E8E5; padding:.45rem .6rem; }
-  table.di th:first-child, table.di td:first-child { text-align:left; }
-  table.di td { text-align:right; font-family:'Space Mono', ui-monospace, monospace; font-size:.8rem; color:#4A4A4A; border-bottom:1px solid #F4F4F1; padding:.4rem .6rem; }
-  .cardlist { list-style:none; margin:2rem 0; padding:0; display:grid; gap:1rem; }
-  .cardlist a { display:block; border:2px solid #E8E8E5; border-radius:14px; padding:1.4rem 1.6rem; text-decoration:none; color:inherit; }
-  .cardlist a:hover { border-color:#B88A2B; }
-  .cardlist .name { font-family:'Spectral', Georgia, serif; font-size:1.5rem; font-weight:500; }
-  .cardlist .drop { font-family:'Spectral', Georgia, serif; font-size:1.3rem; color:#2F5F7A; margin-top:.2rem; }
-  .cardlist .meta { font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; color:#9A9A98; margin-top:.35rem; }
-  footer.essays { border-top:1px solid #E8E8E5; margin-top:3.5rem; padding-top:1.6rem; }
-  footer.essays .label { font-family:'Space Mono', ui-monospace, monospace; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:#9A9A98; margin-bottom:.8rem; }
-  footer.essays ul { list-style:none; margin:0 0 1.4rem; padding:0; display:flex; flex-direction:column; gap:.5rem; }
-  footer.essays a { text-underline-offset:2px; }
-  footer.essays .meta { font-family:'Space Mono', ui-monospace, monospace; font-size:.72rem; color:#9A9A98; }
-  a:focus-visible { outline:2px solid #B88A2B; outline-offset:2px; border-radius:4px; }
+@font-face { font-family:'Space Grotesk'; src:url('/assets/fonts/space-grotesk-latin.woff2') format('woff2'); font-weight:300 700; font-display:swap; }
+:root { color-scheme: light; --ink:#111316; --paper:#FBFAF7; --muted:#55585F; --line:#E3E1DB; --tech:#0B6E4F; --price:#B4380C; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size:17px; line-height:1.55; font-feature-settings:'tnum' 1; }
+img, svg { max-width:100%; }
+a { color:var(--tech); text-underline-offset:3px; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline:3px solid #2563EB; outline-offset:3px; border-radius:6px; }
+.skip { position:absolute; left:-999px; top:0; background:#fff; color:#111; padding:.6rem 1rem; z-index:100; }
+.skip:focus { left:1rem; top:1rem; }
+
+/* nav */
+.nav { position:sticky; top:0; z-index:20; background:rgba(251,250,247,.92); backdrop-filter:saturate(160%) blur(10px); border-bottom:1px solid var(--line); }
+.nav.dark { background:rgba(17,19,22,.9); border-bottom-color:#24272c; }
+.nav .in { max-width:1180px; margin:0 auto; padding:.7rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.brand { display:flex; align-items:center; gap:.55rem; text-decoration:none; color:var(--ink); font-weight:700; letter-spacing:-.01em; white-space:nowrap; }
+.brand img { width:28px; height:28px; border-radius:6px; background:#fff; display:block; }
+.nav.dark .brand { color:#F3F1EC; }
+.nav nav { display:flex; gap:.2rem; flex-wrap:wrap; justify-content:flex-end; }
+.nav nav a { text-decoration:none; color:var(--muted); font-size:.92rem; font-weight:500; padding:.45rem .7rem; border-radius:999px; min-height:40px; display:inline-flex; align-items:center; }
+.nav nav a:hover, .nav nav a[aria-current=page] { color:var(--ink); background:#EFEDE7; }
+.nav.dark nav a { color:#A7AAB2; }
+.nav.dark nav a:hover { color:#F3F1EC; background:#22252a; }
+@media (max-width:640px) { .nav .in { flex-wrap:wrap; padding:.55rem 1rem; gap:.3rem; } .nav nav { width:100%; justify-content:space-between; } .nav nav a { padding:.4rem .5rem; font-size:.88rem; } }
+
+/* hero */
+.hero { background:#111316; color:#F3F1EC; padding:3.2rem 1.25rem 3rem; }
+.hero .in { max-width:1180px; margin:0 auto; }
+.eyebrow { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--muted); margin:0 0 1rem; }
+.hero .eyebrow { color:#A7AAB2; }
+.hero h1 { font-size:clamp(2.5rem, 7.4vw, 5.6rem); line-height:.98; letter-spacing:-.035em; font-weight:700; margin:0 0 1.2rem; max-width:13ch; }
+.hero h1 .t { color:#45D69A; } .hero h1 .p { color:#FF7A45; }
+.hero .lede { font-size:clamp(1.08rem, 2.2vw, 1.35rem); color:#D5D3CD; max-width:46ch; margin:0 0 2rem; }
+.big2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:640px; margin:0 0 1.6rem; }
+.big2 .n { font-size:clamp(2.4rem, 7vw, 4rem); font-weight:700; letter-spacing:-.03em; line-height:1; }
+.big2 .l { font-size:.92rem; color:#A7AAB2; margin-top:.35rem; }
+.hero .chart { margin-top:.5rem; }
+.src { font-size:.8rem; color:var(--muted); margin:.7rem 0 0; }
+.hero .src { color:#A7AAB2; }
+.src a { color:inherit; }
+.share { display:flex; gap:1rem; flex-wrap:wrap; margin-top:.4rem; font-size:.82rem; }
+.share a { color:var(--muted); }
+.hero .share a { color:#A7AAB2; }
+
+/* responsive chart pairs: wide SVG on desktop, narrow SVG with 1:1 type on phones */
+.chart svg { display:block; width:100%; height:auto; }
+.chart .narrow { display:none; }
+@media (max-width:640px) { .chart .wide { display:none; } .chart .narrow { display:block; } }
+
+/* sections */
+.sec { padding:4.5rem 1.25rem; border-bottom:1px solid var(--line); }
+.sec .in { max-width:1180px; margin:0 auto; }
+.sec h2 { font-size:clamp(1.9rem, 4.6vw, 3.3rem); line-height:1.04; letter-spacing:-.03em; font-weight:700; margin:0 0 .8rem; max-width:20ch; }
+.sec .sub { font-size:1.1rem; color:var(--muted); max-width:52ch; margin:0 0 2rem; }
+.kpi { font-size:clamp(3rem, 10vw, 6.5rem); font-weight:700; letter-spacing:-.045em; line-height:.95; margin:0 0 .4rem; }
+.kpi.t { color:var(--tech); } .kpi.p { color:var(--price); }
+.split { display:grid; gap:2.4rem; align-items:center; }
+@media (min-width:900px) { .split { grid-template-columns: 5fr 7fr; } }
+.tag { display:inline-block; font-size:.74rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; border:1px solid currentColor; border-radius:999px; padding:.2rem .6rem; color:var(--muted); margin-bottom:1rem; }
+
+/* dollar bars */
+.bars { display:grid; gap:1.6rem; max-width:900px; }
+.bar .lab { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; font-weight:600; margin-bottom:.45rem; }
+.bar .lab .v { font-size:clamp(1.6rem, 5vw, 2.6rem); letter-spacing:-.03em; }
+.bar .track { height:44px; background:#EFEDE7; border-radius:10px; overflow:hidden; }
+.bar .fill { height:100%; border-radius:10px; }
+.bar .note { font-size:.9rem; color:var(--muted); margin-top:.4rem; }
+
+/* sector cards */
+.grid4 { display:grid; gap:1.2rem; }
+@media (min-width:760px) { .grid4 { grid-template-columns:1fr 1fr; } }
+.card { background:#FFFFFF; border:1px solid var(--line); border-radius:18px; padding:1.5rem 1.5rem 1.2rem; display:flex; flex-direction:column; }
+.card .n { font-size:clamp(2.6rem, 7vw, 3.6rem); font-weight:700; letter-spacing:-.04em; line-height:1; color:var(--tech); }
+.card h3 { font-size:1.3rem; line-height:1.2; letter-spacing:-.015em; margin:.55rem 0 1rem; font-weight:600; }
+.card .chart { margin-top:auto; }
+.card .src { font-size:.78rem; }
+.card a.more { font-size:.88rem; font-weight:600; margin-top:.6rem; display:inline-block; }
+
+/* deeper links */
+.deeper { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.4rem; }
+.deeper a { text-decoration:none; color:var(--ink); border:1px solid var(--line); background:#fff; border-radius:999px; padding:.65rem 1.05rem; font-weight:600; font-size:.95rem; min-height:44px; display:inline-flex; align-items:center; }
+.deeper a:hover { border-color:var(--ink); }
+.deeper a.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* inner pages */
+.wrap, .wrap-wide { margin:0 auto; padding:2.6rem 1.25rem 4rem; }
+.wrap { max-width:720px; } .wrap-wide { max-width:900px; }
+.kickrow { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin:0 0 .8rem; flex-wrap:wrap; }
+.kicker { font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--muted); }
+.mins { font-size:.85rem; color:var(--muted); }
+.mins a { color:var(--muted); }
+main h1 { font-size:clamp(2.1rem, 5.4vw, 3.4rem); line-height:1.02; letter-spacing:-.035em; font-weight:700; margin:0 0 .8rem; }
+main h2 { font-size:1.55rem; letter-spacing:-.02em; font-weight:700; margin:2.6rem 0 .7rem; line-height:1.15; }
+.dek { color:var(--muted); font-size:1.15rem; max-width:56ch; margin:0 0 2rem; }
+.di-prose { font-size:1.02rem; line-height:1.7; color:#2B2E33; }
+.di-prose p { margin:0 0 1.05rem; }
+.di-prose h2 { color:var(--ink); }
+.di-prose ul, .di-prose ol { padding-left:1.3rem; }
+.stats { display:flex; flex-wrap:wrap; gap:1.2rem 2.4rem; margin:1.4rem 0 1.8rem; }
+.stats .stat .n { font-size:clamp(2rem, 6vw, 2.8rem); font-weight:700; letter-spacing:-.03em; color:var(--tech); line-height:1.05; }
+.stats .stat .l { font-size:.85rem; color:var(--muted); margin-top:.2rem; max-width:22ch; }
+figure { margin:1.8rem 0; }
+figure .chart, figure > svg { background:#fff; border:1px solid var(--line); border-radius:16px; padding:.6rem; }
+figure > svg { display:block; width:100%; height:auto; }
+figcaption { font-size:.82rem; color:var(--muted); margin-top:.6rem; }
+.tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table.di { border-collapse:collapse; width:100%; margin:1rem 0 1.6rem; font-size:.9rem; }
+table.di caption { text-align:left; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem; font-weight:600; }
+table.di th { text-align:right; font-size:.76rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--line); padding:.45rem .55rem; font-weight:600; }
+table.di td { text-align:right; border-bottom:1px solid var(--grid, #ECEAE4); padding:.42rem .55rem; color:#2B2E33; }
+table.di th:first-child, table.di td:first-child { text-align:left; }
+details.more { border:1px solid var(--line); border-radius:14px; background:#fff; margin:1.2rem 0; }
+details.more > summary { cursor:pointer; padding:1rem 1.2rem; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:1rem; min-height:44px; }
+details.more > summary::-webkit-details-marker { display:none; }
+details.more > summary::after { content:'+'; font-size:1.3rem; line-height:1; color:var(--muted); }
+details.more[open] > summary::after { content:'–'; }
+details.more > .body { padding:0 1.2rem 1rem; }
+.cardlist { list-style:none; margin:1.6rem 0; padding:0; display:grid; gap:1rem; }
+@media (min-width:700px) { .cardlist { grid-template-columns:1fr 1fr; } }
+.cardlist a { display:block; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.3rem 1.4rem; text-decoration:none; color:inherit; height:100%; }
+.cardlist a:hover { border-color:var(--ink); }
+.cardlist .name { font-size:1.3rem; font-weight:700; letter-spacing:-.015em; }
+.cardlist .drop { font-size:2rem; font-weight:700; color:var(--tech); letter-spacing:-.03em; margin-top:.2rem; }
+.cardlist .meta { font-size:.85rem; color:var(--muted); margin-top:.3rem; }
+.note-box { border-left:4px solid var(--price); background:#fff; padding:.9rem 1.1rem; border-radius:0 12px 12px 0; margin:1.4rem 0; font-size:.98rem; }
+
+/* footer */
+.foot { background:#111316; color:#A7AAB2; padding:3rem 1.25rem 3.4rem; font-size:.92rem; }
+.foot .in { max-width:1180px; margin:0 auto; }
+.foot .fb { color:#F3F1EC; font-weight:700; font-size:1.1rem; margin-bottom:.4rem; }
+.foot ul { list-style:none; padding:0; margin:1.4rem 0; display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; }
+.foot a { color:#F3F1EC; text-decoration:none; display:inline-block; padding:.2rem 0; }
+.foot a:hover { text-decoration:underline; }
+.foot .small { font-size:.8rem; }
 </style>
 </head>
 <body>
-<nav class="site">
-  <div class="inner">
-    <a class="brand" href="/"><img src="/assets/logo/di_logo_no_border.svg" alt="">The Deflation Index</a>
-    <a class="back" href="/">Interactive site →</a>
-  </div>
-</nav>
-<main class="wrap-wide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="in">
+  <a class="brand" href="/"><img src="/assets/logo/di_logo_no_border.svg" alt="" width="28" height="28">The Deflation Index</a>
+  <nav aria-label="Main"><a href="/#ai" aria-current="page">AI</a><a href="/sectors/">Sectors</a><a href="/explore.html">Explore</a><a href="/method.html">How it's built</a></nav>
+</div></header>
+<main id="main" class="wrap-wide">
   <article>
-    <div class="kickrow"><span class="kicker">Companion series · not part of the index</span><span class="mins">data: Epoch AI · CC BY 4.0</span></div>
-    <h1>The price of thought.</h1>
-    <p class="dek">What it costs to get an AI model to a fixed benchmark score, and how fast that cost is falling. A companion to the Deflation Index, kept outside it.</p>
+    <div class="kickrow"><span class="kicker">Companion series · not part of the index</span><span class="mins">Data: Epoch AI · CC BY 4.0</span></div>
+    <h1>AI gets about 13× cheaper every year.</h1>
+    <p class="dek">The cost of reaching the same AI test score has fallen about 47% per quarter since 2023.</p>
     <div class="stats">
-      <div class="stat"><div class="n">−47%</div><div class="l">per quarter, since 2023</div></div>
+      <div class="stat"><div class="n">−47%</div><div class="l">per quarter since 2023</div></div>
       <div class="stat"><div class="n">≈13×</div><div class="l">cheaper per year</div></div>
-      <div class="stat"><div class="n">726×</div><div class="l">GPQA Diamond 75%, 17 months</div></div>
-    </div>
-    <div class="di-prose">
-      <p><strong>Not part of the composite.</strong> The Deflation Index is four input-layer series indexed to 1990 = 100. This series is not one of them, and it does not move the index, its weights, or its headline. It sits beside the index for three reasons. It is about three years long. It prices a <em>test score</em>, not a physical unit like a GFLOP or a kilowatt-hour. And its source calls its own estimates approximate.</p>
-      <p>The measurement is Epoch AI's: <a href="https://epoch.ai/publications/the-plunging-price-of-thought">“The plunging price of thought”</a> by Luke Emberson and David Roodman (published 22 September 2026, updated 23 September 2026). Their estimate: since 2023, the cost of a given level of AI performance has fallen about 47% per quarter, roughly 13× per year. We republish their open data under CC BY 4.0, unchanged except for formatting.</p>
+      <div class="stat"><div class="n">725×</div><div class="l">GPQA Diamond, same score, under 18 months</div></div>
     </div>
     <figure>
       <svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" role="img"
@@ -168,23 +248,23 @@
     <text x="122.6" y="366" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" fill="#9A9A98">2024</text>
     <text x="347.7" y="366" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" fill="#9A9A98">2025</text>
     <text x="572.1" y="366" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" fill="#9A9A98">2026</text>
-    <path d="M279.4,169.8 H326.7 V186.7 H359.3 V231.1 H369.2 V245.0 H480.5 V267.2 H734.5" fill="none" stroke="#6A6A68" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><circle cx="279.4" cy="169.8" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 25% · o1-mini (medium) · Sep 12, 2024 · $0.016 per question</title></circle><circle cx="326.7" cy="186.7" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 25% · QwQ-32B · Nov 28, 2024 · $0.0075 per question</title></circle><circle cx="359.3" cy="231.1" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 25% · DeepSeek-R1-Distill-Qwen-14B · Jan 20, 2025 · $0.0011 per question</title></circle><circle cx="369.2" cy="245.0" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 25% · Gemini 2.0 Flash · Feb 5, 2025 · $0.00060 per question</title></circle><circle cx="480.5" cy="267.2" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 25% · gpt-oss-20b (low) · Aug 5, 2025 · $0.00023 per question</title></circle>
-    <path d="M366.1,139.7 H407.9 V179.6 H480.5 V206.7 H628.1 V218.0 H699.4 V241.8 H734.5" fill="none" stroke="#6A6A68" stroke-width="2.4" stroke-linejoin="round"/><circle cx="366.1" cy="139.7" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 75% · o3-mini (high) · Jan 31, 2025 · $0.057 per question</title></circle><circle cx="407.9" cy="179.6" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 75% · Grok-3 mini (high) · Apr 9, 2025 · $0.010 per question</title></circle><circle cx="480.5" cy="206.7" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 75% · gpt-oss-120b (high) · Aug 5, 2025 · $0.0032 per question</title></circle><circle cx="628.1" cy="218.0" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 75% · Gemma 4 26B A4B (minimal) · Apr 2, 2026 · $0.0019 per question</title></circle><circle cx="699.4" cy="241.8" r="2.6" fill="#6A6A68"><title>AIME (OTIS Mock) · 75% · Qwen3.7 Flash · Jul 27, 2026 · $0.00069 per question</title></circle>
-    <path d="M366.1,134.6 H481.7 V172.7 H609.6 V240.8 H734.5" fill="none" stroke="#8A5A44" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><circle cx="366.1" cy="134.6" r="2.6" fill="#8A5A44"><title>Chess Puzzles · 25% · o3 (low) · Jan 31, 2025 · $0.071 per question</title></circle><circle cx="481.7" cy="172.7" r="2.6" fill="#8A5A44"><title>Chess Puzzles · 25% · GPT-5 nano (high) · Aug 7, 2025 · $0.014 per question</title></circle><circle cx="609.6" cy="240.8" r="2.6" fill="#8A5A44"><title>Chess Puzzles · 25% · Gemini 3.1 Flash-Lite (low) · Mar 3, 2026 · $0.00073 per question</title></circle>
-    <path d="M366.1,87.0 H412.2 V120.7 H481.7 V127.0 H598.6 V128.5 H601.0 V132.1 H618.2 V133.6 H648.4 V136.0 H665.6 V144.5 H688.3 V224.4 H734.5" fill="none" stroke="#B88A2B" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><circle cx="366.1" cy="87.0" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 25% · o3 (medium) · Jan 31, 2025 · $0.553 per question</title></circle><circle cx="412.2" cy="120.7" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 25% · o4-mini (medium) · Apr 16, 2025 · $0.129 per question</title></circle><circle cx="481.7" cy="127.0" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 25% · GPT-5 mini (high) · Aug 7, 2025 · $0.099 per question</title></circle><circle cx="598.6" cy="128.5" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 25% · Qwen3.5 397B-A17B · Feb 13, 2026 · $0.092 per question</title></circle><circle cx="601.0" cy="132.1" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 25% · Grok 4.20 · Feb 17, 2026 · $0.079 per question</title></circle><circle cx="618.2" cy="133.6" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 25% · GPT-5.4 Nano (high) · Mar 17, 2026 · $0.074 per question</title></circle><circle cx="648.4" cy="136.0" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 25% · GPT-5.5 Instant · May 5, 2026 · $0.067 per question</title></circle><circle cx="665.6" cy="144.5" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 25% · Qwen3.7-Plus · Jun 2, 2026 · $0.046 per question</title></circle><circle cx="688.3" cy="224.4" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 25% · GPT-5.6 Luna · Jul 9, 2026 · $0.0015 per question</title></circle>
-    <path d="M610.9,55.6 H688.3 V108.5 H734.5" fill="none" stroke="#B88A2B" stroke-width="2.4" stroke-linejoin="round"/><circle cx="610.9" cy="55.6" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 75% · GPT-5.4 (xhigh) · Mar 5, 2026 · $2.15 per question</title></circle><circle cx="688.3" cy="108.5" r="2.6" fill="#B88A2B"><title>FrontierMath, tiers 1–3 · 75% · GPT-5.6 Luna (max) · Jul 9, 2026 · $0.219 per question</title></circle>
-    <path d="M88.1,164.4 H150.3 V218.0 H187.1 V244.3 H248.0 V269.6 H286.8 V278.1 H335.4 V284.9 H362.4 V289.4 H480.5 V290.4 H734.5" fill="none" stroke="#2F5F7A" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><circle cx="88.1" cy="164.4" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 25% · GPT-4 Turbo (Nov 2023) · Nov 6, 2023 · $0.020 per question</title></circle><circle cx="150.3" cy="218.0" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 25% · Gemini 1.5 Pro · Feb 15, 2024 · $0.0019 per question</title></circle><circle cx="187.1" cy="244.3" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 25% · WizardLM-2 8x22B · Apr 15, 2024 · $0.00062 per question</title></circle><circle cx="248.0" cy="269.6" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 25% · Llama 3.1-70B · Jul 23, 2024 · $0.00021 per question</title></circle><circle cx="286.8" cy="278.1" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 25% · Gemini 1.5 Flash · Sep 24, 2024 · $0.00015 per question</title></circle><circle cx="335.4" cy="284.9" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 25% · Phi-4 · Dec 12, 2024 · $0.00011 per question</title></circle><circle cx="362.4" cy="289.4" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 25% · Mistral Small 3 · Jan 25, 2025 · $0.000089 per question</title></circle><circle cx="480.5" cy="290.4" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 25% · gpt-oss-20b (low) · Aug 5, 2025 · $0.000085 per question</title></circle>
-    <path d="M366.1,101.3 H398.7 V129.3 H443.0 V174.0 H553.1 V182.9 H598.6 V187.9 H605.9 V215.3 H665.0 V228.9 H688.3 V253.9 H734.5" fill="none" stroke="#2F5F7A" stroke-width="2.4" stroke-linejoin="round"/><circle cx="366.1" cy="101.3" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 75% · o3 (high) · Jan 31, 2025 · $0.299 per question</title></circle><circle cx="398.7" cy="129.3" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 75% · Gemini 2.5 Pro (Jun 2025) · Mar 25, 2025 · $0.089 per question</title></circle><circle cx="443.0" cy="174.0" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 75% · Gemini 2.5 Pro (Jun 2025) · Jun 5, 2025 · $0.013 per question</title></circle><circle cx="553.1" cy="182.9" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 75% · DeepSeek-V3.2 · Dec 1, 2025 · $0.0088 per question</title></circle><circle cx="598.6" cy="187.9" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 75% · Qwen3.5 397B-A17B · Feb 13, 2026 · $0.0071 per question</title></circle><circle cx="605.9" cy="215.3" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 75% · Qwen 3.5 Flash (hosted 35B-A3B) · Feb 25, 2026 · $0.0022 per question</title></circle><circle cx="665.0" cy="228.9" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 75% · MiniMax-M3 · Jun 1, 2026 · $0.0012 per question</title></circle><circle cx="688.3" cy="253.9" r="2.6" fill="#2F5F7A"><title>GPQA Diamond · 75% · GPT-5.6 Luna (low) · Jul 9, 2026 · $0.00041 per question</title></circle>
-    <g font-family="Space Grotesk, sans-serif" font-size="11.5"><rect x="82" y="26" width="14" height="3" fill="#2F5F7A"/><text x="102" y="31" fill="#1A1A1A">GPQA Diamond</text><rect x="82" y="44" width="14" height="3" fill="#B88A2B"/><text x="102" y="49" fill="#1A1A1A">FrontierMath 1–3</text><rect x="82" y="62" width="14" height="3" fill="#6A6A68"/><text x="102" y="67" fill="#1A1A1A">AIME (OTIS Mock)</text><rect x="82" y="80" width="14" height="3" fill="#8A5A44"/><text x="102" y="85" fill="#1A1A1A">Chess Puzzles</text><text x="82" y="103" fill="#4A4A4A">solid 75% · dashed 25%</text></g>
+    <path d="M279.4,169.8 H326.7 V186.7 H359.3 V231.1 H369.2 V245.0 H480.5 V267.2 H734.5" fill="none" stroke="#3E5C9A" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><circle cx="279.4" cy="169.8" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 25% · o1-mini (medium) · Sep 12, 2024 · $0.016 per question</title></circle><circle cx="326.7" cy="186.7" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 25% · QwQ-32B · Nov 28, 2024 · $0.0075 per question</title></circle><circle cx="359.3" cy="231.1" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 25% · DeepSeek-R1-Distill-Qwen-14B · Jan 20, 2025 · $0.0011 per question</title></circle><circle cx="369.2" cy="245.0" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 25% · Gemini 2.0 Flash · Feb 5, 2025 · $0.00060 per question</title></circle><circle cx="480.5" cy="267.2" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 25% · gpt-oss-20b (low) · Aug 5, 2025 · $0.00023 per question</title></circle>
+    <path d="M366.1,139.7 H407.9 V179.6 H480.5 V206.7 H628.1 V218.0 H699.4 V241.8 H734.5" fill="none" stroke="#3E5C9A" stroke-width="2.4" stroke-linejoin="round"/><circle cx="366.1" cy="139.7" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 75% · o3-mini (high) · Jan 31, 2025 · $0.057 per question</title></circle><circle cx="407.9" cy="179.6" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 75% · Grok-3 mini (high) · Apr 9, 2025 · $0.010 per question</title></circle><circle cx="480.5" cy="206.7" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 75% · gpt-oss-120b (high) · Aug 5, 2025 · $0.0032 per question</title></circle><circle cx="628.1" cy="218.0" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 75% · Gemma 4 26B A4B (minimal) · Apr 2, 2026 · $0.0019 per question</title></circle><circle cx="699.4" cy="241.8" r="2.6" fill="#3E5C9A"><title>AIME (OTIS Mock) · 75% · Qwen3.7 Flash · Jul 27, 2026 · $0.00069 per question</title></circle>
+    <path d="M366.1,134.6 H481.7 V172.7 H609.6 V240.8 H734.5" fill="none" stroke="#6B5B2E" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><circle cx="366.1" cy="134.6" r="2.6" fill="#6B5B2E"><title>Chess Puzzles · 25% · o3 (low) · Jan 31, 2025 · $0.071 per question</title></circle><circle cx="481.7" cy="172.7" r="2.6" fill="#6B5B2E"><title>Chess Puzzles · 25% · GPT-5 nano (high) · Aug 7, 2025 · $0.014 per question</title></circle><circle cx="609.6" cy="240.8" r="2.6" fill="#6B5B2E"><title>Chess Puzzles · 25% · Gemini 3.1 Flash-Lite (low) · Mar 3, 2026 · $0.00073 per question</title></circle>
+    <path d="M366.1,87.0 H412.2 V120.7 H481.7 V127.0 H598.6 V128.5 H601.0 V132.1 H618.2 V133.6 H648.4 V136.0 H665.6 V144.5 H688.3 V224.4 H734.5" fill="none" stroke="#B4380C" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><circle cx="366.1" cy="87.0" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 25% · o3 (medium) · Jan 31, 2025 · $0.553 per question</title></circle><circle cx="412.2" cy="120.7" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 25% · o4-mini (medium) · Apr 16, 2025 · $0.129 per question</title></circle><circle cx="481.7" cy="127.0" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 25% · GPT-5 mini (high) · Aug 7, 2025 · $0.099 per question</title></circle><circle cx="598.6" cy="128.5" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 25% · Qwen3.5 397B-A17B · Feb 13, 2026 · $0.092 per question</title></circle><circle cx="601.0" cy="132.1" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 25% · Grok 4.20 · Feb 17, 2026 · $0.079 per question</title></circle><circle cx="618.2" cy="133.6" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 25% · GPT-5.4 Nano (high) · Mar 17, 2026 · $0.074 per question</title></circle><circle cx="648.4" cy="136.0" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 25% · GPT-5.5 Instant · May 5, 2026 · $0.067 per question</title></circle><circle cx="665.6" cy="144.5" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 25% · Qwen3.7-Plus · Jun 2, 2026 · $0.046 per question</title></circle><circle cx="688.3" cy="224.4" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 25% · GPT-5.6 Luna · Jul 9, 2026 · $0.0015 per question</title></circle>
+    <path d="M610.9,55.6 H688.3 V108.5 H734.5" fill="none" stroke="#B4380C" stroke-width="2.4" stroke-linejoin="round"/><circle cx="610.9" cy="55.6" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 75% · GPT-5.4 (xhigh) · Mar 5, 2026 · $2.15 per question</title></circle><circle cx="688.3" cy="108.5" r="2.6" fill="#B4380C"><title>FrontierMath, tiers 1–3 · 75% · GPT-5.6 Luna (max) · Jul 9, 2026 · $0.219 per question</title></circle>
+    <path d="M88.1,164.4 H150.3 V218.0 H187.1 V244.3 H248.0 V269.6 H286.8 V278.1 H335.4 V284.9 H362.4 V289.4 H480.5 V290.4 H734.5" fill="none" stroke="#0B6E4F" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/><circle cx="88.1" cy="164.4" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 25% · GPT-4 Turbo (Nov 2023) · Nov 6, 2023 · $0.020 per question</title></circle><circle cx="150.3" cy="218.0" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 25% · Gemini 1.5 Pro · Feb 15, 2024 · $0.0019 per question</title></circle><circle cx="187.1" cy="244.3" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 25% · WizardLM-2 8x22B · Apr 15, 2024 · $0.00062 per question</title></circle><circle cx="248.0" cy="269.6" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 25% · Llama 3.1-70B · Jul 23, 2024 · $0.00021 per question</title></circle><circle cx="286.8" cy="278.1" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 25% · Gemini 1.5 Flash · Sep 24, 2024 · $0.00015 per question</title></circle><circle cx="335.4" cy="284.9" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 25% · Phi-4 · Dec 12, 2024 · $0.00011 per question</title></circle><circle cx="362.4" cy="289.4" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 25% · Mistral Small 3 · Jan 25, 2025 · $0.000089 per question</title></circle><circle cx="480.5" cy="290.4" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 25% · gpt-oss-20b (low) · Aug 5, 2025 · $0.000085 per question</title></circle>
+    <path d="M366.1,101.3 H398.7 V129.3 H443.0 V174.0 H553.1 V182.9 H598.6 V187.9 H605.9 V215.3 H665.0 V228.9 H688.3 V253.9 H734.5" fill="none" stroke="#0B6E4F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="366.1" cy="101.3" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 75% · o3 (high) · Jan 31, 2025 · $0.299 per question</title></circle><circle cx="398.7" cy="129.3" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 75% · Gemini 2.5 Pro (Jun 2025) · Mar 25, 2025 · $0.089 per question</title></circle><circle cx="443.0" cy="174.0" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 75% · Gemini 2.5 Pro (Jun 2025) · Jun 5, 2025 · $0.013 per question</title></circle><circle cx="553.1" cy="182.9" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 75% · DeepSeek-V3.2 · Dec 1, 2025 · $0.0088 per question</title></circle><circle cx="598.6" cy="187.9" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 75% · Qwen3.5 397B-A17B · Feb 13, 2026 · $0.0071 per question</title></circle><circle cx="605.9" cy="215.3" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 75% · Qwen 3.5 Flash (hosted 35B-A3B) · Feb 25, 2026 · $0.0022 per question</title></circle><circle cx="665.0" cy="228.9" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 75% · MiniMax-M3 · Jun 1, 2026 · $0.0012 per question</title></circle><circle cx="688.3" cy="253.9" r="2.6" fill="#0B6E4F"><title>GPQA Diamond · 75% · GPT-5.6 Luna (low) · Jul 9, 2026 · $0.00041 per question</title></circle>
+    <g font-family="Space Grotesk, sans-serif" font-size="11.5"><rect x="82" y="26" width="14" height="3" fill="#0B6E4F"/><text x="102" y="31" fill="#1A1A1A">GPQA Diamond</text><rect x="82" y="44" width="14" height="3" fill="#B4380C"/><text x="102" y="49" fill="#1A1A1A">FrontierMath 1–3</text><rect x="82" y="62" width="14" height="3" fill="#3E5C9A"/><text x="102" y="67" fill="#1A1A1A">AIME (OTIS Mock)</text><rect x="82" y="80" width="14" height="3" fill="#6B5B2E"/><text x="102" y="85" fill="#1A1A1A">Chess Puzzles</text><text x="82" y="103" fill="#4A4A4A">solid 75% · dashed 25%</text></g>
   </svg>
-      <figcaption>Cheapest cost per question to reach 25% (dashed) and 75% (solid) performance · log scale · each dot is a new record · Source: Emberson &amp; Roodman (2026), Epoch AI, CC BY 4.0</figcaption>
+      <figcaption>Cheapest cost per question to reach 25% (dashed) and 75% (solid) performance, log scale. Each dot is a new low. Source: Emberson &amp; Roodman, <a href="https://epoch.ai/publications/the-plunging-price-of-thought">“The plunging price of thought”</a>, Epoch AI, 22 Sep 2026, CC BY 4.0.</figcaption>
     </figure>
-    <div class="di-prose">
-      <h2>How to read it</h2>
-      <p>Each line follows one benchmark at one performance level. A dot appears when a model reaches that level more cheaply than any model before it; the line steps down and holds until the next record. Performance level is Epoch AI's definition: the share of the way from chance to a perfect score. On a four-way multiple-choice test, 75% means a raw score of 81.25%. Costs are average US dollars per question, as Epoch AI published them; we do not adjust them.</p>
-      <p>Example: on GPQA Diamond (PhD-level science questions), o3 reached the 75% level on Jan 31, 2025 at about $0.299 per question. On Jul 9, 2026, GPT-5.6 Luna (low) matched it for $0.00041. Epoch AI calls that “a 725-fold drop in the price of thought in under 18 months.”</p>
-    </div>
-    <h2>First record vs latest record</h2>
+    <div class="note-box"><strong>Not part of the index.</strong> It is about three years long and prices a test score, not a physical unit like a kilowatt-hour, so it sits beside the 1990-based index and does not move it.</div>
+    <details class="more"><summary>How to read the chart</summary><div class="body di-prose">
+      <p>Each line follows one benchmark at one performance level. A dot appears when a model reaches that level more cheaply than any model before it. Performance level is Epoch AI's definition: the share of the way from chance to a perfect score (on four-way multiple choice, 75% means a raw score of 81.25%). Costs are average US dollars per question as published, not inflation-adjusted.</p>
+      <p>Example: on GPQA Diamond (PhD-level science), o3 reached 75% on Jan 31, 2025 at about $0.299 per question. On Jul 9, 2026, GPT-5.6 Luna (low) matched it for $0.00041. Epoch AI calls that “a 725-fold drop in the price of thought in under 18 months.”</p>
+    </div></details>
+    <details class="more"><summary>First record vs latest, by benchmark</summary><div class="body tablewrap">
     <table class="di">
       <caption>Cost per question at a fixed performance level · Epoch AI Figure 2 data</caption>
       <thead><tr><th>Benchmark</th><th>Level</th><th>First record</th><th>Cost</th><th>Latest record</th><th>Cost</th><th>Drop</th></tr></thead>
@@ -198,10 +278,11 @@
       <tr><td>GPQA Diamond</td><td>75%</td><td>o3 (high)<br><span style="color:#9A9A98">Jan 31, 2025</span></td><td>$0.299</td><td>GPT-5.6 Luna (low)<br><span style="color:#9A9A98">Jul 9, 2026</span></td><td>$0.00041</td><td>726×</td></tr>
       </tbody>
     </table>
-    <div class="di-prose"><p>Drops are first record ÷ latest record over different spans, so they are not comparable rates. For rates, see the next table.</p></div>
-    <h2>How fast, benchmark by benchmark</h2>
+    <p class="src">Drops cover different spans, so they are not comparable rates.</p>
+    </div></details>
+    <details class="more"><summary>Decline rate per benchmark</summary><div class="body tablewrap">
     <table class="di">
-      <caption>Model-free decline rate read off the record staircase · Epoch AI's five primary benchmarks</caption>
+      <caption>Model-free rate read off the record staircase · Epoch AI's five primary benchmarks</caption>
       <thead><tr><th>Benchmark</th><th>Per quarter</th><th>Implied per year</th></tr></thead>
       <tbody>
       <tr><td>AIME (OTIS Mock)</td><td>47.1%</td><td>12.8×</td></tr>
@@ -211,10 +292,11 @@
       <tr><td>Mystery Game Puzzles</td><td>44.0%</td><td>10.2×</td></tr>
       </tbody>
     </table>
-    <div class="di-prose"><p>These are Epoch AI's model-free check. Their headline 47% per quarter comes from fitted models across the same five benchmarks, so it differs slightly from any single row. The yearly multiple is our arithmetic: (1 ÷ (1 − quarterly rate))⁴.</p></div>
-    <h2>Against other technologies</h2>
+    <p class="src">Epoch AI's headline 47% per quarter comes from fitted models across these five benchmarks. Yearly multiple = (1 ÷ (1 − quarterly rate))⁴.</p>
+    </div></details>
+    <details class="more"><summary>Against other technologies</summary><div class="body tablewrap">
     <table class="di">
-      <caption>Average price decline, compounded per quarter, after inflation adjustment · Epoch AI Figure 1</caption>
+      <caption>Average price decline per quarter, inflation-adjusted · Epoch AI Figure 1</caption>
       <thead><tr><th>Technology</th><th>Period</th><th>Unit</th><th>Per quarter</th><th>Per year</th></tr></thead>
       <tbody>
       <tr><td>Electricity</td><td>1892–1973</td><td>$/watt-hour</td><td>1.2%</td><td>1.05x</td></tr>
@@ -225,35 +307,26 @@
       <tr><td>LLM inference</td><td>2023–26</td><td>$, given benchmark score</td><td>47.0%</td><td>12.67x</td></tr>
       </tbody>
     </table>
-    <div class="di-prose">
-      <h2>Caveats, from the source</h2>
+    </div></details>
+    <details class="more"><summary>Caveats from the source</summary><div class="body di-prose">
       <ul>
-        <li><strong>Benchmarks are not work.</strong> Models may be trained for known tests (“benchmaxxing”), so benchmark gains can run ahead of real-world usefulness.</li>
-        <li><strong>Nobody pays the frontier price.</strong> The curve follows the single cheapest capable model; real users switch models less often and save less.</li>
-        <li><strong>Short and noisy.</strong> About three years of data, not every model on every benchmark.</li>
+        <li><strong>Benchmarks are not work.</strong> Models may be tuned for known tests, so scores can run ahead of real-world usefulness.</li>
+        <li><strong>Nobody pays the frontier price.</strong> The curve follows the single cheapest capable model.</li>
+        <li><strong>Short and noisy.</strong> About three years of data; not every model on every benchmark.</li>
         <li><strong>An ambiguous price.</strong> In Epoch AI's words, the “price of thought” is more ambiguous than the price of electricity.</li>
       </ul>
-      <p>The essay <a href="/stories/the-price-of-thought.html">“The price of thought is falling 13× a year. The price of living isn't.”</a> puts this curve next to the index and consumer prices.</p>
-      <h2>Data, licence, attribution</h2>
-      <p>Source: Luke Emberson and David Roodman (2026), <a href="https://epoch.ai/publications/the-plunging-price-of-thought">“The plunging price of thought”</a>, Epoch AI. Data from <a href="https://github.com/droodman/inference-cost">github.com/droodman/inference-cost</a> at commit <code>9163c17</code>, retrieved Dec 6, 2026. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Epoch AI states its work is “free to use, distribute, and reproduce provided the source and authors are credited.” Changes: columns renamed, one file re-encoded to UTF-8, summaries derived; no source values altered.</p>
-      <p>Raw upstream files, processed CSVs and a manifest with checksums are in <a href="https://github.com/deflation-index/deflation-index/tree/main/data/companion/ai-price-of-capability">the repository</a>. This page is static and loads no data at runtime.</p>
-    </div>
+    </div></details>
+    <details class="more"><summary>Data, licence, attribution</summary><div class="body di-prose">
+      <p>Luke Emberson and David Roodman (2026), <a href="https://epoch.ai/publications/the-plunging-price-of-thought">“The plunging price of thought”</a>, Epoch AI. Data: <a href="https://github.com/droodman/inference-cost">github.com/droodman/inference-cost</a>, commit <code>9163c17</code>, retrieved Dec 6, 2026. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: columns renamed, one file re-encoded to UTF-8, summaries derived; no source values altered.</p>
+      <p>Raw files, processed CSVs and a manifest with checksums: <a href="https://github.com/deflation-index/deflation-index/tree/main/data/companion/ai-price-of-capability">in the repository</a>.</p>
+    </div></details>
   </article>
-  <footer class="essays">
-    <div class="label">More from the Deflation Index</div>
-    <ul>
-      <li><a href="/method.html">How the index is built</a></li>
-      <li><a href="/sectors/">The four sectors</a></li>
-      <li><a href="/stories/the-price-of-thought.html">The price of thought is falling 13× a year. The price of living isn't.</a></li>
-      <li><a href="/stories/what-is-deflation-index.html">What the Deflation Index actually measures.</a></li>
-      <li><a href="/stories/the-abundance-gap.html">The Abundance Gap: tech savings, minus inflation.</a></li>
-      <li><a href="/stories/the-honest-index.html">We audited our own index. The headline was too small.</a></li>
-      <li><a href="/ai-price-of-capability.html">AI price of capability (companion series)</a></li>
-      <li><a href="/#/explore">Explore the data</a></li>
-      <li><a href="https://github.com/deflation-index/deflation-index">Data, methodology &amp; code (GitHub)</a></li>
-    </ul>
-    <div class="meta">CC BY 4.0 · Free. Open. Argue with it.</div>
-  </footer>
 </main>
+<footer class="foot"><div class="in">
+  <div class="fb">The Deflation Index</div>
+  <div>What a dollar buys in technology, 1990–2025. Not a cost-of-living measure.</div>
+  <ul><li><a href="/method.html">How it's built</a></li><li><a href="/sectors/">Sectors</a></li><li><a href="/ai-price-of-capability.html">AI price of capability</a></li><li><a href="/explore.html">Explore the data</a></li><li><a href="https://github.com/deflation-index/deflation-index/tree/main/data">Data downloads</a></li><li><a href="https://github.com/deflation-index/deflation-index/blob/main/docs/reference/API.md">API</a></li><li><a href="https://github.com/deflation-index/deflation-index/blob/main/docs/operations/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/deflation-index/deflation-index">Source (GitHub)</a></li><li><a href="https://deflationindex.substack.com">Newsletter</a></li><li><a href="mailto:info@deflationindex.com">info@deflationindex.com</a></li></ul>
+  <div class="small">v4.1.0 · Data through 2025 · Maintained independently · Data and docs CC BY 4.0, code MIT</div>
+</div></footer>
 </body>
 </html>
