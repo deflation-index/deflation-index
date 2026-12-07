@@ -231,7 +231,7 @@ function ExploreV2({ T }) {
       <div style={{maxWidth:1100, margin:'0 auto'}}>
         <RevealP>
           <div style={{marginBottom:'2rem'}}>
-            <h1 style={{fontFamily:T.font, fontSize:'clamp(2.2rem,5vw,3.4rem)', fontWeight:400, letterSpacing:'-.02em', margin:0}}>Compare any two years</h1>
+            <h1 style={{fontFamily:T.font, fontSize:'clamp(2.2rem,5vw,3.4rem)', fontWeight:700, letterSpacing:'-.02em', margin:0}}>Compare any two years</h1>
             <p style={{color:T.inkSoft, fontSize:'1.05rem', maxWidth:'52ch', marginTop:'.6rem'}}>Pick two years and see what a hundred dollars bought in each, across every series.</p>
           </div>
         </RevealP>

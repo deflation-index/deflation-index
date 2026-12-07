@@ -612,7 +612,7 @@ function ExploreV2({
     style: {
       fontFamily: T.font,
       fontSize: 'clamp(2.2rem,5vw,3.4rem)',
-      fontWeight: 400,
+      fontWeight: 700,
       letterSpacing: '-.02em',
       margin: 0
     }
