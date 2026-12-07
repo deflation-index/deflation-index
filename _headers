@@ -68,6 +68,10 @@
   Cache-Control: public, max-age=0, must-revalidate
 /ai-price-of-capability.html
   Cache-Control: public, max-age=0, must-revalidate
+/legal
+  Cache-Control: public, max-age=0, must-revalidate
+/legal.html
+  Cache-Control: public, max-age=0, must-revalidate
 /404
   Cache-Control: public, max-age=0, must-revalidate
 /404.html

@@ -73,6 +73,17 @@ check('essays deleted', !exists('stories') && !exists('data/stories'));
 for (const slug of ['the-price-of-thought', 'what-is-deflation-index', 'the-abundance-gap', 'the-honest-index']) {
   check(`redirect: /stories/${slug}`, redirects.includes(`/stories/${slug}.html `) && redirects.includes(`/stories/${slug} `));
 }
+{
+  const DISC = 'For informational purposes only. Not financial or investment advice. Data provided as is, without warranty.';
+  const pages = ['index.html', 'method.html', 'explore.html', '404.html', 'ai-price-of-capability.html', 'legal.html',
+    'sectors/index.html', ...DI.sectors.map(s => `sectors/${s.id}.html`)];
+  for (const f of pages) check(`footer disclaimer + /legal link: ${f}`, read(f).includes(DISC) && read(f).includes('href="/legal"'));
+  const lg = read('legal.html');
+  check('legal page covers advice, warranty, liability, credits, licence, privacy, contact',
+    /financial, investment or tax advice/.test(lg) && /as is, without warranty/.test(lg) && /not liable/.test(lg) &&
+    /Epoch AI/.test(lg) && /Bureau of Labor Statistics/.test(lg) && /CC BY 4\.0/.test(lg) && /sets no cookies/.test(lg) && /info@deflationindex\.com/.test(lg));
+  check('sitemap lists /legal', read('sitemap.xml').includes('https://deflationindex.com/legal<'));
+}
 check('sitemap has no stories', !read('sitemap.xml').includes('/stories'));
 check('old /data/api/ paths redirect to api_legacy_v3.0', /\/data\/api\/\*\s+\/data\/api_legacy_v3.0\/:splat\s+301/.test(read('_redirects')));
 
@@ -90,7 +101,7 @@ const walk = (dir, acc = []) => {
   return acc;
 };
 const served = [
-  'index.html', 'method.html', 'explore.html', '404.html', 'ai-price-of-capability.html',
+  'index.html', 'method.html', 'explore.html', '404.html', 'ai-price-of-capability.html', 'legal.html',
   'src/data.js', 'src/app.jsx', 'src/abundance-v2-pages.jsx', 'src/abundance-v2.jsx', 'src/DIChart.jsx',
   ...['DIChart', 'abundance-v2', 'abundance-v2-pages', 'app'].map(f => `dist/${f}.js`),
   ...walk('sectors').filter(f => f.endsWith('.html')),
