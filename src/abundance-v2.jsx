@@ -171,7 +171,7 @@ function Dateline({ T, parts = ['Early read', '2025 data'] }) {
   return (
     <span style={{
       display:'inline-block',
-      fontFamily:T.mono, fontSize:'.72rem',
+      fontFamily:T.mono, fontSize:'var(--fs-label)',
       letterSpacing:'.12em', textTransform:'uppercase',
       color:T.inkMute, fontWeight:500, lineHeight:1.4,
     }}>
@@ -207,10 +207,10 @@ function NewsletterForm({ T }) {
           type="email" placeholder="you@domain.com" value={email}
           aria-label="Email address" aria-invalid={invalid}
           onChange={(e)=>{ setEmail(e.target.value); if (invalid) setInvalid(false); }}
-          style={{flex:1, padding:'.85rem 1rem', border:`1px solid ${invalid ? T.accent : T.line}`, borderRadius:999, background:T.bg, fontFamily:T.sans, fontSize:'.95rem', outline:'none', color:T.ink}}/>
-        <button type="submit" className="di-tap" style={{padding:'.85rem 1.4rem', background:T.ink, color:T.bg, border:'none', borderRadius:999, fontFamily:T.sans, fontWeight:500, cursor:'pointer'}}>Subscribe</button>
+          style={{flex:1, padding:'.85rem 1rem', border:`1px solid ${invalid ? T.accent : T.line}`, borderRadius:999, background:T.bg, fontFamily:T.sans, fontSize:'var(--fs-body)', outline:'none', color:T.ink}}/>
+        <button type="submit" className="di-tap" style={{padding:'.85rem 1.4rem', background:T.ink, color:'#F3F1EC', border:'none', borderRadius:999, fontFamily:T.sans, fontWeight:500, cursor:'pointer'}}>Subscribe</button>
       </div>
-      <div style={{fontFamily:T.mono, fontSize:'.7rem', color: invalid ? T.accent : T.inkMute, marginTop:'.6rem', letterSpacing:'.04em'}}>
+      <div style={{fontFamily:T.mono, fontSize:'var(--fs-label)', color: invalid ? T.accent : T.inkMute, marginTop:'.6rem', letterSpacing:'.04em'}}>
         {invalid ? 'That doesn’t look like an email address.' : 'Delivered via Substack. Unsubscribe anytime.'}
       </div>
     </form>
@@ -240,7 +240,7 @@ function NavV2({ route, nav, T, mobile=false }) {
           <a key={k} href={href(k)} onClick={go(k)} className="di-tap" style={{
             border:'none', background:'transparent', color:page===k?T.accent:T.inkMute,
             textDecoration:'none',
-            fontFamily:T.sans, fontSize:'.7rem', fontWeight:600,
+            fontFamily:T.sans, fontSize:'var(--fs-label)', fontWeight:600,
             display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:3,
             padding:'.4rem .25rem', cursor:'pointer', flex:'1 1 0', minWidth:0
           }}>
@@ -258,7 +258,7 @@ function NavV2({ route, nav, T, mobile=false }) {
   return (
     <nav style={{position:'sticky', top:0, zIndex:50, background:'rgba(255,255,255,0.92)', backdropFilter:'blur(12px) saturate(160%)', borderBottom:`1px solid ${T.line}`}}>
       <div style={{maxWidth:1200, margin:'0 auto', padding:'.85rem 1.25rem', display:'flex', justifyContent:'space-between', alignItems:'center', gap:'1rem'}}>
-        <a href="/" style={{display:'flex', alignItems:'center', gap:'.55rem', textDecoration:'none', color:T.ink, fontFamily:T.font, fontWeight:500, fontSize:'clamp(1rem, 3.5vw, 1.18rem)', minWidth:0}}>
+        <a href="/" style={{display:'flex', alignItems:'center', gap:'.55rem', textDecoration:'none', color:T.ink, fontFamily:T.font, fontWeight:500, fontSize:'var(--fs-h1)', minWidth:0}}>
           <img src="/assets/logo/di_logo_no_border.svg" alt="" style={{height:32, width:32, display:'block', borderRadius:6, flexShrink:0}}/>
           <span style={{whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis'}}>The Deflation Index</span>
         </a>
@@ -266,7 +266,7 @@ function NavV2({ route, nav, T, mobile=false }) {
           <div style={{display:'flex', gap:'.3rem', background:T.bgAlt, padding:4, borderRadius:999}}>
             {L.map(([k,lbl]) => (
               <a key={k} href={href(k)} onClick={go(k)}
-                 style={{textDecoration:'none', fontFamily:T.sans, fontSize:'.85rem', padding:'.45rem .85rem', borderRadius:999, background:page===k?T.ink:'transparent', color:page===k?T.bg:T.inkSoft, fontWeight:500}}>{lbl}</a>
+                 style={{textDecoration:'none', fontFamily:T.sans, fontSize:'var(--fs-small)', padding:'.45rem .85rem', borderRadius:999, background:page===k?T.ink:'transparent', color:page===k?'#F3F1EC':T.inkSoft, fontWeight:500}}>{lbl}</a>
             ))}
           </div>
         </div>
@@ -339,23 +339,23 @@ function ThenNowV2({ entry, T, onClick }) {
     onMouseEnter={e=>{ e.currentTarget.style.borderColor=T.accent; }}
     onMouseLeave={e=>{ e.currentTarget.style.borderColor=T.line; }}>
       <div style={{marginBottom:'.7rem', lineHeight:1}}><DollarIcon id={entry.id} T={T}/></div>
-      <div style={{fontFamily:T.font, fontSize:'1.4rem', fontWeight:500, letterSpacing:'-.005em', marginBottom:'1rem'}}>{entry.label}</div>
+      <div style={{fontFamily:T.font, fontSize:'var(--fs-h3)', fontWeight:500, letterSpacing:'-.005em', marginBottom:'1rem'}}>{entry.label}</div>
       <div style={{display:'grid', gridTemplateColumns:'1fr auto 1fr', gap:'.6rem', alignItems:'center'}}>
         <div>
-          <div style={{fontFamily:T.mono, fontSize:'.66rem', letterSpacing:'.1em', textTransform:'uppercase', color:T.inkMute}}>{entry.baseYear || 1990}</div>
-          <div style={{fontFamily:T.font, fontSize:'1.5rem', fontWeight:500, color:T.inkSoft, marginTop:'.15rem'}}>{compact(entry.then)} <span style={{fontSize:'.85rem', color:T.inkMute}}>{entry.unit}</span></div>
+          <div style={{fontFamily:T.mono, fontSize:'var(--fs-label)', letterSpacing:'.1em', textTransform:'uppercase', color:T.inkMute}}>{entry.baseYear || 1990}</div>
+          <div style={{fontFamily:T.font, fontSize:'var(--fs-h3)', fontWeight:500, color:T.inkSoft, marginTop:'.15rem'}}>{compact(entry.then)} <span style={{fontSize:'var(--fs-small)', color:T.inkMute}}>{entry.unit}</span></div>
         </div>
-        <div style={{color:T.accent, fontSize:'1.2rem'}}>→</div>
+        <div style={{color:T.accent, fontSize:'var(--fs-h3)'}}>→</div>
         <div>
-          <div style={{fontFamily:T.mono, fontSize:'.66rem', letterSpacing:'.1em', textTransform:'uppercase', color:T.accent2}}>2025</div>
-          <div style={{fontFamily:T.font, fontSize:'1.5rem', fontWeight:600, color:T.accent2, marginTop:'.15rem'}}>{compact(entry.now)} <span style={{fontSize:'.85rem', color:T.inkMute}}>{entry.unit}</span></div>
+          <div style={{fontFamily:T.mono, fontSize:'var(--fs-label)', letterSpacing:'.1em', textTransform:'uppercase', color:T.accent2}}>2025</div>
+          <div style={{fontFamily:T.font, fontSize:'var(--fs-h3)', fontWeight:600, color:T.accent2, marginTop:'.15rem'}}>{compact(entry.now)} <span style={{fontSize:'var(--fs-small)', color:T.inkMute}}>{entry.unit}</span></div>
         </div>
       </div>
-      <div className="di-cols-1to2" style={{marginTop:'1rem', fontSize:'.85rem', color:T.inkMute, lineHeight:1.5, gap:'.5rem'}}>
+      <div className="di-cols-1to2" style={{marginTop:'1rem', fontSize:'var(--fs-small)', color:T.inkMute, lineHeight:1.5, gap:'.5rem'}}>
         <div>{entry.thenText}</div>
         <div style={{color:T.accent2}}>{entry.nowText}</div>
       </div>
-      <div style={{position:'absolute', top:18, right:18, background:T.bgDeep, color:T.bg, padding:'.3rem .8rem', borderRadius:999, fontFamily:T.mono, fontSize:'.7rem', fontWeight:700, letterSpacing:'.04em'}}>
+      <div style={{position:'absolute', top:18, right:18, background:T.bgDeep, color:T.bg, padding:'.3rem .8rem', borderRadius:999, fontFamily:T.mono, fontSize:'var(--fs-label)', fontWeight:700, letterSpacing:'.04em'}}>
         {(entry.id === 'computing' || entry.id === 'compute')
           ? 'varies'
           : '×' + compact(entry.now/entry.then)}

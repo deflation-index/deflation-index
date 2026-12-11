@@ -10,6 +10,14 @@ const DatelineP = window.AbundanceV2Dateline;
 const HEROES_P = window.AbundanceV2Heroes;
 const fmtP = (v, plus = true) => window.DI.formatPercent(v, plus);
 const compactP = n => window.DI.formatCompact(n);
+const fmtBuyP = n => {
+  const a = Math.abs(n);
+  if (a > 0 && a < 0.01) {
+    const dp = Math.min(10, Math.ceil(-Math.log10(a)) + 2);
+    return (n < 0 ? '\u2212' : '') + a.toFixed(dp).replace(/0+$/, '');
+  }
+  return compactP(n);
+};
 function SectorPageV2({
   id,
   T,
@@ -70,7 +78,7 @@ function SectorPageV2({
       background: 'transparent',
       border: 'none',
       fontFamily: T.mono,
-      fontSize: '.72rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       letterSpacing: '.08em',
       textTransform: 'uppercase',
@@ -81,7 +89,7 @@ function SectorPageV2({
   }, "\u2190 All sectors"), React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.74rem',
+      fontSize: 'var(--fs-label)',
       letterSpacing: '.12em',
       textTransform: 'uppercase',
       color: T.accent,
@@ -90,15 +98,15 @@ function SectorPageV2({
   }, "Sector \xB7 weight ", (sector.weight * 100).toFixed(1), "%"), React.createElement("h1", {
     style: {
       fontFamily: T.font,
-      fontSize: 'clamp(2.4rem,5vw,4rem)',
-      fontWeight: 400,
+      fontSize: 'var(--fs-h1)',
+      fontWeight: 700,
       letterSpacing: '-.02em',
       lineHeight: 1.05,
       margin: '0 0 1rem'
     }
   }, sector.name), React.createElement("p", {
     style: {
-      fontSize: '1.2rem',
+      fontSize: 'var(--fs-h3)',
       lineHeight: 1.55,
       color: T.inkSoft,
       marginBottom: '1.5rem',
@@ -113,7 +121,7 @@ function SectorPageV2({
       border: `1px solid ${T.line}`,
       borderRadius: 14,
       fontFamily: T.mono,
-      fontSize: '.78rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkSoft
     }
   }, React.createElement("span", {
@@ -164,7 +172,7 @@ function SectorPageV2({
   }, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       letterSpacing: '.1em',
       textTransform: 'uppercase',
@@ -200,7 +208,7 @@ function SectorPageV2({
   }, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       letterSpacing: '.1em',
       textTransform: 'uppercase',
@@ -209,7 +217,7 @@ function SectorPageV2({
   }, "Then \xB7 ", start), React.createElement("p", {
     style: {
       fontFamily: T.font,
-      fontSize: '1.4rem',
+      fontSize: 'var(--fs-h3)',
       fontWeight: 400,
       lineHeight: 1.35,
       margin: 0,
@@ -218,7 +226,7 @@ function SectorPageV2({
   }, sector.tangible.then), React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.8rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkSoft,
       marginTop: '.8rem'
     }
@@ -233,7 +241,7 @@ function SectorPageV2({
   }, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       color: T.accent2,
       letterSpacing: '.1em',
       textTransform: 'uppercase',
@@ -242,7 +250,7 @@ function SectorPageV2({
   }, "Now \xB7 2025"), React.createElement("p", {
     style: {
       fontFamily: T.font,
-      fontSize: '1.4rem',
+      fontSize: 'var(--fs-h3)',
       fontWeight: 400,
       lineHeight: 1.35,
       margin: 0,
@@ -251,7 +259,7 @@ function SectorPageV2({
   }, sector.tangible.now), React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.8rem',
+      fontSize: 'var(--fs-label)',
       color: T.accent2,
       marginTop: '.8rem'
     }
@@ -268,7 +276,7 @@ function SectorPageV2({
   }, React.createElement("h2", {
     style: {
       fontFamily: T.font,
-      fontSize: '2rem',
+      fontSize: 'var(--fs-h2)',
       fontWeight: 400,
       margin: 0,
       letterSpacing: '-.015em'
@@ -299,7 +307,7 @@ function SectorPageV2({
   }, React.createElement("h2", {
     style: {
       fontFamily: T.font,
-      fontSize: '2.4rem',
+      fontSize: 'var(--fs-h2)',
       fontWeight: 400,
       letterSpacing: '-.02em',
       margin: '0 0 2rem',
@@ -315,7 +323,7 @@ function SectorPageV2({
   }, React.createElement("div", null, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       letterSpacing: '.1em',
       textTransform: 'uppercase',
       color: 'rgba(255,255,255,.5)',
@@ -324,20 +332,20 @@ function SectorPageV2({
   }, start), React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: '2.4rem',
+      fontSize: 'var(--fs-h2)',
       fontWeight: 500,
       color: 'rgba(255,255,255,.7)'
     }
   }, sector.buysPer100.then)), React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: '2rem',
+      fontSize: 'var(--fs-h2)',
       color: T.accent
     }
   }, "\u2192"), React.createElement("div", null, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       letterSpacing: '.1em',
       textTransform: 'uppercase',
       color: T.accent2,
@@ -346,7 +354,7 @@ function SectorPageV2({
   }, "2025"), React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: '2.4rem',
+      fontSize: 'var(--fs-h2)',
       fontWeight: 600,
       color: T.accent2
     }
@@ -359,7 +367,7 @@ function SectorPageV2({
   }, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.72rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       letterSpacing: '.12em',
       textTransform: 'uppercase',
@@ -378,7 +386,7 @@ function SectorPageV2({
       background: T.bgAlt,
       borderRadius: 999,
       fontFamily: T.mono,
-      fontSize: '.78rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkSoft
     }
   }, src)))), React.createElement("section", {
@@ -414,7 +422,7 @@ function SectorPageV2({
   }, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       letterSpacing: '.1em',
       textTransform: 'uppercase'
@@ -422,13 +430,13 @@ function SectorPageV2({
   }, i === 0 ? '← Previous' : 'Next →'), React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: '1.5rem',
+      fontSize: 'var(--fs-h3)',
       fontWeight: 500,
       marginTop: '.3rem'
     }
   }, s.name), React.createElement("div", {
     style: {
-      fontSize: '.85rem',
+      fontSize: 'var(--fs-small)',
       color: T.inkSoft,
       marginTop: '.2rem'
     }
@@ -457,15 +465,15 @@ function SectorsIndexV2({
   }, React.createElement("h1", {
     style: {
       fontFamily: T.font,
-      fontSize: 'clamp(2.4rem,5vw,3.6rem)',
-      fontWeight: 400,
+      fontSize: 'var(--fs-h1)',
+      fontWeight: 700,
       letterSpacing: '-.02em',
       margin: 0
     }
   }, "The four series behind the index"), React.createElement("p", {
     style: {
       color: T.inkSoft,
-      fontSize: '1.1rem',
+      fontSize: 'var(--fs-body)',
       maxWidth: '52ch',
       marginTop: '.6rem'
     }
@@ -513,7 +521,7 @@ function SectorsIndexV2({
     }, React.createElement("div", null, React.createElement("div", {
       style: {
         fontFamily: T.mono,
-        fontSize: '.7rem',
+        fontSize: 'var(--fs-label)',
         color: T.accent,
         letterSpacing: '.1em',
         textTransform: 'uppercase',
@@ -522,7 +530,7 @@ function SectorsIndexV2({
     }, s.metric), React.createElement("div", {
       style: {
         fontFamily: T.font,
-        fontSize: '2rem',
+        fontSize: 'var(--fs-h2)',
         fontWeight: 500,
         letterSpacing: '-.01em',
         marginBottom: '.5rem'
@@ -530,7 +538,7 @@ function SectorsIndexV2({
     }, s.name), React.createElement("div", {
       style: {
         fontFamily: T.font,
-        fontSize: '2.2rem',
+        fontSize: 'var(--fs-h2)',
         fontWeight: 500,
         color: T.accent2,
         lineHeight: 1
@@ -538,7 +546,7 @@ function SectorsIndexV2({
     }, fmtP(s.drop, false)), React.createElement("div", {
       style: {
         fontFamily: T.mono,
-        fontSize: '.78rem',
+        fontSize: 'var(--fs-label)',
         color: T.inkMute,
         marginTop: '.4rem'
       }
@@ -571,14 +579,13 @@ function ExploreV2({
     diB = DIp.di[idxB];
   const isMobileE = window.AbundanceV2UseIsMobile ? window.AbundanceV2UseIsMobile() : false;
   const card = {
-    background: T.bg,
-    border: `2px solid ${T.line}`,
+    background: T.bgAlt,
     borderRadius: 18,
     padding: isMobileE ? '1.1rem' : '1.5rem'
   };
   const lbl = {
     fontFamily: T.mono,
-    fontSize: '.7rem',
+    fontSize: 'var(--fs-label)',
     color: T.inkMute,
     letterSpacing: '.1em',
     textTransform: 'uppercase',
@@ -603,15 +610,15 @@ function ExploreV2({
   }, React.createElement("h1", {
     style: {
       fontFamily: T.font,
-      fontSize: 'clamp(2.2rem,5vw,3.4rem)',
-      fontWeight: 400,
+      fontSize: 'var(--fs-h1)',
+      fontWeight: 700,
       letterSpacing: '-.02em',
       margin: 0
     }
   }, "Compare any two years"), React.createElement("p", {
     style: {
       color: T.inkSoft,
-      fontSize: '1.05rem',
+      fontSize: 'var(--fs-body)',
       maxWidth: '52ch',
       marginTop: '.6rem'
     }
@@ -648,7 +655,7 @@ function ExploreV2({
   }, React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: '2.2rem',
+      fontSize: 'var(--fs-h2)',
       fontWeight: 500,
       color: col,
       lineHeight: 1,
@@ -693,8 +700,7 @@ function ExploreV2({
       style: {
         padding: '1rem',
         background: T.bgAlt,
-        borderRadius: 12,
-        borderTop: `3px solid ${r.color}`
+        borderRadius: 12
       }
     }, React.createElement("div", {
       style: lbl
@@ -707,7 +713,7 @@ function ExploreV2({
     }, React.createElement("span", {
       style: {
         fontFamily: T.font,
-        fontSize: '1.1rem',
+        fontSize: 'var(--fs-body)',
         color: T.inkSoft
       }
     }, r.a.toFixed(r.a < 10 ? 2 : 0)), React.createElement("span", {
@@ -717,13 +723,13 @@ function ExploreV2({
     }, "\u2192"), React.createElement("span", {
       style: {
         fontFamily: T.font,
-        fontSize: '1.4rem',
+        fontSize: 'var(--fs-h3)',
         fontWeight: 500
       }
     }, r.b.toFixed(r.b < 10 ? 2 : 0))), React.createElement("div", {
       style: {
         fontFamily: T.mono,
-        fontSize: '.8rem',
+        fontSize: 'var(--fs-label)',
         color: pct < 0 ? T.accent2 : T.accent,
         marginTop: '.4rem'
       }
@@ -737,7 +743,7 @@ function ExploreV2({
   }, "Dollar calculator"), React.createElement("h3", {
     style: {
       fontFamily: T.font,
-      fontSize: '1.6rem',
+      fontSize: 'var(--fs-h3)',
       fontWeight: 400,
       margin: '0 0 1.2rem'
     }
@@ -774,7 +780,7 @@ function ExploreV2({
   }), React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.78rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       marginTop: '.4rem'
     }
@@ -791,20 +797,20 @@ function ExploreV2({
       padding: '.6rem 1rem',
       borderRadius: 999,
       fontFamily: T.sans,
-      fontSize: '.85rem',
+      fontSize: 'var(--fs-small)',
       fontWeight: 500,
       background: sectorId === s.id ? T.ink : 'transparent',
-      color: sectorId === s.id ? T.bg : T.ink,
+      color: sectorId === s.id ? '#F3F1EC' : T.ink,
       border: `1px solid ${sectorId === s.id ? T.ink : T.line}`,
       cursor: 'pointer'
     }
   }, s.name)))), React.createElement("div", {
     style: {
       display: 'grid',
-      gridTemplateColumns: '1fr auto 1fr',
-      gap: '1.5rem',
+      gridTemplateColumns: sector.id === 'computing' || isMobileE ? '1fr 1fr' : '1fr auto 1fr',
+      gap: isMobileE ? '1rem' : '1.5rem',
       alignItems: 'center',
-      padding: '2rem 1rem',
+      padding: isMobileE ? '1.5rem .75rem' : '2rem 1rem',
       background: T.bgAlt,
       borderRadius: 14
     }
@@ -817,29 +823,29 @@ function ExploreV2({
   }, yearA), React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: 'clamp(1.8rem,4vw,2.6rem)',
+      fontSize: 'var(--fs-stat)',
       fontWeight: 500,
-      color: T.inkSoft
+      color: T.inkSoft,
+      whiteSpace: 'nowrap'
     }
-  }, compactP(buyA)), React.createElement("div", {
+  }, fmtBuyP(buyA)), React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.78rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       marginTop: '.3rem'
     }
-  }, unit)), sector.id === 'computing' ? React.createElement("div", {
-    style: {
-      fontFamily: T.sans,
-      fontSize: '.95rem',
-      color: T.inkSoft,
+  }, unit)), sector.id !== 'computing' && React.createElement("div", {
+    style: isMobileE ? {
+      gridColumn: '1 / -1',
+      order: 1,
+      fontSize: 'var(--fs-h3)',
+      color: T.accent,
       textAlign: 'center',
-      maxWidth: '18ch',
-      lineHeight: 1.35
-    }
-  }, "about 530,000\xD7 on one chain-linked measure (range 310,000\u20131.4 million; see Known limits)") : React.createElement("div", {
-    style: {
-      fontSize: '2rem',
+      borderTop: `1px solid ${T.line}`,
+      paddingTop: '.7rem'
+    } : {
+      fontSize: 'var(--fs-h2)',
       color: T.accent
     }
   }, '×', compactP(buyB / buyA)), React.createElement("div", {
@@ -854,32 +860,45 @@ function ExploreV2({
   }, yearB), React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: 'clamp(1.8rem,4vw,2.6rem)',
+      fontSize: 'var(--fs-stat)',
       fontWeight: 600,
-      color: T.accent2
+      color: T.accent2,
+      whiteSpace: 'nowrap'
     }
-  }, compactP(buyB)), React.createElement("div", {
+  }, fmtBuyP(buyB)), React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.78rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       marginTop: '.3rem'
     }
-  }, unit)))))));
+  }, unit)), sector.id === 'computing' && React.createElement("div", {
+    style: {
+      gridColumn: '1 / -1',
+      fontFamily: T.sans,
+      fontSize: 'var(--fs-small)',
+      color: T.inkSoft,
+      textAlign: 'center',
+      lineHeight: 1.45,
+      borderTop: `1px solid ${T.line}`,
+      paddingTop: '.9rem',
+      marginTop: '.2rem'
+    }
+  }, "about 530,000\xD7 on one chain-linked measure (range 310,000\u20131.4 million; see Known limits)"))))));
 }
 function MethodV2({
   T
 }) {
   const sectionTitle = {
     fontFamily: T.font,
-    fontSize: '1.6rem',
+    fontSize: 'var(--fs-h3)',
     fontWeight: 500,
     letterSpacing: '-.01em',
     margin: '2rem 0 .8rem'
   };
   const para = {
     fontFamily: T.sans,
-    fontSize: '1rem',
+    fontSize: 'var(--fs-body)',
     color: T.inkSoft,
     lineHeight: 1.65,
     marginBottom: '1rem'
@@ -903,22 +922,22 @@ function MethodV2({
   }, React.createElement("h1", {
     style: {
       fontFamily: T.font,
-      fontSize: 'clamp(2.2rem,5vw,3.4rem)',
-      fontWeight: 400,
+      fontSize: 'var(--fs-h1)',
+      fontWeight: 700,
       letterSpacing: '-.02em',
       margin: 0
     }
   }, "How it's built"), React.createElement("p", {
     style: {
       color: T.inkSoft,
-      fontSize: '1.1rem',
+      fontSize: 'var(--fs-body)',
       maxWidth: '52ch',
       marginTop: '.6rem'
     }
   }, "The Deflation Index measures cost per unit of capability: what a dollar buys in compute, bandwidth, kilowatt-hours, and stored energy. It is not a cost-of-living measure. The distance between the two is the subject."), React.createElement("p", {
     style: {
       color: T.inkSoft,
-      fontSize: '1.1rem',
+      fontSize: 'var(--fs-body)',
       maxWidth: '52ch',
       marginTop: '.6rem'
     }
@@ -931,7 +950,7 @@ function MethodV2({
       padding: '1.4rem',
       borderRadius: 14,
       fontFamily: T.mono,
-      fontSize: '.85rem',
+      fontSize: 'var(--fs-small)',
       overflow: 'auto',
       lineHeight: 1.7,
       margin: '1rem 0 1.4rem'
@@ -955,7 +974,7 @@ slowest components. The arithmetic variant is published
 as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       ...para,
-      fontSize: '.92rem'
+      fontSize: 'var(--fs-small)'
     }
   }, "The weights balance GDP contribution, enabling effect, and deflationary force \u2014 and that third factor makes the index partly weighted by the thing it measures. We disclose and size that circularity in ", React.createElement("a", {
     href: "https://github.com/deflation-index/deflation-index/blob/main/docs/methodology/WEIGHT_JUSTIFICATION.md#a-circularity-in-the-weighting",
@@ -1040,7 +1059,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
   }, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       color: T.accent,
       letterSpacing: '.1em',
       textTransform: 'uppercase',
@@ -1050,7 +1069,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       margin: 0,
       paddingLeft: '1.2rem',
-      fontSize: '.92rem',
+      fontSize: 'var(--fs-small)',
       color: T.inkSoft,
       lineHeight: 1.7
     }
@@ -1065,7 +1084,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
   }, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       letterSpacing: '.1em',
       textTransform: 'uppercase',
@@ -1075,7 +1094,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     style: {
       margin: 0,
       paddingLeft: '1.2rem',
-      fontSize: '.92rem',
+      fontSize: 'var(--fs-small)',
       color: T.inkSoft,
       lineHeight: 1.7
     }
@@ -1124,7 +1143,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
     rel: "noopener",
     style: {
       fontFamily: T.mono,
-      fontSize: '.85rem',
+      fontSize: 'var(--fs-small)',
       color: T.inkSoft,
       textDecoration: 'none'
     },
@@ -1161,7 +1180,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
       textDecorationThickness: 1,
       textUnderlineOffset: '2px',
       fontFamily: T.mono,
-      fontSize: '.85rem'
+      fontSize: 'var(--fs-small)'
     }
   }, "\u2192 Why we measure inputs, not headline prices"))), React.createElement(RevealP, null, React.createElement("h2", {
     style: sectionTitle
@@ -1184,7 +1203,7 @@ as a sensitivity in data/v4/draft_output.json.`), React.createElement("p", {
       textDecorationThickness: 1,
       textUnderlineOffset: '2px',
       fontFamily: T.mono,
-      fontSize: '.85rem'
+      fontSize: 'var(--fs-small)'
     }
   }, "\u2192 Read the full audit")))));
 }
