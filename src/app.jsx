@@ -114,21 +114,21 @@ function App() {
           border:`1px solid ${T.line}`, fontFamily:T.sans
         }}>
           <div style={{padding:'1rem 1.1rem .7rem', borderBottom:`1px solid ${T.line}`, display:'flex', justifyContent:'space-between', alignItems:'center'}}>
-            <h2 style={{margin:0, fontFamily:T.font, fontWeight:500, fontSize:'1.05rem'}}>Tweaks</h2>
-            <span style={{fontFamily:T.mono, fontSize:'.65rem', color:T.inkMute, cursor:'pointer'}} onClick={()=>setEditMode(false)}>close ✕</span>
+            <h2 style={{margin:0, fontFamily:T.font, fontWeight:500, fontSize:'var(--fs-body)'}}>Tweaks</h2>
+            <span style={{fontFamily:T.mono, fontSize:'var(--fs-label)', color:T.inkMute, cursor:'pointer'}} onClick={()=>setEditMode(false)}>close ✕</span>
           </div>
           <div style={{padding:'.9rem 1.1rem 1.1rem'}}>
             <div style={{marginBottom:'.9rem'}}>
-              <label style={{fontFamily:T.mono, fontSize:'.66rem', color:T.inkMute, textTransform:'uppercase', letterSpacing:'.1em', marginBottom:'.45rem', display:'block'}}>Palette</label>
+              <label style={{fontFamily:T.mono, fontSize:'var(--fs-label)', color:T.inkMute, textTransform:'uppercase', letterSpacing:'.1em', marginBottom:'.45rem', display:'block'}}>Palette</label>
               <div style={{display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:4, padding:3, borderRadius:10, background:T.bgAlt}}>
                 {Object.keys(window.AbundanceV2Palettes).map(k=>{
                   const p = window.AbundanceV2Palettes[k];
                   return (
                     <button key={k} onClick={()=>setTweak('palette',k)} style={{
                       background: tw.palette===k ? T.ink : 'transparent',
-                      color: tw.palette===k ? T.bg : T.ink,
+                      color: tw.palette===k ? '#F3F1EC' : T.ink,
                       border:'none', padding:'.55rem .3rem', borderRadius:7, cursor:'pointer',
-                      fontFamily:T.font, fontSize:'.85rem', fontWeight:500, textTransform:'capitalize',
+                      fontFamily:T.font, fontSize:'var(--fs-small)', fontWeight:500, textTransform:'capitalize',
                       display:'flex', flexDirection:'column', alignItems:'center', gap:4
                     }}>
                       <span style={{display:'flex', gap:2}}>
@@ -142,27 +142,27 @@ function App() {
               </div>
             </div>
             <div style={{marginBottom:'.9rem'}}>
-              <label style={{fontFamily:T.mono, fontSize:'.66rem', color:T.inkMute, textTransform:'uppercase', letterSpacing:'.1em', marginBottom:'.45rem', display:'block'}}>Device</label>
+              <label style={{fontFamily:T.mono, fontSize:'var(--fs-label)', color:T.inkMute, textTransform:'uppercase', letterSpacing:'.1em', marginBottom:'.45rem', display:'block'}}>Device</label>
               <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:4, padding:3, borderRadius:10, background:T.bgAlt}}>
                 {[['desktop','Desktop'],['mobile','Mobile']].map(([k,v])=>(
                   <button key={k} onClick={()=>setTweak('device',k)} style={{
                     background: tw.device===k ? T.ink : 'transparent',
-                    color: tw.device===k ? T.bg : T.ink,
+                    color: tw.device===k ? '#F3F1EC' : T.ink,
                     border:'none', padding:'.55rem .3rem', borderRadius:7, cursor:'pointer',
-                    fontFamily:T.sans, fontSize:'.78rem', fontWeight:500
+                    fontFamily:T.sans, fontSize:'var(--fs-label)', fontWeight:500
                   }}>{v}</button>
                 ))}
               </div>
             </div>
             <div>
-              <label style={{fontFamily:T.mono, fontSize:'.66rem', color:T.inkMute, textTransform:'uppercase', letterSpacing:'.1em', marginBottom:'.45rem', display:'block'}}>Jump to</label>
+              <label style={{fontFamily:T.mono, fontSize:'var(--fs-label)', color:T.inkMute, textTransform:'uppercase', letterSpacing:'.1em', marginBottom:'.45rem', display:'block'}}>Jump to</label>
               <div style={{display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:4, padding:3, borderRadius:10, background:T.bgAlt}}>
                 {[['sectors','Sectors'],['explore','Explore'],['method','Method']].map(([k,v])=>(
                   <button key={k} onClick={()=>nav(k)} style={{
                     background: route.split('/')[0]===k ? T.ink : 'transparent',
-                    color: route.split('/')[0]===k ? T.bg : T.ink,
+                    color: route.split('/')[0]===k ? '#F3F1EC' : T.ink,
                     border:'none', padding:'.5rem .3rem', borderRadius:7, cursor:'pointer',
-                    fontFamily:T.sans, fontSize:'.78rem', fontWeight:500
+                    fontFamily:T.sans, fontSize:'var(--fs-label)', fontWeight:500
                   }}>{v}</button>
                 ))}
               </div>

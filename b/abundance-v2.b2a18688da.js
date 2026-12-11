@@ -430,7 +430,7 @@ function Dateline({
     style: {
       display: 'inline-block',
       fontFamily: T.mono,
-      fontSize: '.72rem',
+      fontSize: 'var(--fs-label)',
       letterSpacing: '.12em',
       textTransform: 'uppercase',
       color: T.inkMute,
@@ -496,7 +496,7 @@ function NewsletterForm({
       borderRadius: 999,
       background: T.bg,
       fontFamily: T.sans,
-      fontSize: '.95rem',
+      fontSize: 'var(--fs-body)',
       outline: 'none',
       color: T.ink
     }
@@ -506,7 +506,7 @@ function NewsletterForm({
     style: {
       padding: '.85rem 1.4rem',
       background: T.ink,
-      color: T.bg,
+      color: '#F3F1EC',
       border: 'none',
       borderRadius: 999,
       fontFamily: T.sans,
@@ -516,7 +516,7 @@ function NewsletterForm({
   }, "Subscribe")), React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       color: invalid ? T.accent : T.inkMute,
       marginTop: '.6rem',
       letterSpacing: '.04em'
@@ -564,7 +564,7 @@ function NavV2({
         color: page === k ? T.accent : T.inkMute,
         textDecoration: 'none',
         fontFamily: T.sans,
-        fontSize: '.7rem',
+        fontSize: 'var(--fs-label)',
         fontWeight: 600,
         display: 'flex',
         flexDirection: 'column',
@@ -614,7 +614,7 @@ function NavV2({
       color: T.ink,
       fontFamily: T.font,
       fontWeight: 500,
-      fontSize: 'clamp(1rem, 3.5vw, 1.18rem)',
+      fontSize: 'var(--fs-h1)',
       minWidth: 0
     }
   }, React.createElement("img", {
@@ -654,11 +654,11 @@ function NavV2({
     style: {
       textDecoration: 'none',
       fontFamily: T.sans,
-      fontSize: '.85rem',
+      fontSize: 'var(--fs-small)',
       padding: '.45rem .85rem',
       borderRadius: 999,
       background: page === k ? T.ink : 'transparent',
-      color: page === k ? T.bg : T.inkSoft,
+      color: page === k ? '#F3F1EC' : T.inkSoft,
       fontWeight: 500
     }
   }, lbl))))));
@@ -820,7 +820,7 @@ function ThenNowV2({
   })), React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: '1.4rem',
+      fontSize: 'var(--fs-h3)',
       fontWeight: 500,
       letterSpacing: '-.005em',
       marginBottom: '1rem'
@@ -835,7 +835,7 @@ function ThenNowV2({
   }, React.createElement("div", null, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.66rem',
+      fontSize: 'var(--fs-label)',
       letterSpacing: '.1em',
       textTransform: 'uppercase',
       color: T.inkMute
@@ -843,25 +843,25 @@ function ThenNowV2({
   }, entry.baseYear || 1990), React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: '1.5rem',
+      fontSize: 'var(--fs-h3)',
       fontWeight: 500,
       color: T.inkSoft,
       marginTop: '.15rem'
     }
   }, compact(entry.then), " ", React.createElement("span", {
     style: {
-      fontSize: '.85rem',
+      fontSize: 'var(--fs-small)',
       color: T.inkMute
     }
   }, entry.unit))), React.createElement("div", {
     style: {
       color: T.accent,
-      fontSize: '1.2rem'
+      fontSize: 'var(--fs-h3)'
     }
   }, "\u2192"), React.createElement("div", null, React.createElement("div", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.66rem',
+      fontSize: 'var(--fs-label)',
       letterSpacing: '.1em',
       textTransform: 'uppercase',
       color: T.accent2
@@ -869,21 +869,21 @@ function ThenNowV2({
   }, "2025"), React.createElement("div", {
     style: {
       fontFamily: T.font,
-      fontSize: '1.5rem',
+      fontSize: 'var(--fs-h3)',
       fontWeight: 600,
       color: T.accent2,
       marginTop: '.15rem'
     }
   }, compact(entry.now), " ", React.createElement("span", {
     style: {
-      fontSize: '.85rem',
+      fontSize: 'var(--fs-small)',
       color: T.inkMute
     }
   }, entry.unit)))), React.createElement("div", {
     className: "di-cols-1to2",
     style: {
       marginTop: '1rem',
-      fontSize: '.85rem',
+      fontSize: 'var(--fs-small)',
       color: T.inkMute,
       lineHeight: 1.5,
       gap: '.5rem'
@@ -902,7 +902,7 @@ function ThenNowV2({
       padding: '.3rem .8rem',
       borderRadius: 999,
       fontFamily: T.mono,
-      fontSize: '.7rem',
+      fontSize: 'var(--fs-label)',
       fontWeight: 700,
       letterSpacing: '.04em'
     }

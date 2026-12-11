@@ -242,7 +242,7 @@ function DIChart({
                   style={{
                     display:'inline-flex', alignItems:'center', gap:'.45rem',
                     background:'transparent', border:'none', cursor:'pointer',
-                    fontFamily: T.font, fontSize:'.85rem',
+                    fontFamily: T.font, fontSize:'var(--fs-small)',
                     color: enabled[s.key] ? T.ink : T.inkMute,
                     opacity: enabled[s.key] ? 1 : 0.55,
                     padding: '.25rem 0',
@@ -260,8 +260,8 @@ function DIChart({
                   <button key={m} onClick={()=>setMode(m)}
                     style={{
                       border:'none', background: mode===m ? T.ink : 'transparent',
-                      color: mode===m ? T.bg : T.inkMute,
-                      fontFamily: T.mono, fontSize:'.72rem', letterSpacing:'.06em',
+                      color: mode===m ? '#F3F1EC' : T.inkMute,
+                      fontFamily: T.mono, fontSize:'var(--fs-label)', letterSpacing:'.06em',
                       textTransform:'uppercase', padding:'.4rem .7rem',
                       borderRadius:999, cursor:'pointer',
                     }}>{m}</button>
@@ -273,8 +273,8 @@ function DIChart({
                     <button key={sc} onClick={()=>setScale(sc)}
                       style={{
                         border:'none', background: scale===sc ? T.ink : 'transparent',
-                        color: scale===sc ? T.bg : T.inkMute,
-                        fontFamily: T.mono, fontSize:'.72rem', letterSpacing:'.06em',
+                        color: scale===sc ? '#F3F1EC' : T.inkMute,
+                        fontFamily: T.mono, fontSize:'var(--fs-label)', letterSpacing:'.06em',
                         textTransform:'uppercase', padding:'.4rem .7rem',
                         borderRadius:999, cursor:'pointer',
                       }}>{sc}</button>
@@ -413,7 +413,7 @@ function DIChart({
           transform:`translateX(${Math.min(Math.max(x(hover) - 80, 8), W - 180)}px)`,
           display:'inline-block',
           background: T.tooltipBg, border:`1px solid ${T.line}`,
-          padding: '0.5rem 0.7rem', borderRadius: 6, fontSize:'.82rem',
+          padding: '0.5rem 0.7rem', borderRadius: 6, fontSize:'var(--fs-label)',
           fontFamily: T.mono, color: T.ink,
           boxShadow: '0 4px 14px rgba(0,0,0,0.08)'
         }}>

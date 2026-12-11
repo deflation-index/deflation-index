@@ -150,12 +150,12 @@ function App() {
       margin: 0,
       fontFamily: T.font,
       fontWeight: 500,
-      fontSize: '1.05rem'
+      fontSize: 'var(--fs-body)'
     }
   }, "Tweaks"), React.createElement("span", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.65rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       cursor: 'pointer'
     },
@@ -171,7 +171,7 @@ function App() {
   }, React.createElement("label", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.66rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       textTransform: 'uppercase',
       letterSpacing: '.1em',
@@ -194,13 +194,13 @@ function App() {
       onClick: () => setTweak('palette', k),
       style: {
         background: tw.palette === k ? T.ink : 'transparent',
-        color: tw.palette === k ? T.bg : T.ink,
+        color: tw.palette === k ? '#F3F1EC' : T.ink,
         border: 'none',
         padding: '.55rem .3rem',
         borderRadius: 7,
         cursor: 'pointer',
         fontFamily: T.font,
-        fontSize: '.85rem',
+        fontSize: 'var(--fs-small)',
         fontWeight: 500,
         textTransform: 'capitalize',
         display: 'flex',
@@ -235,7 +235,7 @@ function App() {
   }, React.createElement("label", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.66rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       textTransform: 'uppercase',
       letterSpacing: '.1em',
@@ -256,19 +256,19 @@ function App() {
     onClick: () => setTweak('device', k),
     style: {
       background: tw.device === k ? T.ink : 'transparent',
-      color: tw.device === k ? T.bg : T.ink,
+      color: tw.device === k ? '#F3F1EC' : T.ink,
       border: 'none',
       padding: '.55rem .3rem',
       borderRadius: 7,
       cursor: 'pointer',
       fontFamily: T.sans,
-      fontSize: '.78rem',
+      fontSize: 'var(--fs-label)',
       fontWeight: 500
     }
   }, v)))), React.createElement("div", null, React.createElement("label", {
     style: {
       fontFamily: T.mono,
-      fontSize: '.66rem',
+      fontSize: 'var(--fs-label)',
       color: T.inkMute,
       textTransform: 'uppercase',
       letterSpacing: '.1em',
@@ -289,13 +289,13 @@ function App() {
     onClick: () => nav(k),
     style: {
       background: route.split('/')[0] === k ? T.ink : 'transparent',
-      color: route.split('/')[0] === k ? T.bg : T.ink,
+      color: route.split('/')[0] === k ? '#F3F1EC' : T.ink,
       border: 'none',
       padding: '.5rem .3rem',
       borderRadius: 7,
       cursor: 'pointer',
       fontFamily: T.sans,
-      fontSize: '.78rem',
+      fontSize: 'var(--fs-label)',
       fontWeight: 500
     }
   }, v)))))));
